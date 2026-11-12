@@ -1,0 +1,23 @@
+/* Showcase site only — full Tailwind (with reset), separate from the library CSS. */
+@import 'tailwindcss' source('./');
+
+@theme {
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --color-ink: #000;
+  --color-panel: #0a0a0b;
+  --color-line: rgb(255 255 255 / 0.08);
+  --color-brand: #5ee7ff;
+}
+
+html {
+  background: #000;
+  color: #ededef;
+  color-scheme: dark;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: rgb(94 231 255 / 0.3); }
+
+/* thin dark scrollbars */
+* { scrollbar-width: thin; scrollbar-color: rgb(255 255 255 / 0.12) transparent; }

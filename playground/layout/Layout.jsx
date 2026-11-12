@@ -1,0 +1,50 @@
+import { useEffect, useState } from 'react';
+import { Navigate, Route, Routes, useLocation } from 'react-router';
+import { ComponentRoute } from '../pages/ComponentRoute';
+import { Guidelines } from '../pages/Guidelines';
+import { Home } from '../pages/Home';
+import { Installation } from '../pages/Installation';
+import { Header } from './Header';
+import { ScrollToTop } from './ScrollToTop';
+import { Sidebar } from './Sidebar';
+
+/** Site shell: header, sidebar, and the routed page. */
+export function Layout() {
+  const [bgId, setBgId] = useState('jellyfish'); // preview background, shared across pages
+  const [menu, setMenu] = useState(false);
+  const { pathname } = useLocation();
+
+  // Close the mobile menu after navigating.
+  useEffect(() => {
+    setMenu(false);
+  }, [pathname]);
+
+  return (
+    <div className="min-h-screen bg-ink font-sans">
+      <ScrollToTop />
+      <Header menuOpen={menu} onToggleMenu={() => setMenu((m) => !m)} />
+
+      <div className="mx-auto flex max-w-[1400px] gap-10 px-4 sm:px-6">
+        <aside className="sticky top-14 hidden h-[calc(100vh-3.5rem)] w-60 shrink-0 overflow-y-auto py-8 lg:block">
+          <Sidebar />
+        </aside>
+
+        {menu && (
+          <div className="fixed inset-x-0 top-14 bottom-0 z-30 overflow-y-auto bg-black px-4 py-6 lg:hidden">
+            <Sidebar onNavigate={() => setMenu(false)} />
+          </div>
+        )}
+
+        <main className="min-w-0 flex-1 py-8 pb-24">
+          <Routes>
+            <Route path="/" element={<Home bgId={bgId} setBgId={setBgId} />} />
+            <Route path="/installation" element={<Installation />} />
+            <Route path="/guidelines" element={<Guidelines />} />
+            <Route path="/components/:slug" element={<ComponentRoute bgId={bgId} setBgId={setBgId} />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </main>
+      </div>
+    </div>
+  );
+}

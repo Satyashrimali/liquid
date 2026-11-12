@@ -1,0 +1,206 @@
+/* ============================================================
+   liquid — liquid glass material (Tailwind v4)
+
+   Ships pre-compiled: users just `import 'liquid/styles.css'`,
+   no Tailwind setup needed on their side. No preflight/reset is
+   included, so it won't restyle the rest of their app.
+   ============================================================ */
+
+@layer theme, base, components, utilities;
+
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities) source(none);
+
+/* Only scan the library source, never the playground. */
+@source './';
+
+@property --lg-angle { syntax: '<angle>'; inherits: true; initial-value: 135deg; }
+
+/* ---------- Design tokens — override on :root or any parent ---------- */
+@layer base {
+  :root {
+    --lg-radius: 28px;
+    --lg-tint: rgb(255 255 255 / 0.14);
+    --lg-tint-clear: rgb(255 255 255 / 0.03);
+    --lg-text: #0b0b0f;
+    --lg-accent: #0a84ff;
+    --lg-on-accent: #fff;
+    --lg-track: rgb(120 120 128 / 0.24);
+    --lg-switch-on: #30d158;
+    --lg-tab-active: currentColor; /* monochrome over colourful content (Apple HIG); set to var(--lg-accent) to tint */
+    --lg-thumb-rest: rgb(255 255 255 / 0.6);
+    --lg-spring: cubic-bezier(0.34, 1.45, 0.64, 1);
+
+    /* Content tokens (tables, cards). Built on currentColor, so they follow the glass text colour in light and dark. */
+    --lg-muted: color-mix(in srgb, currentColor 62%, transparent);
+    --lg-divider: color-mix(in srgb, currentColor 13%, transparent);
+    --lg-field: color-mix(in srgb, currentColor 9%, transparent);
+    --lg-head-bg: color-mix(in srgb, currentColor 4%, transparent);
+    --lg-row-hover: color-mix(in srgb, currentColor 6%, transparent);
+    --lg-row-stripe: color-mix(in srgb, currentColor 3.5%, transparent);
+    --lg-row-selected: color-mix(in srgb, var(--lg-accent) 18%, transparent);
+    --lg-active-fill: color-mix(in srgb, currentColor 16%, transparent);
+    --lg-dot: color-mix(in srgb, currentColor 35%, transparent);
+    --lg-dot-hover: color-mix(in srgb, currentColor 55%, transparent);
+    --lg-dot-active: currentColor;
+    --lg-warning: #ff9f0a;
+    --lg-info: #64d2ff;
+    --lg-avatar-ring: rgb(255 255 255 / 0.85);
+    --lg-positive: #30d158;
+    --lg-negative: #ff453a;
+  }
+
+  /* Dark tokens: follow the OS, or force with data-theme="dark" / class="dark" */
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme='light']) {
+      --lg-tint: rgb(255 255 255 / 0.07);
+      --lg-tint-clear: rgb(255 255 255 / 0.015);
+      --lg-text: #f5f5f7;
+      --lg-track: rgb(120 120 128 / 0.36);
+      --lg-thumb-rest: rgb(255 255 255 / 0.2);
+    }
+  }
+  :root[data-theme='dark'],
+  .dark {
+    --lg-tint: rgb(255 255 255 / 0.07);
+    --lg-tint-clear: rgb(255 255 255 / 0.015);
+    --lg-text: #f5f5f7;
+    --lg-track: rgb(120 120 128 / 0.36);
+    --lg-thumb-rest: rgb(255 255 255 / 0.2);
+  }
+}
+
+/* ---------- The glass material ---------- */
+
+@utility glass {
+  /* fallbacks, normally set per element by useLiquidGlass */
+  --lg-blur: 6px;
+  --lg-saturate: 1.6;
+  --lg-brightness: 1.05;
+  --lg-light: 0.9;
+  --lg-thickness: 26px;
+  --lg-shadow: 0.6;
+
+  position: relative;
+  isolation: isolate; /* light layers sit under the content without a wrapper */
+  border-radius: var(--lg-radius);
+  background: var(--lg-tint);
+  color: var(--lg-text);
+
+  /* Frosted fallback (Safari, Firefox): no lensing, so frost a little more */
+  -webkit-backdrop-filter: blur(calc(var(--lg-blur) + 8px)) saturate(var(--lg-saturate)) brightness(var(--lg-brightness));
+  backdrop-filter: blur(calc(var(--lg-blur) + 8px)) saturate(var(--lg-saturate)) brightness(var(--lg-brightness));
+
+  box-shadow:
+    /* specular edge along the top, faint bounce along the bottom */
+    inset 0 1px 0 rgb(255 255 255 / calc(var(--lg-light) * 0.55)),
+    inset 0 -1px 0 rgb(255 255 255 / calc(var(--lg-light) * 0.14)),
+    /* inner glow: thicker glass catches more light inside its rim */
+    inset 0 0 calc(var(--lg-thickness) * 0.7) rgb(255 255 255 / calc(var(--lg-light) * 0.1)),
+    /* elevation */
+    0 calc(var(--lg-shadow) * 14px) calc(var(--lg-shadow) * 44px) rgb(0 0 0 / calc(var(--lg-shadow) * 0.4)),
+    0 1px 3px rgb(0 0 0 / calc(var(--lg-shadow) * 0.2));
+
+  /* Real lensing (Chromium) */
+  &[data-refract] {
+    -webkit-backdrop-filter: var(--lg-filter) blur(var(--lg-blur)) saturate(var(--lg-saturate)) brightness(var(--lg-brightness));
+    backdrop-filter: var(--lg-filter) blur(var(--lg-blur)) saturate(var(--lg-saturate)) brightness(var(--lg-brightness));
+  }
+
+  &[data-variant='clear'] { background: var(--lg-tint-clear); }
+
+  /* Apple HIG: dim clear glass by 35% over bright content */
+  &[data-dim] { background: rgb(0 0 0 / 0.35); }
+
+  /* Specular highlight — follows the pointer */
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(
+      260px circle at var(--lg-x, 28%) var(--lg-y, -30%),
+      rgb(255 255 255 / calc(var(--lg-light) * 0.3)),
+      transparent 70%
+    );
+    opacity: 0.75;
+    transition: opacity 0.4s ease;
+  }
+  &:hover::before { opacity: 1; }
+  &[data-light='off']::before { display: none; }
+
+  /* Rim light — the bright bevel, brightest on the side facing the light */
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    padding: 1px;
+    pointer-events: none;
+    background: linear-gradient(
+      var(--lg-angle),
+      rgb(255 255 255 / calc(var(--lg-light) * 0.85)),
+      rgb(255 255 255 / calc(var(--lg-light) * 0.08)) 32%,
+      rgb(255 255 255 / calc(var(--lg-light) * 0.04)) 68%,
+      rgb(255 255 255 / calc(var(--lg-light) * 0.45))
+    );
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+  }
+}
+
+/* ---------- Switch / slider knobs: solid at rest, glass while touched (Apple HIG) ---------- */
+.lg-knob:not([data-active]) {
+  background: #fff;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.25), 0 0 0 0.5px rgb(0 0 0 / 0.06);
+}
+.lg-knob:not([data-active])::before,
+.lg-knob:not([data-active])::after { opacity: 0; }
+
+/* Selection thumb (segmented, tab bar): soft pill at rest, glass lens while sliding */
+.lg-thumb:not([data-active]) {
+  background: var(--lg-thumb-rest);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.4), 0 2px 10px rgb(0 0 0 / 0.15);
+}
+.lg-thumb:not([data-active])::before,
+.lg-thumb:not([data-active])::after { opacity: 0; }
+
+/* ---------- Responsive parts ----------
+   Plain CSS, not Tailwind breakpoint variants: the library's utilities layer
+   merges with the host app's, so an app's later `.hidden`/`.flex` would win. */
+.lg-bar-subtitle { display: none; }
+.lg-bar-links { display: none; }
+@media (min-width: 480px) { .lg-bar-subtitle { display: inline; } }
+@media (min-width: 720px) { .lg-bar-links { display: flex; } }
+
+/* Indeterminate progress sweep */
+@keyframes lg-progress-sweep { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+.lg-progress-sweep { animation: lg-progress-sweep 1.4s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+@media (prefers-reduced-motion: reduce) { .lg-progress-sweep { animation-duration: 3s; } }
+
+/* Page-dot autoplay progress */
+@keyframes lg-dot-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.lg-dot-fill { animation: lg-dot-progress linear forwards; }
+
+/* ---------- Accessibility ---------- */
+@media (prefers-reduced-transparency: reduce) {
+  .glass,
+  .glass[data-refract] {
+    background: color-mix(in srgb, Canvas 92%, transparent);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .glass { outline: 1px solid color-mix(in srgb, CanvasText 45%, transparent); }
+}
