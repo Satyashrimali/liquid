@@ -7,7 +7,6 @@ const CARD_BASELINE = { mediaPosition: 'top', mediaInset: true, padding: 'md', f
 export const CARD_ENTRY = {
   slug: 'glass-card',
   name: 'Glass Card',
-  group: 'Data Display',
   tagline:
     'Glass card with ready-made slots — media, icon or avatar, eyebrow, title, subtitle, badge, actions and footer — or just put anything inside. Media goes on any side, inset or edge to edge. Render it as a link or button, and restyle any part with classNames.',
   Demo: CardDemo,

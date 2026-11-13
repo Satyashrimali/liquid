@@ -19,7 +19,6 @@ const glassIf = (on, p) => (on ? pickGlass(p) : {});
 export const BADGE_ENTRY = {
   slug: 'glass-badge',
   name: 'Glass Badge',
-  group: 'Data Display',
   tagline: 'Small label for status, counts and tags. Six tones or any colour; soft, solid, outline or a tiny liquid-glass capsule. Add a dot, a pulse for live states, an icon, or a remove button for filter chips.',
   Demo: BadgeDemo,
   defaults: glassValues({ label: 'Shipped', tone: 'positive', appearance: 'soft', size: 'md', shape: 'pill', dot: true, pulse: false, icon: false, removable: true }),
@@ -61,7 +60,6 @@ export const BADGE_ENTRY = {
 export const AVATAR_ENTRY = {
   slug: 'glass-avatar',
   name: 'Glass Avatar',
-  group: 'Data Display',
   tagline: 'Photo, initials or icon for a person or thing. Without a photo — or if it fails to load — it shows initials on a colour picked from the name, so the same person always gets the same colour. Status dot, ring and corner badge built in.',
   Demo: AvatarDemo,
   defaults: glassValues({ name: 'Maya Okafor', source: 'initials', size: 'xl', shape: 'circle', appearance: 'gradient', status: 'online', ring: false, badge: false, thickness: 14, refraction: 45 }),
@@ -127,7 +125,6 @@ export const AVATAR_ENTRY = {
 export const AVATAR_GROUP_ENTRY = {
   slug: 'glass-avatar-group',
   name: 'Glass Avatar Group',
-  group: 'Data Display',
   tagline: 'Overlapping stack of avatars with “+N” for the rest. Control the overlap, spread them out on hover, and make each avatar and the “+N” clickable.',
   Demo: AvatarGroupDemo,
   defaults: glassValues({ count: 8, max: 4, size: 'md', overlap: 0.28, spreadOnHover: true, ring: true, shape: 'circle', appearance: 'gradient', status: false, clickable: true }),
@@ -183,7 +180,6 @@ export const AVATAR_GROUP_ENTRY = {
 export const PROGRESS_ENTRY = {
   slug: 'glass-progress',
   name: 'Glass Progress',
-  group: 'Data Display',
   tagline: 'Progress bar for uploads, quotas and goals — with a label and value, any tone, stacked segments (like a storage bar), an indeterminate sweep, or a liquid-glass track.',
   Demo: ProgressDemo,
   defaults: glassValues({ width: 420, value: 64, label: '82 GB of 128 GB used', showValue: true, tone: 'accent', size: 'md', appearance: 'flat', indeterminate: false, segments: false, thickness: 8, refraction: 40 }),
@@ -237,7 +233,6 @@ export const PROGRESS_ENTRY = {
 export const PROGRESS_RING_ENTRY = {
   slug: 'glass-progress-ring',
   name: 'Glass Progress Ring',
-  group: 'Data Display',
   tagline: 'Circular progress for goals, scores and activity rings. Shows the percentage by default — or put anything in the middle. Can sit on a round glass disc.',
   Demo: ProgressRingDemo,
   defaults: glassValues({ value: 86, size: 140, strokeWidth: 14, tone: 'negative', roundCaps: true, showValue: true, label: 'Exercise', surface: true, companions: true, thickness: 22, refraction: 45 }),
@@ -282,7 +277,6 @@ export const PROGRESS_RING_ENTRY = {
 export const LIST_ENTRY = {
   slug: 'glass-list',
   name: 'Glass List',
-  group: 'Data Display',
   tagline: 'iOS-style rows on glass: leading icon or avatar, title, subtitle, trailing value or badge, and a chevron when the row is clickable. Inset dividers start after the icon, like Settings. Rows can be buttons or router links.',
   Demo: ListDemo,
   defaults: glassValues({ width: 400, radius: 26, count: 6, title: true, icons: true, subtitles: true, dividers: 'inset', density: 'normal', chevron: 'auto', clickable: true, footer: false }),
@@ -338,7 +332,6 @@ export const LIST_ENTRY = {
 export const DESCRIPTION_LIST_ENTRY = {
   slug: 'glass-description-list',
   name: 'Glass Description List',
-  group: 'Data Display',
   tagline: 'Label → value details for order summaries, specs and account pages. Rows, stacked, or a multi-column grid; hints under values; colour a value with a tone. Semantic <dl>.',
   Demo: DescriptionListDemo,
   defaults: glassValues({ width: 440, layout: 'rows', columns: 2, dividers: true, valueAlign: 'right', size: 'md', surface: false }),
@@ -386,7 +379,6 @@ export const DESCRIPTION_LIST_ENTRY = {
 export const TIMELINE_ENTRY = {
   slug: 'glass-timeline',
   name: 'Glass Timeline',
-  group: 'Data Display',
   tagline: 'Vertical timeline for activity feeds, order tracking and changelogs. Dots or icon markers in any tone, pending steps with a dashed line, time above or in its own column, and any extra content under an event.',
   Demo: TimelineDemo,
   defaults: glassValues({ width: 440, icons: true, timePosition: 'top', markerSize: 12, lineStyle: 'solid', tone: 'per item', pending: true, extra: true }),
@@ -430,7 +422,6 @@ export const TIMELINE_ENTRY = {
 export const ACCORDION_ENTRY = {
   slug: 'glass-accordion',
   name: 'Glass Accordion',
-  group: 'Data Display',
   tagline: 'Collapsible sections for FAQs, settings and filters, with a smooth height animation. One or many open at a time, chevron or plus indicator, joined on one glass panel or separated into glass cards.',
   Demo: AccordionDemo,
   defaults: glassValues({ width: 500, radius: 26, type: 'single', collapsible: true, indicator: 'chevron', indicatorPosition: 'end', dividers: true, appearance: 'joined' }),
@@ -482,7 +473,6 @@ export const ACCORDION_ENTRY = {
 export const BAR_LIST_ENTRY = {
   slug: 'glass-bar-list',
   name: 'Glass Bar List',
-  group: 'Data Display',
   tagline: 'Ranked horizontal bars with the label inside — top pages, countries, referrers, sales by product. Bars scale to the largest value; rows can be links.',
   Demo: BarListDemo,
   defaults: glassValues({ width: 480, sort: 'desc', tone: 'accent', barOpacity: 26, barHeight: 34, gap: 6, limit: 0, showShare: false, headers: true, icons: true }),

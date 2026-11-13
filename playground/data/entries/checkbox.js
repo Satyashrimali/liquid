@@ -4,7 +4,6 @@ import { imp, jsx } from '../../lib/codegen';
 export const CHECKBOX_ENTRY = {
   slug: 'glass-checkbox',
   name: 'Glass Checkbox',
-  group: 'Inputs',
   tagline:
     'Checkbox with a label and description. Solid at rest, filled with the accent when checked, with a springy check mark. Supports the indeterminate “some selected” state. Lightweight enough to sit in every table row.',
   Demo: CheckboxDemo,

@@ -23,7 +23,6 @@ const ORB_PROPS = [
 export const ICON_ORB_ENTRY = {
   slug: 'glass-icon-orb',
   name: 'Glass Icon Orb',
-  group: 'Actions',
   tagline: 'Round glass button with an icon and an optional label — floating photo tools, media play/pause, quick actions. Swells under the pointer and springs back; can work as a toggle.',
   Demo: IconOrbDemo,
   defaults: glassValues({ icon: 'eraser', label: 'Clean Up', labelPosition: 'below', size: 'lg', px: 64, prominent: false, toggle: false, disabled: false, thickness: 17, refraction: 50 }),
@@ -61,7 +60,6 @@ export const ICON_ORB_ENTRY = {
 export const ORB_GROUP_ENTRY = {
   slug: 'glass-orb-group',
   name: 'Glass Orb Group',
-  group: 'Actions',
   tagline: 'A row or column of icon orbs from a simple items array — tool palettes floating over a photo, share sheets, quick actions. Optional single or multiple toggle selection.',
   Demo: OrbGroupDemo,
   defaults: glassValues({ count: 3, size: 'md', labelPosition: 'below', orientation: 'horizontal', selectable: 'none', gap: 28, thickness: 14, refraction: 50 }),
@@ -116,7 +114,6 @@ export const ORB_GROUP_ENTRY = {
 export const ARROW_BUTTON_ENTRY = {
   slug: 'glass-arrow-button',
   name: 'Glass Arrow Button',
-  group: 'Actions',
   tagline: 'Round glass previous / next button for carousels, galleries and paging. Fades out when there is nowhere to go.',
   Demo: ArrowButtonDemo,
   defaults: glassValues({ size: 'md', axis: 'horizontal', strokeWidth: 2.4, disableAtEnds: true, thickness: 13, refraction: 50 }),

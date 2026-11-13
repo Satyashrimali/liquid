@@ -44,7 +44,6 @@ const COLUMNS_CODE = (p) => `const columns = [
 export const TABLE_ENTRY = {
   slug: 'glass-table',
   name: 'Glass Table',
-  group: 'Data Display',
   tagline:
     'Data table on liquid glass. Pass columns and data; turn on sorting, search, pagination, selection and expandable rows with one prop each. Every part is restyleable, every state can be controlled, and the logic is available on its own as useTableState.',
   Demo: TableDemo,
