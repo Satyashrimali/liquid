@@ -4,7 +4,7 @@ const GRAIN =
 
 /**
  * Hero background: a deep navy base, slowly drifting aurora glows (cyan, blue,
- * violet), a fading grid, a glowing horizon line and fine grain. CSS only;
+ * violet), a fading dot grid and fine grain. CSS only;
  * the drift stops with Reduce Motion.
  */
 export function HeroBackdrop() {
@@ -18,8 +18,8 @@ export function HeroBackdrop() {
       <div className="hero-drift-b absolute top-[-180px] right-[6%] h-[560px] w-[640px] rounded-full bg-[radial-gradient(closest-side,rgb(167_139_250/0.4),transparent)] blur-3xl" />
       <div className="hero-drift-c absolute top-[120px] left-1/2 h-[520px] w-[900px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(10_132_255/0.32),transparent)] blur-3xl" />
 
-      {/* fading grid */}
-      <div className="absolute inset-0 bg-[linear-gradient(rgb(255_255_255/0.05)_1px,transparent_1px),linear-gradient(90deg,rgb(255_255_255/0.05)_1px,transparent_1px)] bg-size-[56px_56px] [mask-image:radial-gradient(ellipse_60%_45%_at_50%_28%,#000,transparent)]" />
+      {/* fading dot grid */}
+      <div className="absolute inset-0 bg-[radial-gradient(rgb(255_255_255/0.16)_1px,transparent_1px)] bg-size-[26px_26px] [mask-image:radial-gradient(ellipse_70%_55%_at_50%_30%,#000,transparent)]" />
 
       {/* grain */}
       <div className="absolute inset-0 opacity-[0.07] mix-blend-overlay" style={{ backgroundImage: GRAIN }} />
