@@ -22,6 +22,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "build:site": "vite build --config vite.site.config.js",
     "check": "vite build && node scripts/solid-check.mjs"
   },
   "peerDependencies": {
