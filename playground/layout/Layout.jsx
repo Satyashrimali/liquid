@@ -19,6 +19,16 @@ export function Layout() {
     setMenu(false);
   }, [pathname]);
 
+  // The landing page is full width, without the docs header and sidebar.
+  if (pathname === '/') {
+    return (
+      <div className="min-h-screen bg-ink font-sans">
+        <ScrollToTop />
+        <Home />
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen bg-ink font-sans">
       <ScrollToTop />
@@ -37,7 +47,6 @@ export function Layout() {
 
         <main className="min-w-0 flex-1 py-8 pb-24">
           <Routes>
-            <Route path="/" element={<Home bgId={bgId} setBgId={setBgId} />} />
             <Route path="/installation" element={<Installation />} />
             <Route path="/guidelines" element={<Guidelines />} />
             <Route path="/components/:slug" element={<ComponentRoute bgId={bgId} setBgId={setBgId} />} />

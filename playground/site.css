@@ -21,3 +21,8 @@ html {
 
 /* thin dark scrollbars */
 * { scrollbar-width: thin; scrollbar-color: rgb(255 255 255 / 0.12) transparent; }
+
+/* Landing page: endless component-name row. */
+@keyframes marquee { to { transform: translateX(-50%); } }
+.marquee { animation: marquee 70s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .marquee { animation: none; } }
