@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { Navigate, Route, Routes, useLocation } from 'react-router';
 import { ComponentRoute } from '../pages/ComponentRoute';
 import { Guidelines } from '../pages/Guidelines';
@@ -8,6 +8,9 @@ import { DEFAULT_BG } from '../data/backgrounds';
 import { Header } from './Header';
 import { ScrollToTop } from './ScrollToTop';
 import { Sidebar } from './Sidebar';
+
+// Templates are whole apps: loaded only when someone opens one.
+const AuroraApp = lazy(() => import('../templates/aurora/AuroraApp').then((m) => ({ default: m.AuroraApp })));
 
 /** Site shell: header, sidebar, and the routed page. */
 export function Layout() {
@@ -19,6 +22,17 @@ export function Layout() {
   useEffect(() => {
     setMenu(false);
   }, [pathname]);
+
+  // Templates take over the whole screen.
+  if (pathname.startsWith('/templates/aurora')) {
+    return (
+      <Suspense fallback={<div className="min-h-dvh bg-[#262624]" />}>
+        <Routes>
+          <Route path="/templates/aurora/*" element={<AuroraApp />} />
+        </Routes>
+      </Suspense>
+    );
+  }
 
   // The landing page is full width, without the docs header and sidebar.
   if (pathname === '/') {

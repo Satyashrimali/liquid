@@ -14,6 +14,8 @@ const SIZES = {
 
 export const MODAL_LABELS = { close: 'Close' };
 
+const TEXT_FIELD = 'input:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([disabled]):not([readonly]), textarea:not([disabled]):not([readonly]), [contenteditable="true"]';
+
 const CLOSE_ICON = (
   <svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
     <path d="M6 6l12 12M18 6 6 18" />
@@ -36,6 +38,8 @@ const CLOSE_ICON = (
  * @param {number|string} [width] overrides the size's width
  * @param {boolean} [closeButton=true] × in the corner
  * @param {boolean} [dismissible=true] Escape and a press on the backdrop close it
+ * @param {string | import('react').RefObject | null} [initialFocus] what gets focus on open: a selector or a ref.
+ *   Default: the first text field inside (so a form is ready to type in), else the browser's choice. null = the browser's choice.
  * @param {object} [colors] { background, text, muted, accent, divider, border, overlay (the dim behind) }
  * @param {Partial<typeof MODAL_LABELS>} [labels]
  * @param {{ dialog?, panel?, header?, title?, description?, close?, body?, footer? }} [classNames]
@@ -58,6 +62,7 @@ export const GlassModal = forwardRef(function GlassModal(props, forwardedRef) {
     width,
     closeButton = true,
     dismissible = true,
+    initialFocus,
     labels,
     classNames = {},
     className,
@@ -75,9 +80,18 @@ export const GlassModal = forwardRef(function GlassModal(props, forwardedRef) {
   useEffect(() => {
     const el = dialog.current;
     if (!el?.showModal) return;
-    if (isOpen && !el.open) el.showModal();
+    if (isOpen && !el.open) {
+      el.showModal();
+      // The browser focuses the first focusable element (often the × button). Prefer what the
+      // caller asked for, else the first text field, so a form dialog is ready to type in.
+      const target =
+        typeof initialFocus === 'string'
+          ? el.querySelector(initialFocus)
+          : initialFocus?.current ?? (initialFocus === undefined ? el.querySelector(TEXT_FIELD) : null);
+      target?.focus();
+    }
     if (!isOpen && el.open) el.close();
-  }, [isOpen]);
+  }, [isOpen]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const setRef = (el) => {
     dialog.current = el;

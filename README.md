@@ -306,6 +306,12 @@ Both controls support click, keyboard (arrow keys, Home, End) and press-and-slid
 | `usePopover({ open, anchorId, placement, offset, matchWidth, onDismiss })` | Your own floating panel: shows a `popover="manual"` element in the top layer next to an anchor, keeps it placed, closes on Escape / outside press. `placeFloating(anchor, el, placement)` is just the placement maths. |
 | `useMagnetic(ref, { strength, range })` | Make any element lean toward the pointer as it comes near (what `magnetic` on GlassButton uses). |
 
+### Templates
+
+Full apps built only from glassform components, in the docs site:
+
+- **Aurora: AI chat app** (`/templates/aurora`, source in `playground/templates/aurora/`). Home page with mega menus, pricing and FAQ; sign in; new chat; streaming replies with thinking, Markdown, code and artifacts in a resizable side panel; ⌘K search; chats; projects with files and instructions; settings; a drawer and sheets on phones. Dark grey theme; glass for navigation and controls, solid for content. Replies are samples (`auroraReplies.js`): swap `replyFor` for your model API. State lives in `localStorage`.
+
 ## Glass settings
 
 Every component accepts these props. `<GlassProvider>` accepts them too, as defaults for its subtree.

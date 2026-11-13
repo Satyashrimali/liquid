@@ -10,6 +10,10 @@ export const NAV = [
       { to: '/guidelines', label: 'Design guidelines' },
     ],
   },
+  {
+    title: 'Templates',
+    items: [{ to: '/templates/aurora', label: 'Aurora: AI chat app' }],
+  },
   ...CATEGORIES.map((c) => ({
     title: c.title,
     count: c.entries.length,
