@@ -15,6 +15,7 @@ import {
   TYPING_INDICATOR_ENTRY,
 } from './entries/chat';
 import { CHECKBOX_ENTRY } from './entries/checkbox';
+import { ARTIFACT_PANEL_ENTRY, COMMAND_PALETTE_ENTRY, COPY_FIELD_ENTRY, DROPZONE_ENTRY, EMPTY_STATE_ENTRY, FILE_CARD_ENTRY, PROJECT_CARD_ENTRY, SHARE_DIALOG_ENTRY } from './entries/workspace';
 import { BREADCRUMB_ENTRY, DIVIDER_ENTRY, FOOTER_ENTRY, MEGA_MENU_ENTRY, PRICING_CARD_ENTRY } from './entries/landing';
 import { CALLOUT_ENTRY, CHOICE_CARDS_ENTRY, KBD_ENTRY, SETTINGS_LAYOUT_ENTRY, SETTINGS_ROW_ENTRY, SETTINGS_SECTION_ENTRY } from './entries/settings';
 import {
@@ -104,6 +105,11 @@ export const CATEGORIES = [
     title: 'Settings',
     blurb: 'Settings and profile pages: the layout, sections and rows, picture choices, notes and keyboard shortcuts.',
     entries: [SETTINGS_LAYOUT_ENTRY, SETTINGS_SECTION_ENTRY, SETTINGS_ROW_ENTRY, CHOICE_CARDS_ENTRY, CALLOUT_ENTRY, KBD_ENTRY],
+  },
+  {
+    title: 'Workspace',
+    blurb: 'Projects, files, sharing, search and the panel for generated documents and apps.',
+    entries: [COMMAND_PALETTE_ENTRY, ARTIFACT_PANEL_ENTRY, SHARE_DIALOG_ENTRY, PROJECT_CARD_ENTRY, FILE_CARD_ENTRY, DROPZONE_ENTRY, COPY_FIELD_ENTRY, EMPTY_STATE_ENTRY],
   },
   {
     title: 'Data display',

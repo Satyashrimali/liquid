@@ -63,6 +63,14 @@ import { GlassBreadcrumb } from './components/navigation/GlassBreadcrumb';
 import { GlassFooter } from './components/navigation/GlassFooter';
 import { GlassPricingCard } from './components/surfaces/GlassPricingCard';
 import { GlassDivider } from './components/surfaces/GlassDivider';
+import { GlassCommandPalette } from './components/workspace/GlassCommandPalette';
+import { GlassArtifactPanel } from './components/workspace/GlassArtifactPanel';
+import { GlassShareDialog } from './components/workspace/GlassShareDialog';
+import { GlassProjectCard } from './components/workspace/GlassProjectCard';
+import { GlassFileCard } from './components/workspace/GlassFileCard';
+import { GlassDropzone } from './components/workspace/GlassDropzone';
+import { GlassCopyField } from './components/inputs/GlassCopyField';
+import { GlassEmptyState } from './components/data-display/GlassEmptyState';
 
 /**
  * The non-glass twin of a glass component: same props, behaviour and markup,
@@ -163,3 +171,13 @@ export const Breadcrumb = GlassBreadcrumb; // never had glass
 export const Footer = solid(GlassFooter, 'Footer');
 export const PricingCard = solid(GlassPricingCard, 'PricingCard');
 export const Divider = GlassDivider; // never had glass
+
+// Workspace
+export const CommandPalette = solid(GlassCommandPalette, 'CommandPalette');
+export const ArtifactPanel = solid(GlassArtifactPanel, 'ArtifactPanel');
+export const ShareDialog = solid(GlassShareDialog, 'ShareDialog');
+export const ProjectCard = solid(GlassProjectCard, 'ProjectCard');
+export const FileCard = solid(GlassFileCard, 'FileCard');
+export const Dropzone = solid(GlassDropzone, 'Dropzone');
+export const CopyField = GlassCopyField; // never had glass
+export const EmptyState = solid(GlassEmptyState, 'EmptyState');

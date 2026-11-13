@@ -191,6 +191,19 @@ Popover, menu, select list, tooltip and toaster open in the browser's top layer,
 | `GlassCallout` | Info / success / warning / problem note with icon, title, action and dismiss. | `tone`, `title`, `action`, `onDismiss`, `appearance`, `live` |
 | `GlassKbd` | Keyboard shortcut in the platform’s own names: `mod+shift+,` → ⌘⇧, on Mac, Ctrl+Shift+, elsewhere. | `keys`, `appearance`, `mac`, `size` |
 
+**Workspace**
+
+| Component | What it is | Key props |
+| --- | --- | --- |
+| `GlassCommandPalette` | Search window (“Search chats”): ⌘K / Ctrl+K opens it, filters as you type, grouped results, ↑ ↓ Enter, Escape. Combobox + listbox for screen readers. | `sections` / `items`, `onSelect`, `shortcut`, `query`, `onQueryChange`, `filter`, `loading`, `empty` |
+| `GlassArtifactPanel` | Frame for a generated document or app beside the chat: title, Preview / Code, version stepper, actions, “…” menu, close. | `title`, `preview`, `code`, `language`, `view`, `versions`, `version`, `menu`, `onClose`, `streaming` |
+| `GlassShareDialog` | Share window: Private / Anyone with the link (or your options), Create link, the link with Copy. | `access`, `onAccessChange`, `accessOptions`, `url`, `onCreateLink`, `note`, `trigger` |
+| `GlassProjectCard` | A project in a grid: name, description, members, updated, label, star, “…” menu; the whole card opens it. | `title`, `description`, `updated`, `badge`, `starred`, `members`, `href`, `actions`, `onAction` |
+| `GlassFileCard` | A file: type icon or thumbnail, name and size, upload progress, error with retry, remove. Chip or tile. | `file`, `name`, `size`, `progress`, `error`, `onRetry`, `onRemove`, `appearance` |
+| `GlassDropzone` | Drop or click to add files; checks type and size and lists what was left out. | `onFiles`, `onReject`, `accept`, `maxSize`, `multiple`, `appearance` |
+| `GlassCopyField` | Read-only value with a Copy button (links, keys, commands); can be masked. | `value`, `label`, `mono`, `mask`, `onCopy` |
+| `GlassEmptyState` | Icon, title, help text and an action for empty lists and “no results”. | `icon`, `title`, `description`, `actions`, `appearance` |
+
 **Data display**
 
 | Component | What it is | Key props |
@@ -240,7 +253,7 @@ import { Card, Button, Table, Navbar, Switch } from 'glassform';
 </Card>
 ```
 
-`Surface`, `Card`, `Button`, `IconOrb`, `OrbGroup`, `ArrowButton`, `TextField`, `SearchField`, `NumberField`, `Select`, `Checkbox`, `RadioGroup`, `Switch`, `Slider`, `Segmented`, `Modal`, `Popover`, `Menu`, `Tooltip`, `Toaster`, `Navbar`, `Sidebar`, `TabBar`, `ProductBar`, `PageDots`, `Table`, `List`, `DescriptionList`, `Timeline`, `Accordion`, `Avatar`, `AvatarGroup`, `Badge`, `StatCard`, `BarList`, `Progress`, `ProgressRing`, `MediaCard`, `Carousel`, `Lightbox`, `AppShell`, `ConversationList`, `AccountButton`, `ModelPicker`, `ChatComposer`, `Message`, `MessageActions`, `Markdown`, `CodeBlock`, `ThinkingBlock`, `StreamingText`, `TypingIndicator`, `SettingsLayout`, `SettingsSection`, `SettingsRow`, `ChoiceCards`, `Callout`, `Kbd`, `MegaMenu`, `Breadcrumb`, `Footer`, `PricingCard`, `Divider`.
+`Surface`, `Card`, `Button`, `IconOrb`, `OrbGroup`, `ArrowButton`, `TextField`, `SearchField`, `NumberField`, `Select`, `Checkbox`, `RadioGroup`, `Switch`, `Slider`, `Segmented`, `Modal`, `Popover`, `Menu`, `Tooltip`, `Toaster`, `Navbar`, `Sidebar`, `TabBar`, `ProductBar`, `PageDots`, `Table`, `List`, `DescriptionList`, `Timeline`, `Accordion`, `Avatar`, `AvatarGroup`, `Badge`, `StatCard`, `BarList`, `Progress`, `ProgressRing`, `MediaCard`, `Carousel`, `Lightbox`, `AppShell`, `ConversationList`, `AccountButton`, `ModelPicker`, `ChatComposer`, `Message`, `MessageActions`, `Markdown`, `CodeBlock`, `ThinkingBlock`, `StreamingText`, `TypingIndicator`, `SettingsLayout`, `SettingsSection`, `SettingsRow`, `ChoiceCards`, `Callout`, `Kbd`, `MegaMenu`, `Breadcrumb`, `Footer`, `PricingCard`, `Divider`, `CommandPalette`, `ArtifactPanel`, `ShareDialog`, `ProjectCard`, `FileCard`, `Dropzone`, `CopyField`, `EmptyState`.
 
 We recommend Apple’s rule: glass for controls and navigation, these solid components for content (message lists, panels, tables, card grids). Each glass element runs a live backdrop filter, and many of them on one page can make it slow.
 

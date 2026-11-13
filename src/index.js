@@ -91,6 +91,17 @@ export { GlassCallout, CALLOUT_LABELS } from './components/settings/GlassCallout
 export { GlassKbd } from './components/settings/GlassKbd';
 export { formatShortcut } from './lib/keys.js';
 
+// Workspace: projects, files, sharing, search, artifacts
+export { GlassCommandPalette, COMMAND_PALETTE_LABELS } from './components/workspace/GlassCommandPalette';
+export { GlassArtifactPanel, ARTIFACT_LABELS } from './components/workspace/GlassArtifactPanel';
+export { GlassShareDialog, SHARE_LABELS, DEFAULT_ACCESS } from './components/workspace/GlassShareDialog';
+export { GlassProjectCard, PROJECT_CARD_LABELS } from './components/workspace/GlassProjectCard';
+export { GlassFileCard, FILE_CARD_LABELS } from './components/workspace/GlassFileCard';
+export { GlassDropzone, DROPZONE_LABELS } from './components/workspace/GlassDropzone';
+export { GlassCopyField, COPY_FIELD_LABELS } from './components/inputs/GlassCopyField';
+export { GlassEmptyState } from './components/data-display/GlassEmptyState';
+export { formatBytes, fileKind, fileExtension, acceptsFile } from './lib/files.js';
+
 // Non-glass twins of every component above: Button, Card, Table, Navbar…
 export * from './solid.js';
 
