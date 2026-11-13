@@ -54,7 +54,7 @@ Until the engine ships, point your assistant at these — each is small and self
 ## Installation
 
 ```bash
-npm install liquid
+npm install glassform
 ```
 
 Peer dependencies: `react` and `react-dom` 18 or newer.
@@ -63,15 +63,15 @@ Import the stylesheet once, at the root of your app:
 
 ```js
 // main.jsx, App.jsx, or app/layout.jsx (Next.js)
-import 'liquid/styles.css';
+import 'glassform/styles.css';
 ```
 
 ## Quick start
 
 ```jsx
 import { useState } from 'react';
-import { GlassCard, GlassButton, GlassTabBar } from 'liquid';
-import 'liquid/styles.css';
+import { GlassCard, GlassButton, GlassTabBar } from 'glassform';
+import 'glassform/styles.css';
 import { Home, Search, Heart, User } from 'lucide-react'; // any icons work
 
 export default function App() {
@@ -200,7 +200,7 @@ Popover, menu, select list, tooltip and toaster open in the browser's top layer,
 Not everything should be glass. Every component also ships as an ordinary opaque one under the plain name — drop the `Glass` prefix:
 
 ```jsx
-import { Card, Button, Table, Navbar, Switch } from 'liquid';
+import { Card, Button, Table, Navbar, Switch } from 'glassform';
 
 <Card title="Invoice #204">
   <Button prominent>Pay now</Button>
@@ -274,7 +274,7 @@ Every component accepts these props. `<GlassProvider>` accepts them too, as defa
 | `colors` | `object` | – | Colours for this component and its parts. See [Customising a component](#customising-a-component). |
 
 ```jsx
-import { GlassProvider } from 'liquid';
+import { GlassProvider } from 'glassform';
 
 <GlassProvider thickness={24} refraction={70} light={false}>
   <App />

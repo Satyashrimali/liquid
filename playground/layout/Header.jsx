@@ -36,7 +36,7 @@ export function Header({ menuOpen, onToggleMenu }) {
           </NavLink>
         </nav>
         <code className="ml-auto hidden rounded-lg bg-white/[0.05] px-3 py-1.5 font-mono text-[12px] text-zinc-400 ring-1 ring-line sm:block">
-          npm i liquid
+          npm i glassform
         </code>
       </div>
     </header>

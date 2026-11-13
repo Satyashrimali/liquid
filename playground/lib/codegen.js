@@ -31,7 +31,7 @@ export function jsx(name, props, children, baseline = {}) {
 }
 
 /** The import lines every snippet starts with. */
-export const imp = (...names) => `import { ${names.join(', ')} } from 'liquid';\nimport 'liquid/styles.css';\n\n`;
+export const imp = (...names) => `import { ${names.join(', ')} } from 'glassform';\nimport 'glassform/styles.css';\n\n`;
 
 /** Print an items/options array for the tab bar and segmented snippets. */
 export function itemsCode(items, withLabel, withIcon) {
