@@ -1,39 +1,78 @@
 import './styles.css';
 
-export { GLASS_DEFAULTS } from './context.js';
-export { GlassProvider } from './components/GlassProvider';
-export { GlassSurface } from './components/GlassSurface';
-export { GlassCard } from './components/GlassCard';
-export { GlassStatCard } from './components/GlassStatCard';
-export { GlassTable, TABLE_LABELS } from './components/GlassTable';
-export { GlassCheckbox } from './components/GlassCheckbox';
-export { Sparkline } from './components/Sparkline';
-export { GlassIconOrb, ORB_SIZES } from './components/GlassIconOrb';
-export { GlassOrbGroup } from './components/GlassOrbGroup';
-export { GlassArrowButton } from './components/GlassArrowButton';
-export { GlassPageDots } from './components/GlassPageDots';
-export { GlassCarousel, CAROUSEL_LABELS } from './components/GlassCarousel';
-export { GlassProductBar } from './components/GlassProductBar';
-export { GlassMediaCard } from './components/GlassMediaCard';
-export { GlassBadge } from './components/GlassBadge';
-export { GlassAvatar, AVATAR_SIZES } from './components/GlassAvatar';
-export { GlassAvatarGroup } from './components/GlassAvatarGroup';
-export { GlassProgress } from './components/GlassProgress';
-export { GlassProgressRing } from './components/GlassProgressRing';
-export { GlassList } from './components/GlassList';
-export { GlassDescriptionList } from './components/GlassDescriptionList';
-export { GlassTimeline } from './components/GlassTimeline';
-export { GlassAccordion } from './components/GlassAccordion';
-export { GlassBarList } from './components/GlassBarList';
+// Components, in the same categories as the docs (playground/data/registry.js).
+
+// Surfaces
+export { GlassSurface } from './components/surfaces/GlassSurface';
+export { GlassCard } from './components/surfaces/GlassCard';
+
+// Actions
+export { GlassButton, BUTTON_LABELS } from './components/actions/GlassButton';
+export { GlassIconOrb, ORB_SIZES } from './components/actions/GlassIconOrb';
+export { GlassOrbGroup } from './components/actions/GlassOrbGroup';
+export { GlassArrowButton } from './components/actions/GlassArrowButton';
+
+// Inputs
+export { GlassTextField, TEXT_FIELD_LABELS } from './components/inputs/GlassTextField';
+export { GlassNumberField, NUMBER_FIELD_LABELS } from './components/inputs/GlassNumberField';
+export { GlassSearchField, SEARCH_FIELD_LABELS } from './components/inputs/GlassSearchField';
+export { GlassSelect, SELECT_LABELS } from './components/inputs/GlassSelect';
+export { GlassCheckbox } from './components/inputs/GlassCheckbox';
+export { GlassRadioGroup } from './components/inputs/GlassRadioGroup';
+export { GlassSwitch } from './components/inputs/GlassSwitch';
+export { GlassSlider } from './components/inputs/GlassSlider';
+export { GlassSegmented } from './components/inputs/GlassSegmented';
+
+// Overlays
+export { GlassModal, MODAL_LABELS } from './components/overlays/GlassModal';
+export { GlassPopover } from './components/overlays/GlassPopover';
+export { GlassMenu } from './components/overlays/GlassMenu';
+export { GlassTooltip } from './components/overlays/GlassTooltip';
+export { GlassToaster, TOASTER_LABELS } from './components/overlays/GlassToaster';
+export { toast } from './lib/toast.js';
+
+// Navigation
+export { GlassNavbar, NAVBAR_LABELS } from './components/navigation/GlassNavbar';
+export { GlassSidebar, SIDEBAR_LABELS } from './components/navigation/GlassSidebar';
+export { GlassTabBar } from './components/navigation/GlassTabBar';
+export { GlassProductBar } from './components/navigation/GlassProductBar';
+export { GlassPageDots } from './components/navigation/GlassPageDots';
+
+// Data display
+export { GlassTable, TABLE_LABELS } from './components/data-display/GlassTable';
+export { GlassList } from './components/data-display/GlassList';
+export { GlassDescriptionList } from './components/data-display/GlassDescriptionList';
+export { GlassTimeline } from './components/data-display/GlassTimeline';
+export { GlassAccordion } from './components/data-display/GlassAccordion';
+export { GlassAvatar, AVATAR_SIZES } from './components/data-display/GlassAvatar';
+export { GlassAvatarGroup } from './components/data-display/GlassAvatarGroup';
+export { GlassBadge } from './components/data-display/GlassBadge';
+
+// Charts & progress
+export { GlassStatCard } from './components/charts/GlassStatCard';
+export { Sparkline } from './components/charts/Sparkline';
+export { AnimatedNumber } from './components/charts/AnimatedNumber';
+export { GlassBarList } from './components/charts/GlassBarList';
+export { GlassProgress } from './components/charts/GlassProgress';
+export { GlassProgressRing } from './components/charts/GlassProgressRing';
+
+// Media
+export { GlassMediaCard } from './components/media/GlassMediaCard';
+export { GlassCarousel, CAROUSEL_LABELS } from './components/media/GlassCarousel';
+export { GlassLightbox, LIGHTBOX_LABELS } from './components/media/GlassLightbox';
+
+// Non-glass twins of every component above: Button, Card, Table, Navbar…
+export * from './solid.js';
+
+// Engine: defaults, provider, hooks and helpers
+export { GLASS_DEFAULTS, colorVars } from './context.js';
+export { GlassProvider } from './components/shared/GlassProvider';
 export { TONES, toneColor } from './lib/tones.js';
 export { initialsOf, avatarGradient } from './lib/avatar.js';
-export { GlassButton } from './components/GlassButton';
-export { GlassSegmented } from './components/GlassSegmented';
-export { GlassTabBar } from './components/GlassTabBar';
-export { GlassSwitch } from './components/GlassSwitch';
-export { GlassSlider } from './components/GlassSlider';
 export { useLiquidGlass } from './hooks/useLiquidGlass';
 export { usePointerLight } from './hooks/usePointerLight';
+export { usePopover, placeFloating } from './hooks/usePopover.js';
+export { useMagnetic } from './hooks/useMagnetic.js';
 export { useTableState } from './hooks/useTableState.js';
 export { useControllable } from './hooks/useControllable.js';
 export { useAutoplay } from './hooks/useAutoplay.js';

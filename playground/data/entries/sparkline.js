@@ -1,5 +1,7 @@
+import { AnimatedNumberDemo } from '../../demos/AnimatedNumberDemo';
 import { SparklineDemo } from '../../demos/SparklineDemo';
 import { imp, jsx } from '../../lib/codegen';
+import { glassControls, glassValues } from '../glass';
 
 const BASELINE = { type: 'line', height: 40, strokeWidth: 2, smooth: true, fillOpacity: 0.3, barGap: 0.3 };
 
@@ -14,7 +16,6 @@ const COLOR_CODE = {
 export const SPARKLINE_ENTRY = {
   slug: 'sparkline',
   name: 'Sparkline',
-  group: 'Data Display',
   tagline: 'Tiny line, area or bar chart for trends inside cards and table cells. Stretches to its container. For full charts, drop any chart library into a Glass Card.',
   Demo: SparklineDemo,
   defaults: { width: 360, type: 'area', color: 'white', height: 64, strokeWidth: 2, smooth: true, fillOpacity: 0.3, barGap: 0.3, points: 24 },
@@ -58,5 +59,63 @@ export const SPARKLINE_ENTRY = {
     ['barGap', 'number', '0.3', 'Gap between bars as a share of each slot (0–0.9).'],
     ['min / max', 'number', 'data range', 'Fix the vertical scale, e.g. to compare several sparklines.'],
     ['aria-label', 'string', '-', 'Describe the trend for screen readers. Without it the chart is hidden from them.'],
+  ],
+};
+
+export const ANIMATED_NUMBER_ENTRY = {
+  slug: 'animated-number',
+  name: 'Animated Number',
+  tagline: 'A number that counts up to its value when it scrolls into view, and from the old value to the new one whenever it changes. Any number format, prefix or suffix. Screen readers hear only the final value.',
+  Demo: AnimatedNumberDemo,
+  defaults: glassValues({ value: 48250, from: 0, duration: 1200, easing: 'out', formatAs: 'plain', decimals: 0, prefix: '$', suffix: '', fontSize: 56, radius: 28 }),
+  controls: [
+    { key: 'value', label: 'Start value', type: 'range', min: 0, max: 100000, step: 50 },
+    { key: 'from', label: 'Count from', type: 'range', min: 0, max: 50000, step: 50 },
+    { key: 'duration', label: 'Duration', type: 'range', min: 200, max: 4000, step: 100, unit: 'ms' },
+    { key: 'easing', label: 'Easing', type: 'select', options: ['out', 'inOut', 'linear'] },
+    { key: 'formatAs', label: 'Format', type: 'select', options: ['plain', 'currency', 'compact', 'percent'] },
+    { key: 'decimals', label: 'Decimals (plain)', type: 'range', min: 0, max: 3, step: 1 },
+    { key: 'prefix', label: 'Prefix', type: 'text' },
+    { key: 'suffix', label: 'Suffix', type: 'text' },
+    { key: 'fontSize', label: 'Font size', type: 'range', min: 16, max: 96, step: 1, unit: 'px' },
+    ...glassControls(),
+  ],
+  code: (p) =>
+    imp('AnimatedNumber') +
+    jsx(
+      'AnimatedNumber',
+      {
+        value: p.formatAs === 'percent' ? { raw: String(p.value / 100000) } : p.value,
+        from: p.from || undefined,
+        duration: p.duration === 1200 ? undefined : p.duration,
+        easing: p.easing === 'out' ? undefined : p.easing,
+        decimals: p.formatAs === 'plain' && p.decimals ? p.decimals : undefined,
+        formatOptions:
+          p.formatAs === 'currency'
+            ? { raw: "{ style: 'currency', currency: 'USD' }" }
+            : p.formatAs === 'compact'
+              ? { raw: "{ notation: 'compact', maximumFractionDigits: 1 }" }
+              : p.formatAs === 'percent'
+                ? { raw: "{ style: 'percent', maximumFractionDigits: 1 }" }
+                : undefined,
+        prefix: p.prefix || undefined,
+        suffix: p.suffix || undefined,
+      },
+      null,
+      {},
+    ),
+  props: [
+    ['value', 'number', '-', 'The number to show.'],
+    ['from', 'number', '0', 'Where the first count starts.'],
+    ['duration', 'number', '1200', 'ms per count.'],
+    ['easing', "'out' | 'inOut' | 'linear' | (t) => number", "'out'", 'Speed curve of the count.'],
+    ['decimals', 'number', 'as in value', 'Digits after the point while counting.'],
+    ['format', '(n) => string', '-', 'Your own text for each frame, e.g. n => `${n.toFixed(1)}k`.'],
+    ['formatOptions / locale', 'Intl.NumberFormatOptions / string', '-', 'Grouping, currency, percent, compact… through Intl.NumberFormat.'],
+    ['prefix / suffix', 'ReactNode', '-', 'Around the number.'],
+    ['startOnView', 'boolean', 'true', 'Wait until it is on screen before the first count.'],
+    ['animateOnChange', 'boolean', 'true', 'Count from the old value to a new one.'],
+    ['as', 'ElementType', "'span'", 'Element to render.'],
+    ['classNames', 'object', '-', 'number, prefix, suffix.'],
   ],
 };

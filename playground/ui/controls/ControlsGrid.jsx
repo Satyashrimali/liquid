@@ -1,9 +1,10 @@
+import { ColorControl } from './ColorControl';
 import { RangeControl } from './RangeControl';
 import { SelectControl } from './SelectControl';
 import { TextControl } from './TextControl';
 import { ToggleControl } from './ToggleControl';
 
-const BY_TYPE = { range: RangeControl, toggle: ToggleControl, select: SelectControl, text: TextControl };
+const BY_TYPE = { color: ColorControl, range: RangeControl, toggle: ToggleControl, select: SelectControl, text: TextControl };
 
 /** Renders a Customize panel from a schema: [{ key, label, type, ...typeSpecificProps }]. */
 export function ControlsGrid({ schema, values, onChange }) {

@@ -5,7 +5,7 @@
 **Liquid glass components for React.**
 Real lensing, light that follows the cursor, and springy, touchable motion — every property tunable.
 
-[Installation](#installation) · [Quick start](#quick-start) · [Components](#components) · [Glass settings](#glass-settings) · [Theming](#theming) · [Roadmap](#roadmap)
+[Installation](#installation) · [Quick start](#quick-start) · [Components](#components) · [Glass settings](#glass-settings) · [Theming](#theming) · [AI engine](#ai-engine) · [Roadmap](#roadmap) · [Contributors](CONTRIBUTORS.md)
 
 ![version](https://img.shields.io/badge/version-0.0.1-5ee7ff) ![react](https://img.shields.io/badge/react-18%20%7C%2019-61dafb) ![license](https://img.shields.io/badge/license-MIT-a78bfa) ![status](https://img.shields.io/badge/status-pre--release-ff7ab6)
 
@@ -25,6 +25,31 @@ Most "glassmorphism" libraries stop at `backdrop-filter: blur()`. liquid follows
 - **Built on Apple's guidelines.** Regular vs clear variants, 35% dimming for clear glass over bright content, prominent tint for primary actions only, and automatic support for Reduce Transparency, Increase Contrast and Reduce Motion.
 - **Zero setup styling.** Ships a pre-compiled stylesheet. Works with or without Tailwind in your app, and contains no global reset.
 - **No backend.** Pure client-side React. Nothing to host, nothing tracked.
+
+## Who it's for
+
+liquid is built for students putting together projects for internships, portfolios and coursework. Almost nobody writes UI by hand any more — you build with an AI assistant, and so do we. So the library is designed to be easy for an AI to read and use correctly, not only for a person.
+
+## AI engine
+
+> **Status: planned.** This is one of the main features of the docs site and is not built yet.
+
+The AI engine will let an AI assistant read everything about a component — what it is, its props, a working example, the design rules around it — directly from the site, in a form made for models. No web scraping, no guessing from rendered HTML.
+
+The goal is that it works with small models too, not only the largest ones: an assistant like Copilot or an older GPT model should be able to find the right component and use it correctly on the first try.
+
+### Using liquid with an AI assistant today
+
+Until the engine ships, point your assistant at these — each is small and self-contained:
+
+| To find | Read |
+| --- | --- |
+| Every component and its key props | the [Components](#components) table in this file |
+| Props shared by all components | [Glass settings](#glass-settings) in this file |
+| The full list of exports | `src/index.js` |
+| One component's source | `src/components/<category>/<Name>.jsx` (one component per file) |
+| A component's full props table and code sample | its entry in `playground/data/entries/` |
+| A working example | `playground/demos/<Name>Demo.jsx` |
 
 ## Installation
 
@@ -79,37 +104,119 @@ export default function App() {
 
 ## Components
 
+42 components in eight categories, the same ones the docs site and `src/index.js` use.
+
+**Surfaces**
+
 | Component | What it is | Key props |
 | --- | --- | --- |
 | `GlassSurface` | The base material. Put anything inside. | all [glass settings](#glass-settings), `children` |
 | `GlassCard` | Glass card with slots (media on any side, leading, eyebrow, title, subtitle, badge, actions, footer), or free-form children. Renders as any element. | `media`, `mediaPosition`, `mediaInset`, `title`, `footer`, `padding`, `as`, `href`, `interactive`, `selected`, `classNames` |
-| `GlassStatCard` | Dashboard metric: label, value, change vs last period, icon, sparkline. | `label`, `value`, `delta`, `deltaLabel`, `invertTrend`, `data`, `chart`, `size`, `loading` |
-| `GlassTable` | Data table: sorting, search, pagination, single/multi selection, expandable rows, loading and empty states, sticky header, column footers. Every state controlled or uncontrolled; `manual*` for server-side data. | `columns`, `data`, `sortable`, `searchable`, `pageSize`, `selectionMode`, `renderExpanded`, `density`, `dividers`, `toolbar`, `labels`, `classNames` |
-| `GlassCheckbox` | Checkbox with label, description and indeterminate state. | `checked`, `defaultChecked`, `onChange`, `indeterminate`, `label`, `size` |
-| `Sparkline` | Tiny line / area / bar chart for cards and table cells. | `data`, `type`, `color`, `height`, `smooth` |
-| `GlassButton` | Capsule button that swells under the pointer and springs back. | `size` (`sm`–`xl`), `prominent` |
-| `GlassTabBar` | Floating tab bar. Tap, or press and slide across it. | `items`, `value`, `onChange`, `showLabels`, `fullWidth` |
-| `GlassSegmented` | Segmented control with any number of options — text, icons, or both. | `options`, `value`, `onChange`, `showLabels`, `fullWidth` |
-| `GlassSwitch` | Toggle. Click it or slide the knob; the knob turns to glass while touched. | `checked`, `defaultChecked`, `onChange` |
-| `GlassSlider` | Slider whose thumb becomes a magnifying lens while dragged. | `value`, `defaultValue`, `min`, `max`, `step`, `onChange` |
+
+**Actions**
+
+| Component | What it is | Key props |
+| --- | --- | --- |
+| `GlassButton` | Capsule button that swells under the pointer and springs back. `magnetic` makes it lean toward the pointer; `state` (or an onClick that returns a Promise) shows loading → success / error in place. | `size` (`sm`–`xl`), `prominent`, `magnetic`, `state`, `stateContent` |
 | `GlassIconOrb` | Round glass button with an icon and optional label (photo tools, play/pause, quick actions). | `icon`, `label`, `labelPosition`, `size`, `prominent`, `active` |
 | `GlassOrbGroup` | Row/column of icon orbs from an items array, with optional single/multiple toggle selection. | `items`, `size`, `orientation`, `selectable`, `value`, `onChange` |
 | `GlassArrowButton` | Round glass previous/next button. | `direction`, `size`, `disabled` |
-| `GlassPageDots` | Page indicator; current dot stretches into a pill and can fill as an autoplay timer. | `count`, `value`, `onChange`, `maxDots`, `progressDuration`, `surface` |
-| `GlassCarousel` | Carousel with peeking slides, drag/swipe, keyboard, autoplay + pause, glass dots and arrows. Hero (centre) or shelf (start). | `items`/`renderItem` or children, `align`, `slideWidth`, `autoplay`, `interval`, `loop`, `dots`, `arrows`, `apiRef` |
+
+**Inputs**
+
+| Component | What it is | Key props |
+| --- | --- | --- |
+| `GlassTextField` | Text input with label, help text, error, icons or add-ons on either side, clear button, character count. `multiline` makes it a textarea that can grow. | `value`, `onChange`, `label`, `description`, `error`, `leading`, `trailing`, `clearable`, `showCount`, `multiline`, `size` |
+| `GlassSearchField` | Search box: magnifier, clear button, Enter submits, Escape clears, a shortcut (`/`, `mod+k`) focuses it from anywhere. | `value`, `onChange`, `onSubmit`, `shortcut`, plus every GlassTextField prop |
+| `GlassNumberField` | Number input with − / + buttons, arrow-key stepping, min / max, prefix or suffix. | `value`, `onChange`, `min`, `max`, `step`, `controls`, `leading`, `trailing` |
+| `GlassSelect` | Pick one or several from a glass list under the field. Search, groups, icons, descriptions, keyboard, form-ready with `name`. | `options`, `value`, `onChange`, `multiple`, `searchable`, `clearable`, `placeholder`, `renderOption`, `renderValue` |
+| `GlassCheckbox` | Checkbox with label, description and indeterminate state. | `checked`, `defaultChecked`, `onChange`, `indeterminate`, `label`, `size` |
+| `GlassRadioGroup` | Pick one: plain radio buttons, or each option on its own card. Native radios underneath. | `options`, `value`, `onChange`, `appearance`, `orientation`, `controlPosition`, `size` |
+| `GlassSwitch` | Toggle. Click it or slide the knob; the knob turns to glass while touched. | `checked`, `defaultChecked`, `onChange` |
+| `GlassSlider` | Slider whose thumb becomes a magnifying lens while dragged. | `value`, `defaultValue`, `min`, `max`, `step`, `onChange` |
+| `GlassSegmented` | Segmented control with any number of options — text, icons, or both. The selection slides as a glass lens, a flat pill or an underline. | `options`, `value`, `onChange`, `showLabels`, `fullWidth`, `indicator`, `surface` |
+
+**Overlays**
+
+| Component | What it is | Key props |
+| --- | --- | --- |
+| `GlassModal` | Dialog over a dimmed, blurred page, on the native `<dialog>` (focus kept inside, page inert and not scrollable, Escape closes). `placement` bottom / left / right makes a sheet or drawer. | `open`, `onOpenChange`, `trigger`, `title`, `description`, `footer`, `placement`, `size`, `dismissible` |
+| `GlassPopover` | Glass panel next to a trigger: filters, quick settings, small forms. | `trigger`, `open`, `onOpenChange`, `placement`, `offset`, `width`, `matchWidth` |
+| `GlassMenu` | Dropdown menu of actions: icons, shortcuts, check marks, danger tone, separators and labels, full keyboard support. | `trigger`, `items`, `onSelect`, `size`, `placement`, `renderItem` |
+| `GlassTooltip` | Short label in a glass bubble with an arrow, on hover or keyboard focus. | `content`, `placement`, `delay`, `arrow`, `maxWidth` |
+| `GlassToaster` + `toast()` | Notifications that stack in a corner and close on their own. `toast.success / error / warning / info`, actions, in-place updates. | `position`, `duration`, `max`, `width`, `renderToast` |
+
+Popover, menu, select list, tooltip and toaster open in the browser's top layer, so no parent can clip them (overflow, transforms) and glass inside glass still sees the page. Each flips to the other side when there's no room.
+
+**Navigation**
+
+| Component | What it is | Key props |
+| --- | --- | --- |
+| `GlassNavbar` | Site / app navigation bar: brand, links, actions. Links fold into a menu when the bar gets narrow. Floating or a flush full-width bar; optionally sticky. | `brand`, `links`, `actions`, `align`, `appearance`, `collapsed`, `sticky`, `linkAs`, `colors` |
+| `GlassSidebar` | Vertical navigation for apps and dashboards: header, grouped links with icons and badges, footer. Collapses to an icon-only rail. | `sections` / `items`, `value`, `onChange`, `collapsed`, `collapsible`, `header`, `footer`, `height`, `sticky`, `size`, `colors`, `renderItem` |
+| `GlassTabBar` | Floating tab bar. Tap, or press and slide across it. The selection slides as a glass lens, a flat pill or an underline. | `items`, `value`, `onChange`, `showLabels`, `fullWidth`, `indicator`, `surface` |
 | `GlassProductBar` | Floating, optionally sticky glass bar: title, links, secondary + primary action. | `title`, `subtitle`, `links`, `primaryAction`, `secondaryAction`, `sticky`, `linkAs` |
-| `GlassMediaCard` | Rounded photo/video card with caption below, over a gradient, or on glass; floats glass controls over the media. | `media`, `title`, `description`, `captionPosition`, `overlay`, `aspectRatio` |
-| `GlassBadge` | Status / count / tag label. Six tones or any colour; soft, solid, outline or glass; dot, pulse, icon, remove button. | `tone`, `appearance`, `size`, `dot`, `pulse`, `onRemove` |
-| `GlassAvatar` | Photo, initials or icon; name-based colour; falls back to initials if the photo fails; status dot, ring, corner badge. | `src`, `name`, `size`, `shape`, `appearance`, `status`, `ring`, `badge` |
-| `GlassAvatarGroup` | Overlapping avatars with “+N”, spread on hover, clickable. | `items`, `max`, `size`, `overlap`, `spreadOnHover`, `onItemClick`, `onMoreClick` |
-| `GlassProgress` | Progress bar: label + value, tones, stacked segments, indeterminate, glass track. | `value`, `max`, `label`, `showValue`, `tone`, `size`, `segments`, `indeterminate` |
-| `GlassProgressRing` | Circular progress with any centre content, optional glass disc. | `value`, `size`, `strokeWidth`, `tone`, `label`, `surface` |
+| `GlassPageDots` | Page indicator; current dot stretches into a pill and can fill as an autoplay timer. | `count`, `value`, `onChange`, `maxDots`, `progressDuration`, `surface` |
+
+**Data display**
+
+| Component | What it is | Key props |
+| --- | --- | --- |
+| `GlassTable` | Data table: sorting, search, pagination, single/multi selection, expandable rows, loading and empty states, sticky header, column footers. Every state controlled or uncontrolled; `manual*` for server-side data. | `columns`, `data`, `sortable`, `searchable`, `pageSize`, `selectionMode`, `renderExpanded`, `density`, `dividers`, `toolbar`, `labels`, `classNames` |
 | `GlassList` | iOS-style rows: leading, title, subtitle, trailing, chevron; inset dividers; buttons or links. | `items`, `onItemClick`, `dividers`, `density`, `title`, `footer`, `linkAs` |
 | `GlassDescriptionList` | Label → value pairs in rows, stacked or a grid. | `items`, `layout`, `columns`, `dividers`, `valueAlign` |
 | `GlassTimeline` | Activity / tracking timeline with dot or icon markers and pending steps. | `items`, `timePosition`, `markerSize`, `lineStyle`, `tone` |
 | `GlassAccordion` | Collapsible sections; single or multiple; joined or separated glass. | `items`, `type`, `value`, `onChange`, `indicator`, `appearance` |
+| `GlassAvatar` | Photo, initials or icon; name-based colour; falls back to initials if the photo fails; status dot, ring, corner badge. | `src`, `name`, `size`, `shape`, `appearance`, `status`, `ring`, `badge` |
+| `GlassAvatarGroup` | Overlapping avatars with “+N”, spread on hover, clickable. | `items`, `max`, `size`, `overlap`, `spreadOnHover`, `onItemClick`, `onMoreClick` |
+| `GlassBadge` | Status / count / tag label. Six tones or any colour; soft, solid, outline or glass; dot, pulse, icon, remove button. | `tone`, `appearance`, `size`, `dot`, `pulse`, `onRemove` |
+
+**Charts & progress**
+
+| Component | What it is | Key props |
+| --- | --- | --- |
+| `GlassStatCard` | Dashboard metric: label, value, change vs last period, icon, sparkline. `animate` counts the value up. | `label`, `value`, `animate`, `delta`, `deltaLabel`, `invertTrend`, `data`, `chart`, `size`, `loading` |
+| `AnimatedNumber` | A number that counts up when it scrolls into view and between values when it changes. Any Intl format, prefix, suffix. | `value`, `from`, `duration`, `easing`, `format`, `formatOptions`, `startOnView` |
+| `Sparkline` | Tiny line / area / bar chart for cards and table cells. | `data`, `type`, `color`, `height`, `smooth` |
 | `GlassBarList` | Ranked horizontal bars with labels inside (top pages, countries). | `items`, `sort`, `tone`, `limit`, `showShare`, `format` |
+| `GlassProgress` | Progress bar: label + value, tones, stacked segments, indeterminate, glass track. | `value`, `max`, `label`, `showValue`, `tone`, `size`, `segments`, `indeterminate` |
+| `GlassProgressRing` | Circular progress with any centre content, optional glass disc. | `value`, `size`, `strokeWidth`, `tone`, `label`, `surface` |
+
+**Media**
+
+| Component | What it is | Key props |
+| --- | --- | --- |
+| `GlassMediaCard` | Rounded photo/video card with caption below, over a gradient, or on glass; floats glass controls over the media. | `media`, `title`, `description`, `captionPosition`, `overlay`, `aspectRatio` |
+| `GlassCarousel` | Carousel with peeking slides, drag/swipe, keyboard, autoplay + pause, glass dots and arrows, thumbnails, parallax, and a full-screen lightbox on click. Hero (centre) or shelf (start). | `items`/`renderItem` or children, `align`, `slideWidth`, `autoplay`, `interval`, `loop`, `dots`, `arrows`, `apiRef`, `thumbnails`, `parallax`, `lightbox` |
+| `GlassLightbox` | Full-screen viewer for photos or any content: glass arrows and close button, counter, captions, arrow keys, swipe. | `items`, `open`, `onOpenChange`, `index`, `renderItem`, `renderCaption`, `loop` |
+
+**App-wide settings**
+
+| Component | What it is | Key props |
+| --- | --- | --- |
 | `GlassProvider` | Sets default glass settings for everything inside it. | any glass setting |
+### Non-glass components
+
+Not everything should be glass. Every component also ships as an ordinary opaque one under the plain name — drop the `Glass` prefix:
+
+```jsx
+import { Card, Button, Table, Navbar, Switch } from 'liquid';
+
+<Card title="Invoice #204">
+  <Button prominent>Pay now</Button>
+</Card>
+```
+
+`Surface`, `Card`, `Button`, `IconOrb`, `OrbGroup`, `ArrowButton`, `TextField`, `SearchField`, `NumberField`, `Select`, `Checkbox`, `RadioGroup`, `Switch`, `Slider`, `Segmented`, `Modal`, `Popover`, `Menu`, `Tooltip`, `Toaster`, `Navbar`, `Sidebar`, `TabBar`, `ProductBar`, `PageDots`, `Table`, `List`, `DescriptionList`, `Timeline`, `Accordion`, `Avatar`, `AvatarGroup`, `Badge`, `StatCard`, `BarList`, `Progress`, `ProgressRing`, `MediaCard`, `Carousel`, `Lightbox`.
+
+They take the same props and behave the same; only the material differs (no lens, frost or light, and no per-element filter, so they are also the cheapest to render). On a non-glass component:
+
+- `variant="clear"` is an outline: transparent with a border.
+- `prominent` / `tint` fill the surface with the colour.
+- `shadow` and `radius` work as usual; the lens settings do nothing.
+- Colours come from `--lg-solid` (surface), `--lg-solid-border` and `--lg-text`.
+
+Two other ways to get the same thing: `material="solid"` on a single glass component, or `<GlassProvider material="solid">` to switch a whole page or section. Inside a non-glass component, set `material="glass"` on a child to bring glass back for that one element.
 
 ### Tab bar and segmented content
 
@@ -140,6 +247,8 @@ Both controls support click, keyboard (arrow keys, Home, End) and press-and-slid
 | `useTableState(options)` | All of GlassTable's logic (sort, search, paging, selection, expansion) without markup — build a fully custom table. |
 | `useControllable(value, defaultValue, onChange)` | Controlled/uncontrolled state helper used by every component. |
 | `useAutoplay({ enabled, paused, interval, onTick, resetKey })` | Pausable timer (keeps elapsed time across pauses) — drives carousel autoplay. |
+| `usePopover({ open, anchorId, placement, offset, matchWidth, onDismiss })` | Your own floating panel: shows a `popover="manual"` element in the top layer next to an anchor, keeps it placed, closes on Escape / outside press. `placeFloating(anchor, el, placement)` is just the placement maths. |
+| `useMagnetic(ref, { strength, range })` | Make any element lean toward the pointer as it comes near (what `magnetic` on GlassButton uses). |
 
 ## Glass settings
 
@@ -147,6 +256,7 @@ Every component accepts these props. `<GlassProvider>` accepts them too, as defa
 
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
+| `material` | `'glass' \| 'solid'` | `'glass'` | Solid is an ordinary opaque surface. See [Non-glass components](#non-glass-components). |
 | `variant` | `'regular' \| 'clear'` | `'regular'` | Regular frosts for legibility. Clear is highly translucent — use only over rich media. |
 | `light` | `boolean` | `true` | Pointer-following specular highlight and rim light. |
 | `lightIntensity` | `number` | `0.9` | Highlight and rim strength, 0–1.5. |
@@ -161,6 +271,7 @@ Every component accepts these props. `<GlassProvider>` accepts them too, as defa
 | `dim` | `boolean` | `false` | 35% dark layer — Apple's recommendation for clear glass over bright content. |
 | `tint` | `string` | – | Stained-glass colour. Reserve for primary actions. |
 | `radius` | `number \| string` | `28` | Corner radius. Tailwind `rounded-*` classes also work. |
+| `colors` | `object` | – | Colours for this component and its parts. See [Customising a component](#customising-a-component). |
 
 ```jsx
 import { GlassProvider } from 'liquid';
@@ -181,12 +292,68 @@ Colours are CSS variables — override them on `:root` or on any parent element.
   --lg-tab-active: var(--lg-accent);  /* tint the selected tab (default: text colour) */
   --lg-radius: 24px;
   --lg-text: #f5f5f7;
+  --lg-solid: #16161a;                /* surface of non-glass components */
 }
 ```
 
 Dark mode follows the OS. Force it with `data-theme="dark"` on `<html>` (or `class="dark"` on any parent); force light with `data-theme="light"`.
 
 `className` overrides merge cleanly thanks to [tailwind-merge](https://github.com/dcastil/tailwind-merge) — `<GlassCard className="p-10">` replaces the default padding instead of fighting it.
+
+## Customising a component
+
+The rule for this library: if you can see it, you can change it. There are four levers, from broad to precise.
+
+**1. `colors`, on every component.** Any CSS colour for each key; set only the ones you need.
+
+```jsx
+<GlassSidebar
+  colors={{
+    background: '#1e3a8a',   // the surface itself
+    text: '#fff',
+    active: '#30d158',       // highlight of the selected item
+    activeText: '#000',
+    hover: 'rgb(255 255 255 / 0.1)',
+  }}
+/>
+```
+
+| Key | Changes |
+| --- | --- |
+| `background` | The component's surface (same as `tint`). Use a translucent colour on glass to keep the lens visible. |
+| `text`, `muted` | Main and secondary text. |
+| `accent`, `onAccent` | Primary colour (checked radios, prominent buttons, focus outline, slider fill) and the text on it. |
+| `hover`, `active`, `activeText` | Row / link hover, the selected row's highlight, and its text. |
+| `divider`, `border` | Lines between parts, and the outline of non-glass surfaces. |
+| `track`, `field` | Unfilled tracks (switch, progress, radio) and small inset fills. |
+
+**2. Per-item styling.** Each entry of an items array takes its own `className` and `style`: sidebar, navbar, radio group, tab bar, segmented, orb group, list, description list, timeline, accordion and bar list. The sidebar and navbar also take `color`, `background`, `activeColor` and `activeBackground` per item, and the radio group takes `color` per option:
+
+```jsx
+<GlassSidebar
+  items={[
+    { value: 'home', label: 'Home', background: '#ff375f', color: '#fff' }, // only Home is highlighted
+    { value: 'inbox', label: 'Inbox', activeBackground: '#ffd60a', activeColor: '#000' },
+  ]}
+/>
+```
+
+**3. `classNames`, for every part.** Each component documents its part names (for example `header`, `item`, `icon`, `label`, `badge`, `footer` on the sidebar). Pass your own class, or Tailwind utilities.
+
+**4. Size and layout props, then render functions.** `size`, `radius`, `width`, `height`, `labels` for every visible string, and `renderItem`-style escape hatches where a part needs to be replaced outright.
+
+### A sidebar as tall as the page
+
+`GlassSidebar` fills its parent by default (`height="100%"`). For an app shell, give it the viewport height and make it stick:
+
+```jsx
+<div style={{ display: 'flex' }}>
+  <GlassSidebar height="100dvh" sticky radius={0} items={items} />
+  <main style={{ flex: 1 }}>…</main>
+</div>
+```
+
+`height` takes any number or CSS length (`480`, `'100dvh'`, `'calc(100vh - 64px)'`).
 
 ## Browser support
 
@@ -197,12 +364,15 @@ Dark mode follows the OS. Force it with `data-theme="dark"` on `<html>` (or `cla
 
 Lensing uses `backdrop-filter: url(#svg-filter)`, which currently renders only in Chromium. Fallback is automatic — no configuration needed.
 
+The overlays use the Popover API and `<dialog>`: Chrome / Edge 114+, Safari 17+, Firefox 125+.
+
 ## Accessibility
 
 - **Reduce Transparency** → glass becomes a solid panel.
 - **Increase Contrast** → adds a visible outline.
 - **Reduce Motion** → springs, stretch and slide animations are disabled.
 - Tab bar and segmented controls use proper `tablist` / `radiogroup` roles with roving focus and full keyboard support. Switch and slider expose `switch` / `slider` roles and ARIA values.
+- Modal is a native modal `<dialog>`; select is a `listbox` with `aria-activedescendant`; menu items are `menuitem` / `menuitemcheckbox` with arrow-key focus; tooltips use `role="tooltip"` and `aria-describedby`; error toasts are `role="alert"`, the rest `status`. Escape closes the top-most overlay only.
 - Icon-only items take an `aria-label`; when `showLabels={false}`, labels become the accessible names automatically.
 
 ## Framework notes
@@ -241,15 +411,19 @@ The docs site shows every component over high-contrast photos, with a live **Cus
 
 ```
 src/                     ← the npm package
-  components/            one component per file (GlassButton.jsx, GlassTabBar.jsx, …)
+  components/            one component per file, in a folder per category:
+    surfaces/ actions/ inputs/ overlays/ navigation/ data-display/ charts/ media/
+    shared/              GlassProvider, and internals used by more than one category
   engine/                edgeMap.js (lens displacement map), GlassFilter.jsx (SVG filter)
-  hooks/                 useLiquidGlass, usePointerLight, useSlidingSelection
+  hooks/                 useLiquidGlass, usePointerLight, usePopover, useSlidingSelection
   context.js             glass defaults, provider context, prop helpers
+  solid.js               the non-glass twins (Button, Card, …)
   styles.css             Tailwind v4 source → compiled to dist/styles.css
   index.js               public exports
 
 playground/              ← docs site (not published)
-  data/registry.js       one entry per component page
+  data/registry.js       the categories: which component goes where, and the landing page's featured list
+  data/entries/          one entry per component page
   demos/                 the live preview for each page
   pages/, layout/, ui/   site shell and building blocks
   assets/bg/             high-contrast background photos
@@ -257,15 +431,16 @@ playground/              ← docs site (not published)
 
 ### Adding a component
 
-1. Create `src/components/GlassThing.jsx` (one component per file, JavaScript, Tailwind classes).
+1. Create `src/components/<category>/GlassThing.jsx` (one component per file, JavaScript, Tailwind classes). The folders match the categories in the docs.
 2. Accept the glass settings with `splitGlassProps` + `useLiquidGlass`.
-3. Export it from `src/index.js`.
-4. Add a demo in `playground/demos/ThingDemo.jsx` and an entry in `playground/data/registry.js`.
-5. Check it in Chrome **and** Safari/Firefox (fallback), with Reduce Motion and Reduce Transparency on.
+3. Export it from `src/index.js` under its category, and add its non-glass twin to `src/solid.js`.
+4. Add a demo in `playground/demos/ThingDemo.jsx` and an entry in `playground/data/entries/`, then list the entry under its category in `playground/data/registry.js`. That one list places it in the sidebar and on the landing page.
+5. Check it in Chrome **and** Safari/Firefox (fallback), with Reduce Motion and Reduce Transparency on, and with Material set to Solid.
+6. Run `npm run check` (builds, then verifies every non-glass twin renders solid).
 
 ### Contributing
 
-Issues and pull requests are welcome. Please keep to the house rules: plain JavaScript (no TypeScript), Tailwind v4 for styling, one component per `.jsx` file, and Apple's Liquid Glass guidelines for anything visual.
+Issues and pull requests are welcome. The team is listed in [CONTRIBUTORS.md](CONTRIBUTORS.md). Please keep to the house rules: plain JavaScript (no TypeScript), Tailwind v4 for styling, one component per `.jsx` file, and Apple's Liquid Glass guidelines for anything visual.
 
 ## Roadmap
 
@@ -280,13 +455,17 @@ Issues and pull requests are welcome. Please keep to the house rules: plain Java
 - [x] Table (sorting, search, paging, selection, expandable rows)
 - [x] Stat card, sparkline, checkbox
 - [ ] Shopping cart: product card, quantity stepper, cart drawer, checkout summary
-- [ ] Input, Search field, Select / Menu, Popover, Modal / Sheet, Toast
+- [x] Text field (and textarea), Number field, Radio group
+- [x] Search field, Select / Menu, Popover, Modal / Sheet, Toast, Tooltip
 
 **v0.3 — layouts**
-- [ ] Navbar, Sidebar, Hero, Dashboard shell, Pricing, Footer
+- [x] Navbar, Sidebar
+- [x] Non-glass twin of every component (`Button`, `Card`, `Table`, …)
+- [ ] Hero, Dashboard shell, Pricing, Footer
 - [ ] Glass containers that blend and morph neighbouring shapes (Apple's `GlassEffectContainer`)
 
 **v1.0 — target: 23 November 2026** (100+ components)
+- [ ] AI engine: component reference that AI assistants read directly, small models included
 - [ ] Stable API, semantic versioning
 - [ ] Automated tests and visual regression checks
 - [ ] Hosted docs site

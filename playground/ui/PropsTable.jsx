@@ -1,4 +1,6 @@
-export function PropsTable({ rows }) {
+export function PropsTable({ rows: all }) {
+  // A page's own row for a prop (e.g. colors) comes first and replaces the shared one.
+  const rows = all.filter((r, i) => all.findIndex((x) => x[0] === r[0]) === i);
   return (
     <section className="overflow-hidden rounded-2xl bg-panel ring-1 ring-line">
       <header className="flex items-center justify-between px-5 py-4">

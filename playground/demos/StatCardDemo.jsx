@@ -11,6 +11,7 @@ export function StatCardDemo({ p }) {
       radius={p.radius}
       label={p.label}
       value={p.value}
+      animate={p.animate ? { duration: p.duration } : false}
       prefix={p.prefix}
       suffix={p.suffix}
       delta={p.delta}

@@ -9,11 +9,18 @@ function attr(key, value) {
   return `${key}={${typeof value === 'object' ? JSON.stringify(value) : value}}`;
 }
 
+/** Glass settings that do nothing on a solid surface. */
+const LENS_ONLY = ['material', 'light', 'lightIntensity', 'thickness', 'refraction', 'chromatic', 'liquidity', 'blur', 'saturation', 'brightness', 'dim'];
+
+/** GlassButton → Button: the non-glass twin's name, everywhere in a snippet. */
+export const plainNames = (code) => code.replace(/\bGlass(?!Provider\b)(?=[A-Z])/g, '');
+
 /**
  * Print a JSX element, including only props that differ from the defaults.
  * Wrap a value as { raw: 'expr' } to print it unquoted: prop={expr}.
  */
 export function jsx(name, props, children, baseline = {}) {
+  if (props.material === 'solid') props = Object.fromEntries(Object.entries(props).filter(([k]) => !LENS_ONLY.includes(k)));
   const libDefaults = { ...GLASS_DEFAULTS, blur: props.variant === 'clear' ? 0.5 : 6, ...baseline };
   const attrs = Object.entries(props)
     .filter(([k, v]) => v !== undefined && v !== libDefaults[k] && !(v === false && libDefaults[k] === undefined))

@@ -7,7 +7,6 @@ const BASELINE = { chart: 'area', size: 'md', invertTrend: false, loading: false
 export const STAT_CARD_ENTRY = {
   slug: 'glass-stat-card',
   name: 'Glass Stat Card',
-  group: 'Data Display',
   tagline:
     'Metric card for dashboards: a label, a big value, the change versus last period, an icon and a sparkline. Up is green, down is red — or flip it for costs and latency. Accepts every Glass Card prop.',
   Demo: StatCardDemo,
@@ -26,12 +25,16 @@ export const STAT_CARD_ENTRY = {
     size: 'md',
     loading: false,
     interactive: false,
+    animate: true,
+    duration: 1200,
   }),
   controls: [
     { key: 'width', label: 'Width', type: 'range', min: 200, max: 520, step: 1, unit: 'px' },
     { key: 'radius', label: 'Radius', type: 'range', min: 0, max: 48, step: 1, unit: 'px' },
     { key: 'label', label: 'Label', type: 'text' },
     { key: 'value', label: 'Value', type: 'range', min: 0, max: 100000, step: 50 },
+    { key: 'animate', label: 'Count up', type: 'toggle' },
+    { key: 'duration', label: 'Count duration', type: 'range', min: 200, max: 4000, step: 100, unit: 'ms' },
     { key: 'prefix', label: 'Prefix', type: 'text' },
     { key: 'suffix', label: 'Suffix', type: 'text' },
     { key: 'delta', label: 'Change %', type: 'range', min: -50, max: 50, step: 0.1 },
@@ -51,6 +54,7 @@ export const STAT_CARD_ENTRY = {
       {
         label: p.label,
         value: p.value,
+        animate: p.animate ? (p.duration === 1200 ? true : { raw: `{ duration: ${p.duration} }` }) : undefined,
         prefix: p.prefix,
         suffix: p.suffix,
         delta: p.delta,
@@ -72,7 +76,8 @@ export const STAT_CARD_ENTRY = {
     ['label', 'ReactNode', '-', 'What the number is.'],
     ['value', 'number | ReactNode', '-', 'The metric. Numbers get thousands separators.'],
     ['prefix / suffix', 'string', "''", "Around a numeric value: '$', '%', ' ms'."],
-    ['format', '(value) => ReactNode', '-', 'Full control over how the value is shown (currency, compact 48.2K…).'],
+    ['format', '(value) => ReactNode', '-', 'Full control over how the value is shown (currency, compact 48.2K…). Must return text when animate is on.'],
+    ['animate', 'boolean | AnimatedNumber options', 'false', 'Count up to the value when the card comes into view, and between values when it changes. { duration, from, easing, decimals, startOnView }.'],
     ['delta', 'number | string', '-', "Change. A number prints as +12.4%; a string ('-3 users') is shown as is."],
     ['deltaFormat', '(delta) => ReactNode', '+n%', 'How a numeric delta is printed.'],
     ['deltaLabel', 'ReactNode', '-', "Context for the change, e.g. 'vs last month'."],

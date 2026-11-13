@@ -4,7 +4,7 @@ import { Backdrop } from './Backdrop';
 import { Icon } from './Icon';
 
 // Pointer-downs on these are left to the component (clicks, slides) instead of moving it.
-const INTERACTIVE = 'button, input, select, textarea, label, a, [role="button"], [role="slider"], [role="switch"], [role="radio"], [role="radiogroup"], [role="tablist"], [aria-roledescription="carousel"], table';
+const INTERACTIVE = 'button, input, select, textarea, label, a, [role="button"], [role="slider"], [role="switch"], [role="radio"], [role="radiogroup"], [role="tablist"], [aria-roledescription="carousel"], table, [popover], dialog';
 
 /** Preview area: a photo backdrop with the component centred and draggable over it. */
 export function Stage({ bgId, children, height }) {

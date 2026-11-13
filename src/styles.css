@@ -29,11 +29,13 @@
     --lg-switch-on: #30d158;
     --lg-tab-active: currentColor; /* monochrome over colourful content (Apple HIG); set to var(--lg-accent) to tint */
     --lg-thumb-rest: rgb(255 255 255 / 0.6);
+    --lg-solid: #fff; /* surface colour of non-glass (material="solid") components */
     --lg-spring: cubic-bezier(0.34, 1.45, 0.64, 1);
 
     /* Content tokens (tables, cards). Built on currentColor, so they follow the glass text colour in light and dark. */
     --lg-muted: color-mix(in srgb, currentColor 62%, transparent);
     --lg-divider: color-mix(in srgb, currentColor 13%, transparent);
+    --lg-solid-border: color-mix(in srgb, currentColor 12%, transparent);
     --lg-field: color-mix(in srgb, currentColor 9%, transparent);
     --lg-head-bg: color-mix(in srgb, currentColor 4%, transparent);
     --lg-row-hover: color-mix(in srgb, currentColor 6%, transparent);
@@ -58,6 +60,7 @@
       --lg-text: #f5f5f7;
       --lg-track: rgb(120 120 128 / 0.36);
       --lg-thumb-rest: rgb(255 255 255 / 0.2);
+      --lg-solid: #1c1c1e;
     }
   }
   :root[data-theme='dark'],
@@ -67,6 +70,7 @@
     --lg-text: #f5f5f7;
     --lg-track: rgb(120 120 128 / 0.36);
     --lg-thumb-rest: rgb(255 255 255 / 0.2);
+    --lg-solid: #1c1c1e;
   }
 }
 
@@ -152,10 +156,39 @@
     mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
     mask-composite: exclude;
   }
+
+  /* ---- Non-glass material: an ordinary opaque surface. No lens, frost or light layers. ---- */
+  &[data-material='solid'] {
+    background: var(--lg-solid);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow:
+      inset 0 0 0 1px var(--lg-solid-border),
+      0 1px 2px rgb(0 0 0 / calc(var(--lg-shadow) * 0.16)),
+      0 calc(var(--lg-shadow) * 8px) calc(var(--lg-shadow) * 24px) rgb(0 0 0 / calc(var(--lg-shadow) * 0.18));
+  }
+  &[data-material='solid']::before,
+  &[data-material='solid']::after { display: none; }
+
+  /* clear → outline: see-through, border only */
+  &[data-material='solid'][data-variant='clear'] {
+    background: transparent;
+    box-shadow: inset 0 0 0 1px var(--lg-solid-border);
+  }
+
+  /* tint → filled with the colour at full opacity (prominent buttons) */
+  &[data-material='solid'][data-tinted] {
+    background: var(--lg-tint);
+    background: rgb(from var(--lg-tint) r g b / 1);
+    box-shadow:
+      0 1px 2px rgb(0 0 0 / calc(var(--lg-shadow) * 0.16)),
+      0 calc(var(--lg-shadow) * 8px) calc(var(--lg-shadow) * 24px) rgb(0 0 0 / calc(var(--lg-shadow) * 0.18));
+  }
 }
 
 /* ---------- Switch / slider knobs: solid at rest, glass while touched (Apple HIG) ---------- */
-.lg-knob:not([data-active]) {
+.lg-knob:not([data-active]),
+.lg-knob[data-material='solid'] {
   background: #fff;
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
@@ -174,6 +207,12 @@
 .lg-thumb:not([data-active])::before,
 .lg-thumb:not([data-active])::after { opacity: 0; }
 
+/* Non-glass thumb: a flat pill, at rest and while sliding */
+.lg-thumb[data-material='solid'] {
+  background: var(--lg-active-fill);
+  box-shadow: none;
+}
+
 /* ---------- Responsive parts ----------
    Plain CSS, not Tailwind breakpoint variants: the library's utilities layer
    merges with the host app's, so an app's later `.hidden`/`.flex` would win. */
@@ -181,6 +220,28 @@
 .lg-bar-links { display: none; }
 @media (min-width: 480px) { .lg-bar-subtitle { display: inline; } }
 @media (min-width: 720px) { .lg-bar-links { display: flex; } }
+
+/* Navbar: links fold into a menu when the bar itself (not the viewport) is narrow.
+   data-collapsed="true" / "false" on the root forces one or the other. */
+.lg-nav { container: lg-nav / inline-size; }
+.lg-nav-desktop { display: none; }
+.lg-nav-toggle { display: grid; }
+@container lg-nav (min-width: 720px) {
+  .lg-nav:not([data-collapsed]) .lg-nav-desktop { display: flex; }
+  .lg-nav:not([data-collapsed]) :is(.lg-nav-toggle, .lg-nav-menu) { display: none; }
+}
+.lg-nav[data-collapsed='false'] .lg-nav-desktop { display: flex; }
+.lg-nav[data-collapsed='false'] :is(.lg-nav-toggle, .lg-nav-menu) { display: none; }
+
+/* Menus and popovers: fade + rise in */
+@keyframes lg-pop-in { from { opacity: 0; translate: 0 -6px; } }
+.lg-pop-in { animation: lg-pop-in 0.22s ease-out; }
+@media (prefers-reduced-motion: reduce) { .lg-pop-in { animation: none; } }
+
+/* Number field: hide the browser's own spinner (we draw − / + buttons) */
+.lg-no-spin { -moz-appearance: textfield; appearance: textfield; }
+.lg-no-spin::-webkit-inner-spin-button,
+.lg-no-spin::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
 
 /* Indeterminate progress sweep */
 @keyframes lg-progress-sweep { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
@@ -191,9 +252,62 @@
 @keyframes lg-dot-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 .lg-dot-fill { animation: lg-dot-progress linear forwards; }
 
+
+/* ---------- Floating panels: popover, menu, select list, tooltip, toaster ----------
+   They are [popover] elements shown in the top layer, so no parent can clip them
+   (overflow, transforms) and glass inside glass still sees the page. Clear the UA box;
+   in a layer, so Tailwind classes on them still win. */
+@layer components {
+  .lg-floating {
+    position: fixed; inset: auto; margin: 0; border: 0; padding: 0;
+    background: none; color: inherit; overflow: visible; width: max-content; height: auto;
+  }
+
+  /* Modal / sheet: a <dialog> opened with showModal(). */
+  .lg-dialog {
+    inset: 0; margin: auto; border: 0; padding: 0; background: none; color: inherit; overflow: visible;
+    width: min(var(--lg-dialog-w, 520px), 100% - 1rem); max-width: none; max-height: calc(100% - 1rem);
+  }
+  .lg-dialog[open] { display: flex; flex-direction: column; }
+  .lg-dialog > * { animation: lg-dialog-in 0.34s cubic-bezier(0.2, 0.9, 0.3, 1); }
+  .lg-dialog[data-placement='top'] { margin-top: 8vh; --lg-from: 0 -16px; }
+  .lg-dialog[data-placement='bottom'] { margin-bottom: 0.5rem; --lg-from: 0 48px; }
+  .lg-dialog:is([data-placement='left'], [data-placement='right']) { height: calc(100% - 1rem); max-height: none; }
+  .lg-dialog[data-placement='left'] { margin-left: 0.5rem; --lg-from: -48px 0; }
+  .lg-dialog[data-placement='right'] { margin-right: 0.5rem; --lg-from: 48px 0; }
+  .lg-dialog[data-placement='fill'] { margin: 0; width: 100%; height: 100%; max-height: none; --lg-from: 0 0; }
+  .lg-dialog::backdrop {
+    background: var(--lg-overlay, rgb(0 0 0 / 0.35));
+    backdrop-filter: blur(var(--lg-overlay-blur, 4px));
+    animation: lg-fade 0.2s ease-out;
+  }
+  :root:has(.lg-dialog:modal) { overflow: hidden; } /* no page scroll behind a modal */
+
+  /* Tooltip arrow: a triangle outside the bubble, frosted like it. */
+  .lg-arrow {
+    position: absolute; width: 14px; height: 7px;
+    background: var(--lg-tint); backdrop-filter: blur(var(--lg-blur, 6px)) saturate(1.6);
+  }
+  [data-material='solid'] > .lg-arrow { background: var(--lg-solid); backdrop-filter: none; }
+  [data-side='top'] > .lg-arrow { top: 100%; left: calc(var(--lg-arrow) - 7px); clip-path: polygon(0 0, 100% 0, 50% 100%); }
+  [data-side='bottom'] > .lg-arrow { bottom: 100%; left: calc(var(--lg-arrow) - 7px); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+  [data-side='left'] > .lg-arrow { left: 100%; top: calc(var(--lg-arrow) - 7px); width: 7px; height: 14px; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+  [data-side='right'] > .lg-arrow { right: 100%; top: calc(var(--lg-arrow) - 7px); width: 7px; height: 14px; clip-path: polygon(100% 0, 100% 100%, 0 50%); }
+}
+@keyframes lg-dialog-in { from { opacity: 0; translate: var(--lg-from, 0 12px); scale: 0.97; } }
+@keyframes lg-fade { from { opacity: 0; } }
+@keyframes lg-toast-in { from { opacity: 0; translate: var(--lg-from, 0 12px); scale: 0.96; } }
+.lg-toast-in { animation: lg-toast-in 0.36s cubic-bezier(0.2, 0.9, 0.3, 1.15); }
+@media (prefers-reduced-motion: reduce) {
+  .lg-dialog > *, .lg-dialog::backdrop, .lg-toast-in { animation: none; }
+}
+
+/* Search field: we draw our own clear button. */
+.lg-search::-webkit-search-cancel-button { -webkit-appearance: none; }
+
 /* ---------- Accessibility ---------- */
 @media (prefers-reduced-transparency: reduce) {
-  .glass,
+  .glass:not([data-material='solid']),
   .glass[data-refract] {
     background: color-mix(in srgb, Canvas 92%, transparent);
     -webkit-backdrop-filter: none;

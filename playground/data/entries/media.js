@@ -1,7 +1,8 @@
 import { CarouselDemo } from '../../demos/CarouselDemo';
+import { LightboxDemo } from '../../demos/LightboxDemo';
 import { MediaCardDemo } from '../../demos/MediaCardDemo';
 import { imp, jsx } from '../../lib/codegen';
-import { GLASS_PROPS, glassControls, glassValues, pickGlass } from '../glass';
+import { GLASS_PROPS, glassControls, glassValues, pickColors, pickGlass } from '../glass';
 
 const CAROUSEL_BASELINE = {
   align: 'center',
@@ -18,6 +19,9 @@ const CAROUSEL_BASELINE = {
   inactiveScale: 1,
   slideRadius: 28,
   draggable: true,
+  parallax: 0,
+  thumbnails: false,
+  lightbox: false,
   thickness: 26,
   refraction: 60,
 };
@@ -25,7 +29,6 @@ const CAROUSEL_BASELINE = {
 export const CAROUSEL_ENTRY = {
   slug: 'glass-carousel',
   name: 'Glass Carousel',
-  group: 'Media',
   tagline:
     'Slide carousel with peeking neighbours. Drag or swipe, use the arrow keys, click a peeking slide, or let it autoplay — the current dot fills up as a timer and a glass button pauses it. Centre it as a hero, or align it to the start as a shelf of cards.',
   Demo: CarouselDemo,
@@ -48,6 +51,9 @@ export const CAROUSEL_ENTRY = {
     inactiveScale: 1,
     slideRadius: 28,
     draggable: true,
+    parallax: 0.3,
+    thumbnails: false,
+    lightbox: true,
     thickness: 12,
     refraction: 45,
   }),
@@ -83,6 +89,9 @@ export const CAROUSEL_ENTRY = {
     { key: 'pauseOnHover', label: 'Pause on hover', type: 'toggle' },
     { key: 'loop', label: 'Loop', type: 'toggle' },
     { key: 'draggable', label: 'Drag / swipe', type: 'toggle' },
+    { key: 'parallax', label: 'Parallax', type: 'range', min: 0, max: 0.6, step: 0.05 },
+    { key: 'thumbnails', label: 'Thumbnails', type: 'toggle' },
+    { key: 'lightbox', label: 'Click to open full screen', type: 'toggle' },
     ...glassControls(),
   ],
   code: (p) => {
@@ -112,6 +121,9 @@ export const CAROUSEL_ENTRY = {
           inactiveScale: p.inactiveScale,
           slideRadius: cards ? 0 : p.slideRadius,
           draggable: p.draggable,
+          parallax: cards ? undefined : p.parallax,
+          thumbnails: p.thumbnails,
+          lightbox: p.lightbox,
           ...pickGlass(p),
         },
         null,
@@ -139,9 +151,14 @@ export const CAROUSEL_ENTRY = {
     ['inactiveOpacity / inactiveScale', 'number', '1 / 1', 'Fade or shrink slides that are not current.'],
     ['slideRadius', 'number | string', '28', 'Corner radius of each slide.'],
     ['duration / easing', 'number / string', '650 / ease-out', 'Slide animation.'],
-    ['apiRef', 'Ref<{ next, prev, goTo, play, pause }>', '-', 'Drive the carousel from your own buttons.'],
+    ['parallax', 'number | boolean', '0', 'Slide content drifts against the motion, 0–1 (true = 0.3). Best with photos that fill the slide.'],
+    ['thumbnails', 'boolean | ReactNode[] | (item, i) => ReactNode', '-', 'A strip of previews under the slides. true uses image items (a URL string, or an object with src).'],
+    ['thumbnailSize', 'number', '56', 'px.'],
+    ['lightbox', 'boolean', 'false', 'Clicking the current slide opens it full screen in a Glass Lightbox, in sync with the carousel.'],
+    ['renderLightboxItem / lightboxProps', 'function / object', '-', 'What the lightbox shows (default: the image, or the slide), and any other Glass Lightbox prop (renderCaption, labels…).'],
+    ['apiRef', 'Ref<{ next, prev, goTo, play, pause, openLightbox }>', '-', 'Drive the carousel from your own buttons.'],
     ['labels', 'object', 'English', 'carousel, slide(n, total), previous, next, play, pause, page(n).'],
-    ['classNames', 'object', '-', 'viewport, track, slide, activeSlide, controls, dots, arrows, play.'],
+    ['classNames', 'object', '-', 'viewport, track, slide, activeSlide, parallax, controls, dots, arrows, play, thumbnails, thumbnail, activeThumbnail.'],
     ...GLASS_PROPS.map((r) => (r[0] === 'variant' ? [r[0], r[1], r[2], 'Glass settings apply to the controls (dots, arrows, play button).'] : r)),
   ],
 };
@@ -149,7 +166,6 @@ export const CAROUSEL_ENTRY = {
 export const MEDIA_CARD_ENTRY = {
   slug: 'glass-media-card',
   name: 'Glass Media Card',
-  group: 'Media',
   tagline:
     'Rounded photo or video card with a caption — under the media, over it on a gradient, or on a floating glass panel. Float glass controls on top, like a palette of photo tools.',
   Demo: MediaCardDemo,
@@ -218,5 +234,57 @@ export const MEDIA_CARD_ENTRY = {
     ['children', 'ReactNode', '-', 'Extra caption content (buttons, links).'],
     ['classNames', 'object', '-', 'media, image, overlay, caption, title, description, footnote.'],
     ...GLASS_PROPS.filter((r) => r[0] !== 'radius').map((r) => (r[0] === 'variant' ? [r[0], r[1], r[2], 'Glass settings apply to the glass caption panel.'] : r)),
+  ],
+};
+
+export const LIGHTBOX_ENTRY = {
+  slug: 'glass-lightbox',
+  name: 'Glass Lightbox',
+  tagline: 'Full-screen viewer for photos, or anything else, with glass controls: arrows, close, a counter and captions. Arrow keys and swipes move; Escape or a press on the dark backdrop closes. The carousel opens one with a single prop.',
+  Demo: LightboxDemo,
+  defaults: glassValues({ loop: true, counter: true, arrows: true, captions: true, controlSize: 'md', overlay: '', thickness: 12, refraction: 45 }),
+  controls: [
+    { key: 'loop', label: 'Loop', type: 'toggle' },
+    { key: 'counter', label: 'Counter', type: 'toggle' },
+    { key: 'arrows', label: 'Arrows', type: 'toggle' },
+    { key: 'captions', label: 'Captions', type: 'toggle' },
+    { key: 'controlSize', label: 'Control size', type: 'select', options: ['sm', 'md', 'lg'] },
+    { key: 'overlay', label: 'Backdrop colour', type: 'color' },
+    ...glassControls(),
+  ],
+  code: (p) =>
+    imp('GlassLightbox') +
+    "const photos = [{ src: '/fjord.jpg', alt: 'Fjord', caption: 'Northern Water' }, /* … */];\nconst [open, setOpen] = useState(false);\nconst [index, setIndex] = useState(0);\n\n" +
+    jsx(
+      'GlassLightbox',
+      {
+        items: { raw: 'photos' },
+        open: { raw: 'open' },
+        onOpenChange: { raw: 'setOpen' },
+        index: { raw: 'index' },
+        onIndexChange: { raw: 'setIndex' },
+        loop: p.loop ? undefined : { raw: 'false' },
+        counter: p.counter ? undefined : { raw: 'false' },
+        arrows: p.arrows ? undefined : { raw: 'false' },
+        controlSize: p.controlSize === 'md' ? undefined : p.controlSize,
+        colors: pickColors({ overlay: p.overlay }),
+        ...pickGlass(p),
+      },
+      null,
+      { thickness: 12, refraction: 45 },
+    ),
+  props: [
+    ['items', '(string | { src, alt?, caption? } | any)[]', '[]', 'Image URLs, image objects, or anything you render with renderItem.'],
+    ['renderItem', '(item, index) => ReactNode', '-', 'Custom content per item (video, a card, a map…).'],
+    ['renderCaption', '(item, index) => ReactNode', 'item.caption', 'Text under the item.'],
+    ['open / defaultOpen / onOpenChange', 'boolean', 'false', 'Controlled or uncontrolled.'],
+    ['index / defaultIndex / onIndexChange', 'number', '0', 'Which item is shown.'],
+    ['loop', 'boolean', 'true', 'Wrap around at the ends.'],
+    ['counter / arrows', 'boolean', 'true', 'The “3 / 12” counter and the glass arrows.'],
+    ['controlSize', "'xs' … 'xl' | number", "'md'", 'Size of the arrow and close orbs.'],
+    ['colors', 'object', '-', 'overlay is the backdrop (default 82% black).'],
+    ['labels', 'object', 'LIGHTBOX_LABELS', 'dialog, close, previous, next, counter(n, total).'],
+    ['classNames', 'object', '-', 'dialog, stage, item, image, caption, counter, close, arrows.'],
+    ...GLASS_PROPS.map((r) => (r[0] === 'variant' ? [r[0], r[1], r[2], 'Glass settings apply to the controls.'] : r)),
   ],
 };

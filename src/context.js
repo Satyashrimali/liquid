@@ -5,6 +5,8 @@ import { createContext, useContext } from 'react';
  * <GlassProvider> sets defaults for everything inside it.
  */
 export const GLASS_DEFAULTS = {
+  /** 'glass' = liquid glass. 'solid' = ordinary opaque surface: no lens, frost or light (what Button, Card… use). */
+  material: 'glass',
   /** 'regular' = frosted, legible (most UI). 'clear' = highly translucent, for rich media. */
   variant: 'regular',
   /** Pointer-following specular light. */
@@ -33,7 +35,36 @@ export const GLASS_DEFAULTS = {
   tint: undefined,
   /** Corner radius (number = px). */
   radius: undefined,
+  /**
+   * Colours for this component and its parts, any CSS colour each:
+   * { background, text, muted, accent, onAccent, hover, active, activeText, divider, border, track, field, overlay }
+   */
+  colors: undefined,
 };
+
+/** `colors` keys → the CSS tokens the components read. `background` is the surface itself (same as `tint`). */
+const COLOR_TOKENS = {
+  text: '--lg-text',
+  muted: '--lg-muted',
+  accent: '--lg-accent',
+  onAccent: '--lg-on-accent',
+  hover: '--lg-row-hover',
+  active: '--lg-active-fill',
+  activeText: '--lg-active-text',
+  divider: '--lg-divider',
+  border: '--lg-solid-border',
+  track: '--lg-track',
+  field: '--lg-field',
+  overlay: '--lg-overlay',
+};
+
+/** Turn a `colors` object into CSS custom properties for a component's root style. */
+export function colorVars(colors) {
+  if (!colors) return undefined;
+  const vars = {};
+  for (const key in COLOR_TOKENS) if (colors[key]) vars[COLOR_TOKENS[key]] = colors[key];
+  return vars;
+}
 
 export const GLASS_KEYS = Object.keys(GLASS_DEFAULTS);
 

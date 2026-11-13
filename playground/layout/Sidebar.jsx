@@ -7,7 +7,10 @@ export function Sidebar({ onNavigate }) {
     <nav aria-label="Docs" className="space-y-7">
       {NAV.map((group) => (
         <div key={group.title}>
-          <p className="px-3 pb-2 text-[12px] font-medium text-zinc-500">{group.title}</p>
+          <p className="flex items-baseline justify-between px-3 pb-2 text-[12px] font-medium text-zinc-500">
+            {group.title}
+            {group.count && <span className="font-mono text-[11px] text-zinc-600">{group.count}</span>}
+          </p>
           <ul className="space-y-0.5">
             {group.items.map((item) => (
               <li key={item.to}>

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { GlassButton, GlassSegmented, GlassSlider, GlassSurface, GlassSwitch } from '../../src';
 import { BACKGROUNDS } from '../data/backgrounds';
-import { COMPONENTS } from '../data/registry';
+import { CATEGORIES, COMPONENTS, FEATURED } from '../data/registry';
 import { Backdrop } from '../ui/Backdrop';
 import { BackgroundPicker } from '../ui/BackgroundPicker';
 import { Icon } from '../ui/Icon';
@@ -75,7 +75,7 @@ export function Home({ bgId, setBgId }) {
                 <GlassButton size="lg" prominent onClick={() => navigate('/installation')}>
                   Get started
                 </GlassButton>
-                <GlassButton size="lg" className="text-white" onClick={() => navigate('/components/glass-surface')}>
+                <GlassButton size="lg" className="text-white" onClick={() => document.getElementById('components').scrollIntoView({ behavior: 'smooth' })}>
                   Browse components
                 </GlassButton>
               </div>
@@ -101,19 +101,59 @@ export function Home({ bgId, setBgId }) {
         ))}
       </section>
 
-      {/* Component index */}
+      {/* Featured: a few of the best, live. Template pages will take this spot. */}
       <section>
-        <h2 className="text-2xl font-bold tracking-tight text-white">Components</h2>
-        <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {COMPONENTS.map((c) => (
-            <Link
-              key={c.slug}
-              to={`/components/${c.slug}`}
-              className="group rounded-2xl bg-panel p-5 ring-1 ring-line transition hover:bg-white/[0.04] hover:ring-white/15"
-            >
-              <p className="font-semibold text-white">{c.name}</p>
-              <p className="mt-1.5 line-clamp-2 text-[13px] leading-relaxed text-zinc-500 group-hover:text-zinc-400">{c.tagline}</p>
-            </Link>
+        <h2 className="text-2xl font-bold tracking-tight text-white">Featured</h2>
+        <p className="mt-1.5 text-[14px] text-zinc-500">A few favourites, live. Click, drag and type in them.</p>
+        <div className="mt-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+          {FEATURED.map(({ entry, bg: photo, values }) => (
+            <div key={entry.slug} className="overflow-hidden rounded-2xl bg-panel ring-1 ring-line">
+              <div className="relative isolate grid h-72 grid-cols-[minmax(0,1fr)] place-items-center overflow-hidden p-5">
+                <Backdrop bg={BACKGROUNDS.find((b) => b.id === photo)} />
+                {/* positioned, so plain text paints above the photo */}
+                <div className="relative flex w-full justify-center">
+                  <entry.Demo p={{ ...entry.defaults, ...values }} />
+                </div>
+              </div>
+              <Link
+                to={`/components/${entry.slug}`}
+                className="group flex items-center justify-between gap-3 px-5 py-4 text-[14px] font-semibold text-white transition hover:bg-white/[0.04]"
+              >
+                {entry.name}
+                <span className="text-[13px] font-normal text-zinc-500 group-hover:text-zinc-300">Customize →</span>
+              </Link>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Component index, by category (same order as the sidebar) */}
+      <section id="components" className="scroll-mt-20">
+        <h2 className="text-2xl font-bold tracking-tight text-white">All components</h2>
+        <p className="mt-1.5 text-[14px] text-zinc-500">
+          {COMPONENTS.length} components in {CATEGORIES.length} categories. Each one also ships without glass.
+        </p>
+        <div className="mt-8 space-y-10">
+          {CATEGORIES.map((cat) => (
+            <div key={cat.title}>
+              <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-b border-line pb-3">
+                <h3 className="text-[17px] font-semibold text-white">{cat.title}</h3>
+                <span className="font-mono text-[12px] text-zinc-600">{cat.entries.length}</span>
+                <p className="text-[13px] text-zinc-500">{cat.blurb}</p>
+              </div>
+              <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                {cat.entries.map((c) => (
+                  <Link
+                    key={c.slug}
+                    to={`/components/${c.slug}`}
+                    className="group rounded-2xl bg-panel p-5 ring-1 ring-line transition hover:bg-white/[0.04] hover:ring-white/15"
+                  >
+                    <p className="font-semibold text-white">{c.name}</p>
+                    <p className="mt-1.5 line-clamp-2 text-[13px] leading-relaxed text-zinc-500 group-hover:text-zinc-400">{c.tagline}</p>
+                  </Link>
+                ))}
+              </div>
+            </div>
           ))}
         </div>
       </section>

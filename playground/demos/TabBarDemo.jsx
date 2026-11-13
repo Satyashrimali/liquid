@@ -14,6 +14,8 @@ export function TabBarDemo({ p }) {
       {...pickGlass(p)}
       className="text-white"
       showLabels={p.showLabels}
+      indicator={p.indicator}
+      surface={p.surface}
       items={items.map(({ value, label, icon }) => ({ value, label, icon: <Icon name={icon} /> }))}
       value={value}
       onChange={setValue}

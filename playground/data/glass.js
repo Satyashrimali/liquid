@@ -3,6 +3,15 @@ import { GLASS_DEFAULTS } from '../../src';
 /* Shared glass settings ("matrices") used by every component page. */
 
 export const GLASS_CONTROLS = {
+  material: {
+    key: 'material',
+    label: 'Material',
+    type: 'select',
+    options: [
+      { value: 'glass', label: 'Liquid glass' },
+      { value: 'solid', label: 'Solid (non-glass)' },
+    ],
+  },
   variant: { key: 'variant', label: 'Variant', type: 'select', options: ['regular', 'clear'] },
   light: { key: 'light', label: 'Mouse light', type: 'toggle' },
   lightIntensity: { key: 'lightIntensity', label: 'Light intensity', type: 'range', min: 0, max: 1.5, step: 0.05 },
@@ -28,11 +37,18 @@ export const glassValues = (overrides = {}) => {
   return { ...base, blur: 6, ...overrides };
 };
 
+/** Build a `colors` prop from colour controls: { active: p.activeColor, … }, leaving out the unset ones. */
+export const pickColors = (map) => {
+  const set = Object.entries(map).filter(([, v]) => v);
+  return set.length ? Object.fromEntries(set) : undefined;
+};
+
 /** Pull just the glass settings out of a page's values. */
 export const pickGlass = (p) => Object.fromEntries(GLASS_ORDER.map((k) => [k, p[k]]));
 
 /** Props-table rows shared by every glass component. */
 export const GLASS_PROPS = [
+  ['material', "'glass' | 'solid'", "'glass'", 'Solid renders an ordinary opaque surface: no lens, frost or light. The plain-named export (Button for GlassButton, Card for GlassCard…) is this component with solid already set.'],
   ['variant', "'regular' | 'clear'", "'regular'", 'Regular frosts and adjusts luminosity for legibility. Clear is highly translucent — only use over rich media.'],
   ['light', 'boolean', 'true', 'Pointer-following specular highlight and rim light.'],
   ['lightIntensity', 'number', '0.9', 'Strength of the highlight and rim light (0–1.5).'],
@@ -47,10 +63,11 @@ export const GLASS_PROPS = [
   ['dim', 'boolean', 'false', 'Adds a 35% dark layer — Apple recommends it for clear glass over bright content.'],
   ['tint', 'string', '-', 'Stained-glass colour. Reserve for primary actions.'],
   ['radius', 'number | string', '28', 'Corner radius. Also respects Tailwind rounded-* classes.'],
+  ['colors', 'object', '-', 'Colours for this component and its parts, any CSS colour each: background, text, muted, accent, onAccent, hover, active, activeText, divider, border, track, field.'],
 ];
 
 /** Props rows for small controls (switch, slider) where some settings don't apply. */
 export const KNOB_GLASS_PROPS = GLASS_PROPS.filter(([k]) => !['variant', 'dim', 'radius', 'shadow'].includes(k));
 
 /** Controls for small controls (switch, slider). */
-export const KNOB_CONTROLS = ['light', 'lightIntensity', 'thickness', 'refraction', 'chromatic', 'liquidity', 'blur'].map((k) => GLASS_CONTROLS[k]);
+export const KNOB_CONTROLS = ['material', 'light', 'lightIntensity', 'thickness', 'refraction', 'chromatic', 'liquidity', 'blur'].map((k) => GLASS_CONTROLS[k]);
