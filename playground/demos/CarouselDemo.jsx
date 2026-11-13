@@ -47,6 +47,10 @@ export function CarouselDemo({ p }) {
       inactiveScale={p.inactiveScale}
       slideRadius={cards ? 0 : p.slideRadius}
       draggable={p.draggable}
+      parallax={p.parallax}
+      thumbnails={p.thumbnails}
+      lightbox={p.lightbox}
+      lightboxProps={{ renderCaption: (s) => s.title }}
       className="text-white"
     />
   );

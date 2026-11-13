@@ -15,6 +15,8 @@ export function SegmentedDemo({ p }) {
         {...pickGlass(p)}
         className="max-w-full text-white"
         fullWidth={p.fullWidth}
+        indicator={p.indicator}
+        surface={p.surface}
         showLabels={p.content !== 'icon'}
         options={items.map(({ value, label, icon }) => ({
           value,

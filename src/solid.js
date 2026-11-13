@@ -1,0 +1,113 @@
+import { createElement, forwardRef } from 'react';
+import { GlassProvider } from './components/shared/GlassProvider';
+import { GlassAccordion } from './components/data-display/GlassAccordion';
+import { GlassArrowButton } from './components/actions/GlassArrowButton';
+import { GlassAvatar } from './components/data-display/GlassAvatar';
+import { GlassAvatarGroup } from './components/data-display/GlassAvatarGroup';
+import { GlassBadge } from './components/data-display/GlassBadge';
+import { GlassBarList } from './components/charts/GlassBarList';
+import { GlassButton } from './components/actions/GlassButton';
+import { GlassCard } from './components/surfaces/GlassCard';
+import { GlassCarousel } from './components/media/GlassCarousel';
+import { GlassCheckbox } from './components/inputs/GlassCheckbox';
+import { GlassDescriptionList } from './components/data-display/GlassDescriptionList';
+import { GlassIconOrb } from './components/actions/GlassIconOrb';
+import { GlassList } from './components/data-display/GlassList';
+import { GlassMediaCard } from './components/media/GlassMediaCard';
+import { GlassLightbox } from './components/media/GlassLightbox';
+import { GlassMenu } from './components/overlays/GlassMenu';
+import { GlassModal } from './components/overlays/GlassModal';
+import { GlassPopover } from './components/overlays/GlassPopover';
+import { GlassToaster } from './components/overlays/GlassToaster';
+import { GlassTooltip } from './components/overlays/GlassTooltip';
+import { GlassSearchField } from './components/inputs/GlassSearchField';
+import { GlassSelect } from './components/inputs/GlassSelect';
+import { GlassNumberField } from './components/inputs/GlassNumberField';
+import { GlassNavbar } from './components/navigation/GlassNavbar';
+import { GlassOrbGroup } from './components/actions/GlassOrbGroup';
+import { GlassPageDots } from './components/navigation/GlassPageDots';
+import { GlassProductBar } from './components/navigation/GlassProductBar';
+import { GlassProgress } from './components/charts/GlassProgress';
+import { GlassProgressRing } from './components/charts/GlassProgressRing';
+import { GlassRadioGroup } from './components/inputs/GlassRadioGroup';
+import { GlassSegmented } from './components/inputs/GlassSegmented';
+import { GlassSidebar } from './components/navigation/GlassSidebar';
+import { GlassSlider } from './components/inputs/GlassSlider';
+import { GlassStatCard } from './components/charts/GlassStatCard';
+import { GlassSurface } from './components/surfaces/GlassSurface';
+import { GlassSwitch } from './components/inputs/GlassSwitch';
+import { GlassTabBar } from './components/navigation/GlassTabBar';
+import { GlassTable } from './components/data-display/GlassTable';
+import { GlassTextField } from './components/inputs/GlassTextField';
+import { GlassTimeline } from './components/data-display/GlassTimeline';
+
+/**
+ * The non-glass twin of a glass component: same props, behaviour and markup,
+ * rendered as an ordinary opaque surface (material="solid"). Everything inside
+ * it is solid too, unless a child sets material="glass" itself.
+ */
+function solid(Component, name) {
+  const Solid = forwardRef((props, ref) =>
+    createElement(GlassProvider, { material: 'solid' }, createElement(Component, { ...props, ref })),
+  );
+  Solid.displayName = name;
+  return Solid;
+}
+
+/* Every Glass* component without the glass. Colours: --lg-solid, --lg-solid-border, --lg-text. */
+
+// Surfaces
+export const Surface = solid(GlassSurface, 'Surface');
+export const Card = solid(GlassCard, 'Card');
+
+// Actions
+export const Button = solid(GlassButton, 'Button');
+export const IconOrb = solid(GlassIconOrb, 'IconOrb');
+export const OrbGroup = solid(GlassOrbGroup, 'OrbGroup');
+export const ArrowButton = solid(GlassArrowButton, 'ArrowButton');
+
+// Inputs
+export const TextField = solid(GlassTextField, 'TextField');
+export const NumberField = solid(GlassNumberField, 'NumberField');
+export const SearchField = solid(GlassSearchField, 'SearchField');
+export const Select = solid(GlassSelect, 'Select');
+export const Checkbox = GlassCheckbox; // never had glass
+export const RadioGroup = solid(GlassRadioGroup, 'RadioGroup');
+export const Switch = solid(GlassSwitch, 'Switch');
+export const Slider = solid(GlassSlider, 'Slider');
+export const Segmented = solid(GlassSegmented, 'Segmented');
+
+// Overlays
+export const Modal = solid(GlassModal, 'Modal');
+export const Popover = solid(GlassPopover, 'Popover');
+export const Menu = solid(GlassMenu, 'Menu');
+export const Tooltip = solid(GlassTooltip, 'Tooltip');
+export const Toaster = solid(GlassToaster, 'Toaster');
+
+// Navigation
+export const Navbar = solid(GlassNavbar, 'Navbar');
+export const Sidebar = solid(GlassSidebar, 'Sidebar');
+export const TabBar = solid(GlassTabBar, 'TabBar');
+export const ProductBar = solid(GlassProductBar, 'ProductBar');
+export const PageDots = solid(GlassPageDots, 'PageDots');
+
+// Data display
+export const Table = solid(GlassTable, 'Table');
+export const List = solid(GlassList, 'List');
+export const DescriptionList = solid(GlassDescriptionList, 'DescriptionList');
+export const Timeline = solid(GlassTimeline, 'Timeline');
+export const Accordion = solid(GlassAccordion, 'Accordion');
+export const Avatar = solid(GlassAvatar, 'Avatar');
+export const AvatarGroup = solid(GlassAvatarGroup, 'AvatarGroup');
+export const Badge = solid(GlassBadge, 'Badge');
+
+// Charts & progress
+export const StatCard = solid(GlassStatCard, 'StatCard');
+export const BarList = solid(GlassBarList, 'BarList');
+export const Progress = solid(GlassProgress, 'Progress');
+export const ProgressRing = solid(GlassProgressRing, 'ProgressRing');
+
+// Media
+export const MediaCard = solid(GlassMediaCard, 'MediaCard');
+export const Carousel = solid(GlassCarousel, 'Carousel');
+export const Lightbox = solid(GlassLightbox, 'Lightbox');
