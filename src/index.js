@@ -5,6 +5,8 @@ import './styles.css';
 // Surfaces
 export { GlassSurface } from './components/surfaces/GlassSurface';
 export { GlassCard } from './components/surfaces/GlassCard';
+export { GlassPricingCard } from './components/surfaces/GlassPricingCard';
+export { GlassDivider } from './components/surfaces/GlassDivider';
 
 // Actions
 export { GlassButton, BUTTON_LABELS } from './components/actions/GlassButton';
@@ -34,6 +36,9 @@ export { toast } from './lib/toast.js';
 // Navigation
 export { GlassNavbar, NAVBAR_LABELS } from './components/navigation/GlassNavbar';
 export { GlassSidebar, SIDEBAR_LABELS } from './components/navigation/GlassSidebar';
+export { GlassMegaMenu } from './components/navigation/GlassMegaMenu';
+export { GlassBreadcrumb, BREADCRUMB_LABELS } from './components/navigation/GlassBreadcrumb';
+export { GlassFooter, FOOTER_LABELS } from './components/navigation/GlassFooter';
 export { GlassTabBar } from './components/navigation/GlassTabBar';
 export { GlassProductBar } from './components/navigation/GlassProductBar';
 export { GlassPageDots } from './components/navigation/GlassPageDots';

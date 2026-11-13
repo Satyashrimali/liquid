@@ -58,6 +58,11 @@ import { GlassSettingsRow } from './components/settings/GlassSettingsRow';
 import { GlassChoiceCards } from './components/settings/GlassChoiceCards';
 import { GlassCallout } from './components/settings/GlassCallout';
 import { GlassKbd } from './components/settings/GlassKbd';
+import { GlassMegaMenu } from './components/navigation/GlassMegaMenu';
+import { GlassBreadcrumb } from './components/navigation/GlassBreadcrumb';
+import { GlassFooter } from './components/navigation/GlassFooter';
+import { GlassPricingCard } from './components/surfaces/GlassPricingCard';
+import { GlassDivider } from './components/surfaces/GlassDivider';
 
 /**
  * The non-glass twin of a glass component: same props, behaviour and markup,
@@ -151,3 +156,10 @@ export const SettingsRow = GlassSettingsRow; // never had glass
 export const ChoiceCards = solid(GlassChoiceCards, 'ChoiceCards');
 export const Callout = solid(GlassCallout, 'Callout');
 export const Kbd = GlassKbd; // never had glass
+
+// Landing pages
+export const MegaMenu = solid(GlassMegaMenu, 'MegaMenu');
+export const Breadcrumb = GlassBreadcrumb; // never had glass
+export const Footer = solid(GlassFooter, 'Footer');
+export const PricingCard = solid(GlassPricingCard, 'PricingCard');
+export const Divider = GlassDivider; // never had glass

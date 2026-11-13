@@ -15,6 +15,7 @@ import {
   TYPING_INDICATOR_ENTRY,
 } from './entries/chat';
 import { CHECKBOX_ENTRY } from './entries/checkbox';
+import { BREADCRUMB_ENTRY, DIVIDER_ENTRY, FOOTER_ENTRY, MEGA_MENU_ENTRY, PRICING_CARD_ENTRY } from './entries/landing';
 import { CALLOUT_ENTRY, CHOICE_CARDS_ENTRY, KBD_ENTRY, SETTINGS_LAYOUT_ENTRY, SETTINGS_ROW_ENTRY, SETTINGS_SECTION_ENTRY } from './entries/settings';
 import {
   ACCORDION_ENTRY,
@@ -59,7 +60,7 @@ export const CATEGORIES = [
   {
     title: 'Surfaces',
     blurb: 'The glass material, and the containers built from it.',
-    entries: [SURFACE_ENTRY, CARD_ENTRY],
+    entries: [SURFACE_ENTRY, CARD_ENTRY, PRICING_CARD_ENTRY, DIVIDER_ENTRY],
   },
   {
     title: 'Actions',
@@ -79,7 +80,7 @@ export const CATEGORIES = [
   {
     title: 'Navigation',
     blurb: 'Bars that move people around a site or app.',
-    entries: [NAVBAR_ENTRY, SIDEBAR_ENTRY, TAB_BAR_ENTRY, PRODUCT_BAR_ENTRY, PAGE_DOTS_ENTRY],
+    entries: [NAVBAR_ENTRY, MEGA_MENU_ENTRY, SIDEBAR_ENTRY, BREADCRUMB_ENTRY, TAB_BAR_ENTRY, PRODUCT_BAR_ENTRY, PAGE_DOTS_ENTRY, FOOTER_ENTRY],
   },
   {
     title: 'AI chat',

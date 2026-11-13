@@ -1,8 +1,9 @@
-import { forwardRef, useEffect, useId, useRef } from 'react';
+import { forwardRef, useEffect, useId, useRef, useState } from 'react';
 import { colorVars, splitGlassProps } from '../../context.js';
 import { useControllable } from '../../hooks/useControllable.js';
 import { cn } from '../../utils';
 import { GlassSurface } from '../surfaces/GlassSurface';
+import { GlassMegaMenu } from './GlassMegaMenu';
 
 const SIZES = {
   sm: { bar: 'h-12 px-3', gap: 'gap-3', brand: 'text-[15px]', link: 'h-8 px-3 text-[13px]', toggle: 'size-8' },
@@ -23,6 +24,16 @@ const CLOSE_ICON = (
     <path d="M6 6l12 12M18 6 6 18" />
   </svg>
 );
+const CHEVRON = (
+  <svg {...ICON_PROPS}>
+    <path d="m6 9 6 6 6-6" />
+  </svg>
+);
+const PLUS = (
+  <svg {...ICON_PROPS} strokeWidth={1.6}>
+    <path d="M12 5v14M5 12h14" />
+  </svg>
+);
 
 const LINK =
   'inline-flex cursor-pointer appearance-none items-center gap-2 border-0 bg-transparent font-[inherit] font-medium whitespace-nowrap text-inherit no-underline ' +
@@ -36,8 +47,10 @@ const LINK =
  * narrow (not the viewport), the links fold into a menu behind a toggle button.
  * Floating (rounded, inset) or a flush full-width bar; can stick to the top.
  *
- * Link shape: { label, href?, onClick?, active?, icon?, disabled?,
+ * Link shape: { label, href?, onClick?, active?, icon?, disabled?, menu?,
  *               color?, background?, activeColor?, activeBackground?, className?, style? }
+ *   menu: { columns, footer?, width? } turns the link into a GlassMegaMenu (“Product ⌄”) in the bar,
+ *         and into an expanding + section in the folded phone menu.
  *   color / background highlight one link all the time; activeColor / activeBackground only while it is active.
  *
  * @param {import('react').ReactNode} [brand] logo and/or name
@@ -95,6 +108,7 @@ export const GlassNavbar = forwardRef(function GlassNavbar(props, forwardedRef) 
   const menuId = useId();
   const root = useRef(null);
   const [open, setOpen] = useControllable(menuOpen, defaultMenuOpen, onMenuOpenChange);
+  const [section, setSection] = useState(null); // expanded mega-menu section in the folded menu
 
   // Close the menu when pressing anywhere outside the navbar.
   useEffect(() => {
@@ -110,6 +124,76 @@ export const GlassNavbar = forwardRef(function GlassNavbar(props, forwardedRef) 
     root.current = el;
     if (typeof forwardedRef === 'function') forwardedRef(el);
     else if (forwardedRef) forwardedRef.current = el;
+  };
+
+  // A link with a `menu`: a mega menu in the bar…
+  const renderMegaLink = (link, i) => (
+    <GlassMegaMenu
+      key={`menu-${i}`}
+      {...glass}
+      label={link.label}
+      columns={link.menu.columns ?? []}
+      footer={link.menu.footer}
+      width={link.menu.width}
+      linkAs={linkAs}
+      trigger={
+        <button type="button" className={cn(LINK, 'rounded-full', S.link, 'gap-1 aria-expanded:opacity-100', classNames.link, link.className)} style={link.style}>
+          {link.icon}
+          {link.label}
+          <span className="flex opacity-70 [&_svg]:size-[0.9em]!">{CHEVRON}</span>
+        </button>
+      }
+    />
+  );
+
+  // …and an expanding section in the folded (phone) menu.
+  const renderMegaSection = (link, i) => {
+    const expanded = section === i;
+    const Tag = (item) => (item.href ? (linkAs ?? 'a') : 'button');
+    return (
+      <div key={`section-${i}`} className="border-b border-(--lg-divider) last:border-b-0">
+        <button
+          type="button"
+          aria-expanded={expanded}
+          onClick={() => setSection(expanded ? null : i)}
+          className={cn(LINK, 'h-12 w-full justify-between rounded-[12px] px-3 text-[16px] opacity-90', classNames.menuLink)}
+        >
+          {link.label}
+          <span className={cn('flex transition-transform duration-200 [&_svg]:size-[1.1em]!', expanded && 'rotate-45')}>{PLUS}</span>
+        </button>
+        {expanded && (
+          <div className="flex flex-col gap-3 px-3 pb-3">
+            {(link.menu.columns ?? []).map((col, c) => (
+              <div key={col.title ?? c} className="flex flex-col">
+                {col.title != null && <div className="py-1 text-[12px] font-medium text-(--lg-muted)">{col.title}</div>}
+                {col.items.map((item, j) => {
+                  const C = Tag(item);
+                  return (
+                    <C
+                      key={j}
+                      href={C === 'a' ? item.href : undefined}
+                      to={C !== 'a' && C !== 'button' ? item.href : undefined}
+                      type={C === 'button' ? 'button' : undefined}
+                      target={item.external && C === 'a' ? '_blank' : undefined}
+                      rel={item.external && C === 'a' ? 'noopener noreferrer' : undefined}
+                      onClick={(e) => {
+                        item.onClick?.(e);
+                        setOpen(false);
+                      }}
+                      className="flex min-h-10 cursor-pointer appearance-none items-center gap-2.5 border-0 bg-transparent p-0 text-left font-[inherit] text-[15px] text-inherit no-underline opacity-85 hover:opacity-100"
+                    >
+                      {item.icon != null && <span className="flex text-(--lg-muted) [&_svg]:size-[1.1em]">{item.icon}</span>}
+                      {item.label}
+                    </C>
+                  );
+                })}
+              </div>
+            ))}
+            {link.menu.footer != null && <div className="flex flex-wrap items-center gap-3 pt-1 text-[14px]">{link.menu.footer}</div>}
+          </div>
+        )}
+      </div>
+    );
   };
 
   const renderLink = (link, i, cls) => {
@@ -170,7 +254,7 @@ export const GlassNavbar = forwardRef(function GlassNavbar(props, forwardedRef) 
 
           {links.length > 0 && (
             <nav aria-label={L.nav} className={cn('lg-nav-desktop items-center gap-1', classNames.links)}>
-              {links.map((link, i) => renderLink(link, i, cn('rounded-full', S.link, classNames.link)))}
+              {links.map((link, i) => (link.menu ? renderMegaLink(link, i) : renderLink(link, i, cn('rounded-full', S.link, classNames.link))))}
             </nav>
           )}
 
@@ -207,7 +291,7 @@ export const GlassNavbar = forwardRef(function GlassNavbar(props, forwardedRef) 
           style={{ color: 'inherit' }}
         >
           <nav aria-label={L.nav} className="flex flex-col gap-0.5">
-            {links.map((link, i) => renderLink(link, i, cn('h-11 w-full rounded-[12px] px-3 text-[15px]', classNames.menuLink)))}
+            {links.map((link, i) => (link.menu ? renderMegaSection(link, i) : renderLink(link, i, cn('h-11 w-full rounded-[12px] px-3 text-[15px]', classNames.menuLink))))}
           </nav>
           {menuFooter && <div className={cn('mt-1.5 border-t border-(--lg-divider) px-1 pt-3 pb-1', classNames.menuFooter)}>{menuFooter}</div>}
         </GlassSurface>

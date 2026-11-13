@@ -112,6 +112,8 @@ export default function App() {
 | --- | --- | --- |
 | `GlassSurface` | The base material. Put anything inside. | all [glass settings](#glass-settings), `children` |
 | `GlassCard` | Glass card with slots (media on any side, leading, eyebrow, title, subtitle, badge, actions, footer), or free-form children. Renders as any element. | `media`, `mediaPosition`, `mediaInset`, `title`, `footer`, `padding`, `as`, `href`, `interactive`, `selected`, `classNames` |
+| `GlassPricingCard` | One plan on a pricing page: icon, name, tagline, price and small print, button, “Everything in Free, plus:” checklist with “New” labels and not-included items; highlight the recommended plan. | `name`, `price`, `period`, `cta`, `ctaNote`, `featuresTitle`, `features`, `highlighted`, `badge` |
+| `GlassDivider` | Thin line, optionally with a label (“OR” on a login card). Horizontal or vertical. | `label`, `labelPosition`, `orientation`, `lineStyle`, `spacing` |
 
 **Actions**
 
@@ -152,7 +154,10 @@ Popover, menu, select list, tooltip and toaster open in the browser's top layer,
 
 | Component | What it is | Key props |
 | --- | --- | --- |
-| `GlassNavbar` | Site / app navigation bar: brand, links, actions. Links fold into a menu when the bar gets narrow. Floating or a flush full-width bar; optionally sticky. | `brand`, `links`, `actions`, `align`, `appearance`, `collapsed`, `sticky`, `linkAs`, `colors` |
+| `GlassNavbar` | Site / app navigation bar: brand, links, actions. Links fold into a menu when the bar gets narrow. A link with `menu` becomes a mega menu (and an expanding section in the folded menu). Floating or a flush full-width bar; optionally sticky. | `brand`, `links`, `actions`, `align`, `appearance`, `collapsed`, `sticky`, `linkAs`, `colors` |
+| `GlassMegaMenu` | Large dropdown for site navigation: columns of links with headings, descriptions, icons and ↗ external marks, plus a footer row. Hover, click or keyboard. | `label`, `columns`, `footer`, `openOnHover`, `placement`, `width`, `linkAs`, `onSelect` |
+| `GlassBreadcrumb` | “Product / Artifacts” trail; last item is the current page; long trails fold into “…”. | `items`, `separator`, `maxItems`, `linkAs`, `size` |
+| `GlassFooter` | Marketing-site footer: brand, link columns (groups stack), social links, language picker, fine print. Columns wrap on their own. | `brand`, `description`, `brandExtra`, `columns`, `social`, `actions`, `legal`, `surface` |
 | `GlassSidebar` | Vertical navigation for apps and dashboards: header, grouped links with icons and badges, extra scrolling content (e.g. a chat list) as `children`, footer. Collapses to an icon-only rail. | `sections` / `items`, `value`, `onChange`, `collapsed`, `collapsible`, `header`, `children`, `footer`, `height`, `sticky`, `size`, `colors`, `renderItem` |
 | `GlassTabBar` | Floating tab bar. Tap, or press and slide across it. The selection slides as a glass lens, a flat pill or an underline. | `items`, `value`, `onChange`, `showLabels`, `fullWidth`, `indicator`, `surface` |
 | `GlassProductBar` | Floating, optionally sticky glass bar: title, links, secondary + primary action. | `title`, `subtitle`, `links`, `primaryAction`, `secondaryAction`, `sticky`, `linkAs` |
@@ -235,7 +240,7 @@ import { Card, Button, Table, Navbar, Switch } from 'glassform';
 </Card>
 ```
 
-`Surface`, `Card`, `Button`, `IconOrb`, `OrbGroup`, `ArrowButton`, `TextField`, `SearchField`, `NumberField`, `Select`, `Checkbox`, `RadioGroup`, `Switch`, `Slider`, `Segmented`, `Modal`, `Popover`, `Menu`, `Tooltip`, `Toaster`, `Navbar`, `Sidebar`, `TabBar`, `ProductBar`, `PageDots`, `Table`, `List`, `DescriptionList`, `Timeline`, `Accordion`, `Avatar`, `AvatarGroup`, `Badge`, `StatCard`, `BarList`, `Progress`, `ProgressRing`, `MediaCard`, `Carousel`, `Lightbox`, `AppShell`, `ConversationList`, `AccountButton`, `ModelPicker`, `ChatComposer`, `Message`, `MessageActions`, `Markdown`, `CodeBlock`, `ThinkingBlock`, `StreamingText`, `TypingIndicator`, `SettingsLayout`, `SettingsSection`, `SettingsRow`, `ChoiceCards`, `Callout`, `Kbd`.
+`Surface`, `Card`, `Button`, `IconOrb`, `OrbGroup`, `ArrowButton`, `TextField`, `SearchField`, `NumberField`, `Select`, `Checkbox`, `RadioGroup`, `Switch`, `Slider`, `Segmented`, `Modal`, `Popover`, `Menu`, `Tooltip`, `Toaster`, `Navbar`, `Sidebar`, `TabBar`, `ProductBar`, `PageDots`, `Table`, `List`, `DescriptionList`, `Timeline`, `Accordion`, `Avatar`, `AvatarGroup`, `Badge`, `StatCard`, `BarList`, `Progress`, `ProgressRing`, `MediaCard`, `Carousel`, `Lightbox`, `AppShell`, `ConversationList`, `AccountButton`, `ModelPicker`, `ChatComposer`, `Message`, `MessageActions`, `Markdown`, `CodeBlock`, `ThinkingBlock`, `StreamingText`, `TypingIndicator`, `SettingsLayout`, `SettingsSection`, `SettingsRow`, `ChoiceCards`, `Callout`, `Kbd`, `MegaMenu`, `Breadcrumb`, `Footer`, `PricingCard`, `Divider`.
 
 We recommend Apple’s rule: glass for controls and navigation, these solid components for content (message lists, panels, tables, card grids). Each glass element runs a live backdrop filter, and many of them on one page can make it slow.
 
