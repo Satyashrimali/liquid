@@ -280,7 +280,7 @@ export const GlassSelect = forwardRef(function GlassSelect(props, ref) {
               }}
               onKeyDown={onListKeyDown}
               className={cn(
-                'mb-1.5 h-9 w-full shrink-0 rounded-[10px] border-0 bg-(--lg-field) px-3 font-[inherit] text-[14px] text-inherit outline-none placeholder:text-(--lg-muted)',
+                'lg-input mb-1.5 h-9 w-full shrink-0 rounded-[10px] border-0 bg-(--lg-field) px-3 font-[inherit] text-[14px] text-inherit outline-none placeholder:text-(--lg-muted)',
                 classNames.search,
               )}
             />

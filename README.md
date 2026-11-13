@@ -142,7 +142,7 @@ export default function App() {
 | --- | --- | --- |
 | `GlassModal` | Dialog over a dimmed, blurred page, on the native `<dialog>` (focus kept inside, page inert and not scrollable, Escape closes). `placement` bottom / left / right makes a sheet or drawer. | `open`, `onOpenChange`, `trigger`, `title`, `description`, `footer`, `placement`, `size`, `dismissible` |
 | `GlassPopover` | Glass panel next to a trigger: filters, quick settings, small forms. | `trigger`, `open`, `onOpenChange`, `placement`, `offset`, `width`, `matchWidth` |
-| `GlassMenu` | Dropdown menu of actions: icons, shortcuts, check marks, danger tone, separators and labels, full keyboard support. | `trigger`, `items`, `onSelect`, `size`, `placement`, `renderItem` |
+| `GlassMenu` | Dropdown menu of actions: icons, shortcuts, check marks, danger tone, submenus (an item with `items`), separators and labels, full keyboard support. | `trigger`, `items`, `onSelect`, `size`, `placement`, `submenuPlacement`, `renderItem` |
 | `GlassTooltip` | Short label in a glass bubble with an arrow, on hover or keyboard focus. | `content`, `placement`, `delay`, `arrow`, `maxWidth` |
 | `GlassToaster` + `toast()` | Notifications that stack in a corner and close on their own. `toast.success / error / warning / info`, actions, in-place updates. | `position`, `duration`, `max`, `width`, `renderToast` |
 
@@ -153,10 +153,38 @@ Popover, menu, select list, tooltip and toaster open in the browser's top layer,
 | Component | What it is | Key props |
 | --- | --- | --- |
 | `GlassNavbar` | Site / app navigation bar: brand, links, actions. Links fold into a menu when the bar gets narrow. Floating or a flush full-width bar; optionally sticky. | `brand`, `links`, `actions`, `align`, `appearance`, `collapsed`, `sticky`, `linkAs`, `colors` |
-| `GlassSidebar` | Vertical navigation for apps and dashboards: header, grouped links with icons and badges, footer. Collapses to an icon-only rail. | `sections` / `items`, `value`, `onChange`, `collapsed`, `collapsible`, `header`, `footer`, `height`, `sticky`, `size`, `colors`, `renderItem` |
+| `GlassSidebar` | Vertical navigation for apps and dashboards: header, grouped links with icons and badges, extra scrolling content (e.g. a chat list) as `children`, footer. Collapses to an icon-only rail. | `sections` / `items`, `value`, `onChange`, `collapsed`, `collapsible`, `header`, `children`, `footer`, `height`, `sticky`, `size`, `colors`, `renderItem` |
 | `GlassTabBar` | Floating tab bar. Tap, or press and slide across it. The selection slides as a glass lens, a flat pill or an underline. | `items`, `value`, `onChange`, `showLabels`, `fullWidth`, `indicator`, `surface` |
 | `GlassProductBar` | Floating, optionally sticky glass bar: title, links, secondary + primary action. | `title`, `subtitle`, `links`, `primaryAction`, `secondaryAction`, `sticky`, `linkAs` |
 | `GlassPageDots` | Page indicator; current dot stretches into a pill and can fill as an autoplay timer. | `count`, `value`, `onChange`, `maxDots`, `progressDuration`, `surface` |
+
+**AI chat**
+
+| Component | What it is | Key props |
+| --- | --- | --- |
+| `GlassChatComposer` | The message box: grows as you type, Enter sends (Shift+Enter new line, IME-safe), send becomes stop while streaming, files from a + menu, the picker, drop or paste; slots for chips, model picker, mic, disclaimer. | `value`, `onChange`, `onSubmit`, `streaming`, `onStop`, `onFiles`, `addMenu`, `leading`, `trailing`, `attachments`, `footer`, `maxRows` |
+| `GlassMessage` | One chat message: user bubble on the right, assistant reply on the left as streaming Markdown; avatar, name, time, attachments, thinking block, actions on hover or always. | `role`, `content`, `streaming`, `smooth`, `thinking`, `actions`, `showActions`, `bubble`, `avatar` |
+| `GlassMessageActions` | Copy (✓ Copied), retry, edit, thumbs up / down, share and your own buttons, each with a tooltip. | `copyText`, `onRetry`, `onEdit`, `feedback`, `onFeedback`, `onShare`, `items` |
+| `GlassMarkdown` | Markdown for AI replies with a built-in parser: headings, emphasis, links, lists and task lists, tables, quotes, code. No raw HTML; unsafe links dropped; streaming-safe. | `children`, `streaming`, `size`, `codeBlock`, `components`, `linkTarget` |
+| `GlassCodeBlock` | Code with language / file name and copy button, coloured by a small built-in highlighter or your own (Shiki, Prism). | `code`, `language`, `filename`, `highlight`, `lineNumbers`, `wrap`, `maxHeight`, `streaming`, `surface` |
+| `GlassThinkingBlock` | The model’s reasoning folded into one line: shimmering “Thinking…” with the latest step, then “Thought for 7s”; expands to the full text. | `active`, `duration`, `summary`, `open`, `maxHeight` |
+| `GlassStreamingText` | Text arriving from a streaming API: caret, Markdown as it comes, optional smoothing of uneven chunks. | `text`, `streaming`, `smooth`, `speed`, `markdown`, `caret` |
+| `GlassTypingIndicator` | Bouncing dots, a pulsing mark or shimmering “Thinking…” while waiting. | `type`, `label`, `icon`, `bubble` |
+| `GlassAppShell` | Page layout for chat apps and tools: sidebar, main area, and a right-hand panel resized by dragging (or ← / →). On phones the sidebar becomes a drawer and the panel a full-width sheet. | `sidebar`, `header`, `children`, `panel`, `panelOpen`, `panelWidth`, `resizable`, `panelSurface`, `sidebarOpen`, `breakpoint`, `height` |
+| `GlassConversationList` | The chat list: Starred / Recents sections, the open chat highlighted, a “…” menu per row (submenus allowed), rename in place, times, empty hints. | `sections` / `items`, `value`, `onChange`, `actions`, `onAction`, `onRename`, `showTime`, `showActions`, `size`, `surface` |
+| `GlassAccountButton` | The signed-in person at the bottom of a sidebar: avatar, name, plan or email; opens the account menu. Avatar only when collapsed. | `name`, `subtitle`, `src`, `menu`, `menuHeader`, `onSelect`, `placement`, `collapsed`, `size` |
+| `GlassModelPicker` | “Model · Effort ⌄” button for a chat box: models with descriptions and badges, a More models fold, an effort control and an extended-thinking switch. | `models`, `value`, `onChange`, `efforts`, `effort`, `onEffortChange`, `thinking`, `onThinkingChange`, `placement`, `width` |
+
+**Settings**
+
+| Component | What it is | Key props |
+| --- | --- | --- |
+| `GlassSettingsLayout` | Settings page: grouped section list with icons and search on the left, the open section on the right. Becomes list → detail with a back button when the layout itself is narrow (phone, small modal). | `sections`, `value`, `onChange`, `children`, `search`, `heading`, `navWidth`, `breakpoint` |
+| `GlassSettingsSection` | A titled group of settings rows with dividers; flat or on a card. | `title`, `description`, `actions`, `dividers`, `surface` |
+| `GlassSettingsRow` | Label + description, control on the right or stacked; wires the text to the control for screen readers. Without a control: a “›” link row. | `label`, `description`, `control`, `stacked`, `onClick`, `href`, `value`, `tone` |
+| `GlassChoiceCards` | Pick one by picture (Light / Match system / Dark). Radio group with arrow keys. | `options`, `value`, `onChange`, `columns`, `aspectRatio`, `labelPosition` |
+| `GlassCallout` | Info / success / warning / problem note with icon, title, action and dismiss. | `tone`, `title`, `action`, `onDismiss`, `appearance`, `live` |
+| `GlassKbd` | Keyboard shortcut in the platform’s own names: `mod+shift+,` → ⌘⇧, on Mac, Ctrl+Shift+, elsewhere. | `keys`, `appearance`, `mac`, `size` |
 
 **Data display**
 
@@ -207,7 +235,9 @@ import { Card, Button, Table, Navbar, Switch } from 'glassform';
 </Card>
 ```
 
-`Surface`, `Card`, `Button`, `IconOrb`, `OrbGroup`, `ArrowButton`, `TextField`, `SearchField`, `NumberField`, `Select`, `Checkbox`, `RadioGroup`, `Switch`, `Slider`, `Segmented`, `Modal`, `Popover`, `Menu`, `Tooltip`, `Toaster`, `Navbar`, `Sidebar`, `TabBar`, `ProductBar`, `PageDots`, `Table`, `List`, `DescriptionList`, `Timeline`, `Accordion`, `Avatar`, `AvatarGroup`, `Badge`, `StatCard`, `BarList`, `Progress`, `ProgressRing`, `MediaCard`, `Carousel`, `Lightbox`.
+`Surface`, `Card`, `Button`, `IconOrb`, `OrbGroup`, `ArrowButton`, `TextField`, `SearchField`, `NumberField`, `Select`, `Checkbox`, `RadioGroup`, `Switch`, `Slider`, `Segmented`, `Modal`, `Popover`, `Menu`, `Tooltip`, `Toaster`, `Navbar`, `Sidebar`, `TabBar`, `ProductBar`, `PageDots`, `Table`, `List`, `DescriptionList`, `Timeline`, `Accordion`, `Avatar`, `AvatarGroup`, `Badge`, `StatCard`, `BarList`, `Progress`, `ProgressRing`, `MediaCard`, `Carousel`, `Lightbox`, `AppShell`, `ConversationList`, `AccountButton`, `ModelPicker`, `ChatComposer`, `Message`, `MessageActions`, `Markdown`, `CodeBlock`, `ThinkingBlock`, `StreamingText`, `TypingIndicator`, `SettingsLayout`, `SettingsSection`, `SettingsRow`, `ChoiceCards`, `Callout`, `Kbd`.
+
+We recommend Apple’s rule: glass for controls and navigation, these solid components for content (message lists, panels, tables, card grids). Each glass element runs a live backdrop filter, and many of them on one page can make it slow.
 
 They take the same props and behave the same; only the material differs (no lens, frost or light, and no per-element filter, so they are also the cheapest to render). On a non-glass component:
 
@@ -247,6 +277,14 @@ Both controls support click, keyboard (arrow keys, Home, End) and press-and-slid
 | `useTableState(options)` | All of GlassTable's logic (sort, search, paging, selection, expansion) without markup — build a fully custom table. |
 | `useControllable(value, defaultValue, onChange)` | Controlled/uncontrolled state helper used by every component. |
 | `useAutoplay({ enabled, paused, interval, onTick, resetKey })` | Pausable timer (keeps elapsed time across pauses) — drives carousel autoplay. |
+| `useResizable({ size, defaultSize, onSizeChange, min, max, side })` | Drag / keyboard resize logic for a split pane — drives GlassAppShell’s panel handle. |
+| `useMediaQuery(query)` | True while a CSS media query matches. |
+| `useCopy(resetAfter)` | `{ copied, copy(text) }`: clipboard copy with a short “copied” state (and a fallback for older browsers). |
+| `useAutoGrow(ref, value, { minRows, maxRows })` | Grow a textarea with its content — drives the composer. |
+| `useSmoothText(text, { enabled, speed, streaming })` | Turn uneven streamed chunks into a steady typing pace. |
+| `useElementWidth()` | `[ref, width]`: an element’s live width, for layouts that adapt to their own space (drives GlassSettingsLayout). |
+| `formatShortcut(keys, mac)` | `'mod+shift+k'` → `['⌘', '⇧', 'K']` or `['Ctrl', 'Shift', 'K']`. |
+| `parseMarkdown(src)` / `markdownToText(src)` / `tokenize(code, lang)` | The Markdown parser (a plain tree), a plain-text version for copy buttons, and the code tokenizer. |
 | `usePopover({ open, anchorId, placement, offset, matchWidth, onDismiss })` | Your own floating panel: shows a `popover="manual"` element in the top layer next to an anchor, keeps it placed, closes on Escape / outside press. `placeFloating(anchor, el, placement)` is just the placement maths. |
 | `useMagnetic(ref, { strength, range })` | Make any element lean toward the pointer as it comes near (what `magnetic` on GlassButton uses). |
 

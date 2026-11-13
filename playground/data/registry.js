@@ -1,6 +1,21 @@
 import { BUTTON_ENTRY } from './entries/button';
 import { CARD_ENTRY } from './entries/card';
+import {
+  ACCOUNT_BUTTON_ENTRY,
+  APP_SHELL_ENTRY,
+  CHAT_COMPOSER_ENTRY,
+  CODE_BLOCK_ENTRY,
+  CONVERSATION_LIST_ENTRY,
+  MARKDOWN_ENTRY,
+  MESSAGE_ACTIONS_ENTRY,
+  MESSAGE_ENTRY,
+  MODEL_PICKER_ENTRY,
+  STREAMING_TEXT_ENTRY,
+  THINKING_BLOCK_ENTRY,
+  TYPING_INDICATOR_ENTRY,
+} from './entries/chat';
 import { CHECKBOX_ENTRY } from './entries/checkbox';
+import { CALLOUT_ENTRY, CHOICE_CARDS_ENTRY, KBD_ENTRY, SETTINGS_LAYOUT_ENTRY, SETTINGS_ROW_ENTRY, SETTINGS_SECTION_ENTRY } from './entries/settings';
 import {
   ACCORDION_ENTRY,
   AVATAR_ENTRY,
@@ -65,6 +80,29 @@ export const CATEGORIES = [
     title: 'Navigation',
     blurb: 'Bars that move people around a site or app.',
     entries: [NAVBAR_ENTRY, SIDEBAR_ENTRY, TAB_BAR_ENTRY, PRODUCT_BAR_ENTRY, PAGE_DOTS_ENTRY],
+  },
+  {
+    title: 'AI chat',
+    blurb: 'Building blocks for AI chat apps: the message box, messages, Markdown and code, thinking and streaming, and the app around them.',
+    entries: [
+      CHAT_COMPOSER_ENTRY,
+      MESSAGE_ENTRY,
+      MESSAGE_ACTIONS_ENTRY,
+      MARKDOWN_ENTRY,
+      CODE_BLOCK_ENTRY,
+      THINKING_BLOCK_ENTRY,
+      STREAMING_TEXT_ENTRY,
+      TYPING_INDICATOR_ENTRY,
+      APP_SHELL_ENTRY,
+      CONVERSATION_LIST_ENTRY,
+      ACCOUNT_BUTTON_ENTRY,
+      MODEL_PICKER_ENTRY,
+    ],
+  },
+  {
+    title: 'Settings',
+    blurb: 'Settings and profile pages: the layout, sections and rows, picture choices, notes and keyboard shortcuts.',
+    entries: [SETTINGS_LAYOUT_ENTRY, SETTINGS_SECTION_ENTRY, SETTINGS_ROW_ENTRY, CHOICE_CARDS_ENTRY, CALLOUT_ENTRY, KBD_ENTRY],
   },
   {
     title: 'Data display',

@@ -61,6 +61,31 @@ export { GlassMediaCard } from './components/media/GlassMediaCard';
 export { GlassCarousel, CAROUSEL_LABELS } from './components/media/GlassCarousel';
 export { GlassLightbox, LIGHTBOX_LABELS } from './components/media/GlassLightbox';
 
+// AI chat
+export { GlassAppShell, APP_SHELL_LABELS } from './components/chat/GlassAppShell';
+export { GlassConversationList, CONVERSATION_LIST_LABELS } from './components/chat/GlassConversationList';
+export { GlassAccountButton } from './components/chat/GlassAccountButton';
+export { GlassModelPicker, MODEL_PICKER_LABELS, DEFAULT_EFFORTS } from './components/chat/GlassModelPicker';
+export { GlassChatComposer, COMPOSER_LABELS } from './components/chat/GlassChatComposer';
+export { GlassMessage } from './components/chat/GlassMessage';
+export { GlassMessageActions, MESSAGE_ACTIONS_LABELS } from './components/chat/GlassMessageActions';
+export { GlassMarkdown } from './components/chat/GlassMarkdown';
+export { GlassCodeBlock, CODE_BLOCK_LABELS } from './components/chat/GlassCodeBlock';
+export { GlassThinkingBlock, THINKING_LABELS } from './components/chat/GlassThinkingBlock';
+export { GlassStreamingText } from './components/chat/GlassStreamingText';
+export { GlassTypingIndicator, TYPING_LABELS } from './components/chat/GlassTypingIndicator';
+export { parseMarkdown, parseInline, markdownToText, safeUrl } from './lib/markdown.js';
+export { tokenize, languageOf } from './lib/highlight.js';
+
+// Settings
+export { GlassSettingsLayout, SETTINGS_LABELS } from './components/settings/GlassSettingsLayout';
+export { GlassSettingsSection } from './components/settings/GlassSettingsSection';
+export { GlassSettingsRow } from './components/settings/GlassSettingsRow';
+export { GlassChoiceCards } from './components/settings/GlassChoiceCards';
+export { GlassCallout, CALLOUT_LABELS } from './components/settings/GlassCallout';
+export { GlassKbd } from './components/settings/GlassKbd';
+export { formatShortcut } from './lib/keys.js';
+
 // Non-glass twins of every component above: Button, Card, Table, Navbar…
 export * from './solid.js';
 
@@ -76,4 +101,10 @@ export { useMagnetic } from './hooks/useMagnetic.js';
 export { useTableState } from './hooks/useTableState.js';
 export { useControllable } from './hooks/useControllable.js';
 export { useAutoplay } from './hooks/useAutoplay.js';
+export { useMediaQuery } from './hooks/useMediaQuery.js';
+export { useResizable } from './hooks/useResizable.js';
+export { useCopy } from './hooks/useCopy.js';
+export { useAutoGrow } from './hooks/useAutoGrow.js';
+export { useSmoothText } from './hooks/useSmoothText.js';
+export { useElementWidth } from './hooks/useElementWidth.js';
 export { compareValues, getCellValue } from './lib/table.js';

@@ -4,13 +4,14 @@ import { ComponentRoute } from '../pages/ComponentRoute';
 import { Guidelines } from '../pages/Guidelines';
 import { Home } from '../pages/Home';
 import { Installation } from '../pages/Installation';
+import { DEFAULT_BG } from '../data/backgrounds';
 import { Header } from './Header';
 import { ScrollToTop } from './ScrollToTop';
 import { Sidebar } from './Sidebar';
 
 /** Site shell: header, sidebar, and the routed page. */
 export function Layout() {
-  const [bgId, setBgId] = useState('jellyfish'); // preview background, shared across pages
+  const [bgId, setBgId] = useState(DEFAULT_BG); // preview background, shared across pages
   const [menu, setMenu] = useState(false);
   const { pathname } = useLocation();
 

@@ -25,7 +25,21 @@ export function MenuDemo({ p }) {
       keepOpen: true,
       onSelect: () => setPinned((v) => !v),
     },
-    { label: "Move to…", disabled: p.disableOne },
+    p.submenus
+      ? {
+          label: "Move to",
+          icon: p.icons ? <Icon name="folder" /> : undefined,
+          disabled: p.disableOne,
+          items: [
+            { label: "Website redesign" },
+            { label: "Q4 planning" },
+            {
+              label: "Archive",
+              items: [{ label: "2025" }, { label: "2024" }],
+            },
+          ],
+        }
+      : { label: "Move to…", disabled: p.disableOne },
     { type: "separator" },
     p.groupLabels && { type: "label", label: "Danger zone" },
     {

@@ -26,3 +26,8 @@ html {
 @keyframes marquee { to { transform: translateX(-50%); } }
 .marquee { animation: marquee 70s linear infinite; }
 @media (prefers-reduced-motion: reduce) { .marquee { animation: none; } }
+
+/* iOS Safari zooms into text fields under 16px on focus: keep the docs' own fields at 16px on touch screens. */
+@media (pointer: coarse) {
+  input:not([type='range'], [type='checkbox'], [type='radio']), textarea, select { font-size: max(16px, 1em); }
+}

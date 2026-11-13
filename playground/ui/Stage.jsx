@@ -4,7 +4,7 @@ import { Backdrop } from './Backdrop';
 import { Icon } from './Icon';
 
 // Pointer-downs on these are left to the component (clicks, slides) instead of moving it.
-const INTERACTIVE = 'button, input, select, textarea, label, a, [role="button"], [role="slider"], [role="switch"], [role="radio"], [role="radiogroup"], [role="tablist"], [aria-roledescription="carousel"], table, [popover], dialog';
+const INTERACTIVE = 'button, input, select, textarea, label, a, [role="button"], [role="slider"], [role="switch"], [role="radio"], [role="radiogroup"], [role="tablist"], [role="separator"], [aria-roledescription="carousel"], table, [popover], dialog';
 
 /** Preview area: a photo backdrop with the component centred and draggable over it. */
 export function Stage({ bgId, children, height }) {
@@ -14,7 +14,8 @@ export function Stage({ bgId, children, height }) {
   const drag = useRef(null);
 
   const onPointerDown = (e) => {
-    if (e.target.closest(INTERACTIVE)) return;
+    // Mouse and pen only: on touch screens a swipe over the preview must scroll the page.
+    if (e.pointerType === 'touch' || e.target.closest(INTERACTIVE)) return;
     drag.current = { sx: e.clientX, sy: e.clientY, ox: pos.x, oy: pos.y };
     e.currentTarget.setPointerCapture(e.pointerId);
   };
@@ -32,7 +33,7 @@ export function Stage({ bgId, children, height }) {
       <Backdrop bg={bg} />
       <div className="absolute inset-0 grid grid-cols-[minmax(0,1fr)] place-items-center p-6">
         <div
-          className="flex w-full max-w-full cursor-grab touch-none justify-center active:cursor-grabbing"
+          className="flex w-full max-w-full justify-center pointer-fine:cursor-grab pointer-fine:active:cursor-grabbing"
           style={{ transform: `translate(${pos.x}px, ${pos.y}px)` }}
           onPointerDown={onPointerDown}
           onPointerMove={onPointerMove}
@@ -42,7 +43,7 @@ export function Stage({ bgId, children, height }) {
           {children}
         </div>
       </div>
-      <div className="pointer-events-none absolute bottom-3 left-3 flex items-center gap-1.5 rounded-full bg-black/55 px-2.5 py-1 text-[11px] text-white/75 backdrop-blur-md">
+      <div className="pointer-events-none absolute bottom-3 left-3 flex items-center gap-1.5 rounded-full pointer-coarse:hidden bg-black/55 px-2.5 py-1 text-[11px] text-white/75 backdrop-blur-md">
         <Icon name="move" size={12} /> Drag the glass over the image
       </div>
       {(pos.x !== 0 || pos.y !== 0) && (

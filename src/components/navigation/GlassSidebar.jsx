@@ -41,6 +41,8 @@ const ITEM =
  * @param {boolean} [collapsible=false] show the built-in collapse button
  * @param {import('react').ReactNode | ((ctx: { collapsed: boolean }) => import('react').ReactNode)} [header] brand area
  * @param {import('react').ReactNode | ((ctx: { collapsed: boolean }) => import('react').ReactNode)} [footer] e.g. the signed-in user
+ * @param {import('react').ReactNode | ((ctx: { collapsed: boolean }) => import('react').ReactNode)} [children] extra content under the links,
+ *   inside the scrolling area (e.g. a GlassConversationList of recent chats)
  * @param {number|string} [width=260]
  * @param {number|string} [collapsedWidth=68]
  * @param {number|string} [height='100%'] fills its parent by default; '100dvh' for the whole page, or any number / CSS length
@@ -52,7 +54,7 @@ const ITEM =
  * @param {import('react').ElementType} [linkAs] component for items with href, e.g. a router NavLink (gets `to` = href)
  * @param {import('react').ElementType} [as='aside']
  * @param {Partial<typeof SIDEBAR_LABELS>} [labels]
- * @param {{ header?, toggle?, nav?, section?, sectionTitle?, list?, item?, icon?, label?, badge?, footer? }} [classNames]
+ * @param {{ header?, toggle?, nav?, section?, sectionTitle?, list?, item?, icon?, label?, badge?, content?, footer? }} [classNames]
  * Plus every glass setting (radius defaults to 24).
  */
 export const GlassSidebar = forwardRef(function GlassSidebar(props, ref) {
@@ -69,6 +71,7 @@ export const GlassSidebar = forwardRef(function GlassSidebar(props, ref) {
     collapsible = false,
     header,
     footer,
+    children,
     width = 260,
     collapsedWidth = 68,
     height = '100%',
@@ -186,6 +189,7 @@ export const GlassSidebar = forwardRef(function GlassSidebar(props, ref) {
             <ul className={cn('m-0 flex list-none flex-col gap-0.5 p-0', classNames.list)}>{group.items.map(renderItem)}</ul>
           </div>
         ))}
+        {children != null && <div className={cn('min-w-0', classNames.content)}>{slot(children)}</div>}
       </nav>
 
       {footer != null && <div className={cn('shrink-0 border-t border-(--lg-divider) p-3', rail && 'flex justify-center', classNames.footer)}>{slot(footer)}</div>}

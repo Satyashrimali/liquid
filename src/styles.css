@@ -305,6 +305,107 @@
 /* Search field: we draw our own clear button. */
 .lg-search::-webkit-search-cancel-button { -webkit-appearance: none; }
 
+/* ---------- AI chat ---------- */
+
+/* Code colours (GlassCodeBlock, GlassMarkdown). Override any --lg-code-* on :root or a parent. */
+@layer base {
+  :root {
+    --lg-code-bg: color-mix(in srgb, currentColor 5%, transparent);
+    --lg-code-inline-bg: color-mix(in srgb, currentColor 9%, transparent);
+    --lg-code-comment: #6e7781;
+    --lg-code-string: #0a7d32;
+    --lg-code-keyword: #b3248f;
+    --lg-code-number: #b35900;
+    --lg-code-function: #3a5ccc;
+    --lg-code-type: #0b7285;
+    --lg-code-constant: #b35900;
+    --lg-code-property: #3a5ccc;
+    --lg-code-tag: #c2185b;
+    --lg-code-attr: #8a6d00;
+    --lg-code-variable: #c2410c;
+    --lg-code-operator: color-mix(in srgb, currentColor 70%, transparent);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme='light']) {
+      --lg-code-comment: #8b949e;
+      --lg-code-string: #a5d6a7;
+      --lg-code-keyword: #f0a5e0;
+      --lg-code-number: #ffcc80;
+      --lg-code-function: #9ecbff;
+      --lg-code-type: #80deea;
+      --lg-code-constant: #ffcc80;
+      --lg-code-property: #9ecbff;
+      --lg-code-tag: #ff9fb6;
+      --lg-code-attr: #ffe082;
+      --lg-code-variable: #ffab91;
+    }
+  }
+  :root[data-theme='dark'], .dark {
+    --lg-code-comment: #8b949e;
+    --lg-code-string: #a5d6a7;
+    --lg-code-keyword: #f0a5e0;
+    --lg-code-number: #ffcc80;
+    --lg-code-function: #9ecbff;
+    --lg-code-type: #80deea;
+    --lg-code-constant: #ffcc80;
+    --lg-code-property: #9ecbff;
+    --lg-code-tag: #ff9fb6;
+    --lg-code-attr: #ffe082;
+    --lg-code-variable: #ffab91;
+  }
+}
+.lg-tok-comment { color: var(--lg-code-comment); font-style: italic; }
+.lg-tok-string { color: var(--lg-code-string); }
+.lg-tok-keyword { color: var(--lg-code-keyword); }
+.lg-tok-number { color: var(--lg-code-number); }
+.lg-tok-function { color: var(--lg-code-function); }
+.lg-tok-type { color: var(--lg-code-type); }
+.lg-tok-constant { color: var(--lg-code-constant); }
+.lg-tok-property { color: var(--lg-code-property); }
+.lg-tok-tag { color: var(--lg-code-tag); }
+.lg-tok-attr { color: var(--lg-code-attr); }
+.lg-tok-variable { color: var(--lg-code-variable); }
+.lg-tok-operator, .lg-tok-punctuation { color: var(--lg-code-operator); }
+
+/* Streaming caret at the end of text being written */
+@keyframes lg-caret { 0%, 45% { opacity: 1; } 55%, 100% { opacity: 0; } }
+.lg-caret {
+  display: inline-block; width: 0.55em; height: 1.05em; margin-left: 0.12em; vertical-align: -0.16em;
+  border-radius: 2px; background: currentColor; animation: lg-caret 1s steps(1) infinite;
+}
+/* Newly streamed text fades in */
+@keyframes lg-stream-in { from { opacity: 0; filter: blur(2px); } }
+.lg-stream-in { animation: lg-stream-in 0.35s ease-out; }
+
+/* Typing indicator */
+@keyframes lg-dot-bounce { 0%, 60%, 100% { transform: translateY(0); opacity: 0.45; } 30% { transform: translateY(-35%); opacity: 1; } }
+.lg-typing-dot { animation: lg-dot-bounce 1.2s ease-in-out infinite; }
+@keyframes lg-pulse { 0%, 100% { transform: scale(0.85); opacity: 0.55; } 50% { transform: scale(1.1); opacity: 1; } }
+.lg-pulse { animation: lg-pulse 1.4s ease-in-out infinite; }
+@keyframes lg-spin { to { transform: rotate(360deg); } }
+.lg-spin-slow { animation: lg-spin 3s linear infinite; }
+/* Shimmering text ("Thinking…") */
+@keyframes lg-shimmer { from { background-position: 150% 0; } to { background-position: -50% 0; } }
+/* Only the fill is made transparent: `color` stays, so currentColor in the gradient still works. */
+.lg-shimmer {
+  -webkit-text-fill-color: transparent;
+  background: linear-gradient(100deg, color-mix(in srgb, currentColor 45%, transparent) 35%, currentColor 50%, color-mix(in srgb, currentColor 45%, transparent) 65%) 0 0 / 250% 100%;
+  -webkit-background-clip: text; background-clip: text;
+  animation: lg-shimmer 2s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lg-caret, .lg-stream-in, .lg-typing-dot, .lg-pulse, .lg-spin-slow, .lg-shimmer { animation: none; }
+  .lg-shimmer { -webkit-text-fill-color: currentColor; background: none; opacity: 0.7; }
+}
+
+/* ---------- Touch screens ---------- */
+
+/* iOS Safari zooms the page into any text field under 16px when it gets focus.
+   On touch screens our fields (.lg-input) are at least 16px. Unlayered, so it beats size utilities. */
+@media (pointer: coarse) {
+  .lg-input { font-size: max(16px, 1em); }
+}
+
 /* ---------- Accessibility ---------- */
 @media (prefers-reduced-transparency: reduce) {
   .glass:not([data-material='solid']),

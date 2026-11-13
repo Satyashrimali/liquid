@@ -129,9 +129,9 @@ export const POPOVER_ENTRY = {
 export const MENU_ENTRY = {
   slug: 'glass-menu',
   name: 'Glass Menu',
-  tagline: 'Dropdown menu of actions on glass. Arrow keys move, Enter picks, Escape closes. Items take icons, shortcuts, descriptions, check marks and a danger tone; separators and labels group them.',
+  tagline: 'Dropdown menu of actions on glass. Arrow keys move, Enter picks, Escape closes. Items take icons, shortcuts, descriptions, check marks, a danger tone and submenus; separators and labels group them.',
   Demo: MenuDemo,
-  defaults: glassValues({ placement: 'bottom-start', size: 'md', icons: true, shortcuts: true, descriptions: false, groupLabels: false, disableOne: true, radius: 16, hoverColor: '', dangerColor: '' }),
+  defaults: glassValues({ placement: 'bottom-start', size: 'md', icons: true, shortcuts: true, descriptions: false, groupLabels: false, submenus: true, disableOne: false, radius: 16, hoverColor: '', dangerColor: '' }),
   controls: [
     { key: 'placement', label: 'Placement', type: 'select', options: PLACEMENTS },
     { key: 'size', label: 'Size', type: 'select', options: ['sm', 'md', 'lg'] },
@@ -139,6 +139,7 @@ export const MENU_ENTRY = {
     { key: 'shortcuts', label: 'Shortcuts', type: 'toggle' },
     { key: 'descriptions', label: 'Descriptions', type: 'toggle' },
     { key: 'groupLabels', label: 'Group labels', type: 'toggle' },
+    { key: 'submenus', label: 'Submenu (Move to ›)', type: 'toggle' },
     { key: 'disableOne', label: 'A disabled item', type: 'toggle' },
     { key: 'radius', label: 'Radius', type: 'range', min: 0, max: 32, step: 1, unit: 'px' },
     { key: 'hoverColor', label: 'Highlight colour', type: 'color' },
@@ -158,7 +159,9 @@ export const MENU_ENTRY = {
             `{ label: 'Share'${p.icons ? ', icon: <Share />' : ''}${p.shortcuts ? ", shortcut: '⌘S'" : ''}, onSelect: share }`,
             `{ label: 'Duplicate'${p.icons ? ', icon: <Copy />' : ''}${p.shortcuts ? ", shortcut: '⌘D'" : ''} }`,
             "{ label: 'Pinned', checked: pinned, keepOpen: true, onSelect: togglePin }",
-            p.disableOne && "{ label: 'Move to…', disabled: true }",
+            p.submenus
+              ? `{ label: 'Move to', items: [{ label: 'Website redesign' }, { label: 'Archive', items: years }]${p.disableOne ? ', disabled: true' : ''} }`
+              : p.disableOne && "{ label: 'Move to…', disabled: true }",
             "{ type: 'separator' }",
             `{ label: 'Delete'${p.icons ? ', icon: <Trash />' : ''}, tone: 'negative'${p.dangerColor ? `, color: '${p.dangerColor}'` : ''} }`,
           ]
@@ -176,7 +179,9 @@ export const MENU_ENTRY = {
       { placement: 'bottom-start', size: 'md', radius: 16 },
     ),
   props: [
-    ['items', 'object[]', '[]', '{ label, icon?, shortcut?, description?, onSelect?, href?, disabled?, checked?, tone?, color?, keepOpen?, className?, style? }, or { type: "separator" } / { type: "label", label }.'],
+    ['items', 'object[]', '[]', '{ label, icon?, shortcut?, description?, onSelect?, href?, disabled?, checked?, tone?, color?, keepOpen?, items?, className?, style? }, or { type: "separator" } / { type: "label", label }. An item with items opens a submenu (hover, → or Enter; ← or Escape closes it).'],
+    ['submenuPlacement', 'string', "'right-start'", 'Where submenus open. Flips when there’s no room.'],
+    ['submenuWidth', 'number | string', '-', 'Width of submenus. Default: fits the content.'],
     ['onSelect', '(item, event) => void', '-', 'Called for every item picked (after the item’s own onSelect).'],
     ['closeOnSelect', 'boolean', 'true', 'Close after picking. An item’s keepOpen overrides it.'],
     ['renderItem', '(item, { index }) => ReactNode', '-', 'Replace the content of a row.'],

@@ -25,7 +25,7 @@ export function TableSearch({ value, onChange, placeholder, clearLabel, classNam
         placeholder={placeholder}
         aria-label={placeholder}
         className={cn(
-          'size-full min-w-0 appearance-none rounded-full border-0 bg-(--lg-field) pr-8 pl-9 font-[inherit] text-[14px] text-inherit',
+          'lg-input size-full min-w-0 appearance-none rounded-full border-0 bg-(--lg-field) pr-8 pl-9 font-[inherit] text-[14px] text-inherit',
           'placeholder:text-(--lg-muted) [&::-webkit-search-cancel-button]:hidden',
           'outline-none focus-visible:shadow-[inset_0_0_0_1.5px_var(--lg-accent)]',
         )}

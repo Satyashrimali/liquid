@@ -40,6 +40,24 @@ import { GlassTabBar } from './components/navigation/GlassTabBar';
 import { GlassTable } from './components/data-display/GlassTable';
 import { GlassTextField } from './components/inputs/GlassTextField';
 import { GlassTimeline } from './components/data-display/GlassTimeline';
+import { GlassAppShell } from './components/chat/GlassAppShell';
+import { GlassConversationList } from './components/chat/GlassConversationList';
+import { GlassAccountButton } from './components/chat/GlassAccountButton';
+import { GlassModelPicker } from './components/chat/GlassModelPicker';
+import { GlassChatComposer } from './components/chat/GlassChatComposer';
+import { GlassMessage } from './components/chat/GlassMessage';
+import { GlassMessageActions } from './components/chat/GlassMessageActions';
+import { GlassMarkdown } from './components/chat/GlassMarkdown';
+import { GlassCodeBlock } from './components/chat/GlassCodeBlock';
+import { GlassThinkingBlock } from './components/chat/GlassThinkingBlock';
+import { GlassStreamingText } from './components/chat/GlassStreamingText';
+import { GlassTypingIndicator } from './components/chat/GlassTypingIndicator';
+import { GlassSettingsLayout } from './components/settings/GlassSettingsLayout';
+import { GlassSettingsSection } from './components/settings/GlassSettingsSection';
+import { GlassSettingsRow } from './components/settings/GlassSettingsRow';
+import { GlassChoiceCards } from './components/settings/GlassChoiceCards';
+import { GlassCallout } from './components/settings/GlassCallout';
+import { GlassKbd } from './components/settings/GlassKbd';
 
 /**
  * The non-glass twin of a glass component: same props, behaviour and markup,
@@ -111,3 +129,25 @@ export const ProgressRing = solid(GlassProgressRing, 'ProgressRing');
 export const MediaCard = solid(GlassMediaCard, 'MediaCard');
 export const Carousel = solid(GlassCarousel, 'Carousel');
 export const Lightbox = solid(GlassLightbox, 'Lightbox');
+
+// AI chat
+export const AppShell = solid(GlassAppShell, 'AppShell');
+export const ConversationList = solid(GlassConversationList, 'ConversationList');
+export const AccountButton = solid(GlassAccountButton, 'AccountButton');
+export const ModelPicker = solid(GlassModelPicker, 'ModelPicker');
+export const ChatComposer = solid(GlassChatComposer, 'ChatComposer');
+export const Message = solid(GlassMessage, 'Message');
+export const MessageActions = solid(GlassMessageActions, 'MessageActions');
+export const Markdown = solid(GlassMarkdown, 'Markdown');
+export const CodeBlock = solid(GlassCodeBlock, 'CodeBlock');
+export const ThinkingBlock = solid(GlassThinkingBlock, 'ThinkingBlock');
+export const StreamingText = solid(GlassStreamingText, 'StreamingText');
+export const TypingIndicator = solid(GlassTypingIndicator, 'TypingIndicator');
+
+// Settings
+export const SettingsLayout = solid(GlassSettingsLayout, 'SettingsLayout');
+export const SettingsSection = solid(GlassSettingsSection, 'SettingsSection');
+export const SettingsRow = GlassSettingsRow; // never had glass
+export const ChoiceCards = solid(GlassChoiceCards, 'ChoiceCards');
+export const Callout = solid(GlassCallout, 'Callout');
+export const Kbd = GlassKbd; // never had glass

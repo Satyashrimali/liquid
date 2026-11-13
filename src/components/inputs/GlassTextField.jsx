@@ -151,7 +151,7 @@ export const GlassTextField = forwardRef(function GlassTextField(props, forwarde
           {...dom}
           onChange={(e) => change(e.target.value, e)}
           className={cn(
-            'm-0 min-w-0 flex-1 appearance-none border-0 bg-transparent p-0 font-[inherit] text-inherit outline-none placeholder:text-(--lg-muted)',
+            'lg-input m-0 min-w-0 flex-1 appearance-none border-0 bg-transparent p-0 font-[inherit] text-inherit outline-none placeholder:text-(--lg-muted)',
             multiline && 'resize-none py-[0.7em] leading-snug',
             autoGrow && '[field-sizing:content]',
             classNames.input,
