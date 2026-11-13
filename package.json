@@ -21,7 +21,8 @@
   ],
   "scripts": {
     "dev": "vite",
-    "build": "vite build"
+    "build": "vite build",
+    "check": "vite build && node scripts/solid-check.mjs"
   },
   "peerDependencies": {
     "react": ">=18",

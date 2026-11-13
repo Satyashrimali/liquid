@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { GlassProvider } from '../../src';
+import { plainNames } from '../lib/codegen';
 import { CodeBlock } from '../ui/CodeBlock';
 import { BackgroundPicker } from '../ui/BackgroundPicker';
 import { ControlsGrid } from '../ui/controls/ControlsGrid';
@@ -22,6 +24,13 @@ export function ComponentPage({ entry, bgId, setBgId }) {
       <header>
         <h1 className="text-4xl font-bold tracking-tight text-white sm:text-5xl">{entry.name}</h1>
         <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-zinc-400">{entry.tagline}</p>
+        {entry.defaults.material && (
+          <p className="mt-3 text-[13px] text-zinc-500">
+            Also ships without glass as{' '}
+            <code className="rounded-md bg-white/[0.07] px-1.5 py-0.5 font-mono text-[12px] text-zinc-300">{entry.name.replace(/^Glass /, '').replace(/ /g, '')}</code>. Set
+            Material to Solid below to preview it.
+          </p>
+        )}
       </header>
 
       <div className="space-y-3">
@@ -39,10 +48,13 @@ export function ComponentPage({ entry, bgId, setBgId }) {
 
         {tab === 'preview' ? (
           <Stage bgId={bgId} height={entry.stageHeight}>
-            <Demo p={values} />
+            {/* Provider, not just the prop: reaches glass parts a demo doesn't pass settings to. */}
+            <GlassProvider material={values.material}>
+              <Demo p={values} />
+            </GlassProvider>
           </Stage>
         ) : (
-          <CodeBlock code={entry.code(values)} />
+          <CodeBlock code={values.material === 'solid' ? plainNames(entry.code(values)) : entry.code(values)} />
         )}
       </div>
 
