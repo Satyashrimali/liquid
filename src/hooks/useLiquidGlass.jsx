@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
-import { useGlassOptions } from '../context.js';
+import { colorVars, useGlassOptions } from '../context.js';
 import { GlassFilter } from '../engine/GlassFilter';
 import { usePointerLight } from './usePointerLight';
 
@@ -25,6 +25,8 @@ function assignRef(ref, node) {
  */
 export function useLiquidGlass(props, forwardedRef) {
   const o = useGlassOptions(props);
+  const solid = o.material === 'solid';
+  const tint = o.tint ?? o.colors?.background;
   const id = `lg${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
   const node = useRef(null);
   const [size, setSize] = useState(null);
@@ -43,7 +45,7 @@ export function useLiquidGlass(props, forwardedRef) {
   // Track size + actual corner radius (so Tailwind `rounded-*` classes are respected).
   useIsoLayoutEffect(() => {
     const el = node.current;
-    if (!el) return;
+    if (!el || solid) return; // solid has no lens to shape
     const measure = () => {
       const w = Math.round(el.offsetWidth);
       const h = Math.round(el.offsetHeight);
@@ -54,17 +56,18 @@ export function useLiquidGlass(props, forwardedRef) {
     const ro = new ResizeObserver(measure);
     ro.observe(el);
     return () => ro.disconnect();
-  }, [o.radius]);
+  }, [o.radius, solid]);
 
   const handlers = usePointerLight({
-    enabled: o.light,
+    enabled: o.light && !solid,
     onPointerMove: props.onPointerMove,
     onPointerLeave: props.onPointerLeave,
   });
 
-  const refract = supported && size && size.w > 0 && o.refraction > 0;
+  const refract = !solid && supported && size && size.w > 0 && o.refraction > 0;
 
   const style = {
+    ...colorVars(o.colors),
     '--lg-blur': `${o.blur}px`,
     '--lg-saturate': o.saturation,
     '--lg-brightness': o.brightness,
@@ -72,11 +75,13 @@ export function useLiquidGlass(props, forwardedRef) {
     '--lg-thickness': `${o.thickness}px`,
     '--lg-shadow': o.shadow,
   };
-  if (o.tint) style['--lg-tint'] = o.tint;
+  if (tint) style['--lg-tint'] = tint;
   if (o.radius != null) style['--lg-radius'] = typeof o.radius === 'number' ? `${o.radius}px` : o.radius;
   if (refract) style['--lg-filter'] = `url(#${id})`;
 
   const dataProps = {
+    'data-material': solid ? 'solid' : undefined,
+    'data-tinted': solid && tint ? '' : undefined,
     'data-variant': o.variant,
     'data-refract': refract ? '' : undefined,
     'data-light': o.light ? undefined : 'off',
