@@ -21,7 +21,7 @@ export function Header({ menuOpen, onToggleMenu }) {
         </button>
         <Link to="/" className="flex items-center gap-2.5 font-semibold tracking-tight text-white">
           <LogoMark />
-          liquid
+          glassform
           <span className="rounded-md bg-white/[0.07] px-1.5 py-0.5 font-mono text-[11px] font-normal text-zinc-400">v0.0.1</span>
         </Link>
         <nav className="ml-4 hidden items-center gap-1 text-[14px] text-zinc-400 md:flex">

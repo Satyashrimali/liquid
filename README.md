@@ -1,6 +1,6 @@
 <div align="center">
 
-# liquid
+# glassform
 
 **Liquid glass components for React.**
 Real lensing, light that follows the cursor, and springy, touchable motion — every property tunable.
@@ -13,9 +13,9 @@ Real lensing, light that follows the cursor, and springy, touchable motion — e
 
 ---
 
-## Why liquid
+## Why glassform
 
-Most "glassmorphism" libraries stop at `backdrop-filter: blur()`. liquid follows Apple's **Liquid Glass** design language and goes further:
+Most "glassmorphism" libraries stop at `backdrop-filter: blur()`. glassform follows Apple's **Liquid Glass** design language and goes further:
 
 - **Real refraction.** Each component builds a displacement map shaped to its own size and corner radius. The rim bends the background like a curved slab of glass while the centre stays clear.
 - **Chromatic aberration.** Optional rainbow fringing at the edges, the way real glass splits light.
@@ -28,7 +28,7 @@ Most "glassmorphism" libraries stop at `backdrop-filter: blur()`. liquid follows
 
 ## Who it's for
 
-liquid is built for students putting together projects for internships, portfolios and coursework. Almost nobody writes UI by hand any more — you build with an AI assistant, and so do we. So the library is designed to be easy for an AI to read and use correctly, not only for a person.
+glassform is built for students putting together projects for internships, portfolios and coursework. Almost nobody writes UI by hand any more — you build with an AI assistant, and so do we. So the library is designed to be easy for an AI to read and use correctly, not only for a person.
 
 ## AI engine
 
@@ -38,7 +38,7 @@ The AI engine will let an AI assistant read everything about a component — wha
 
 The goal is that it works with small models too, not only the largest ones: an assistant like Copilot or an older GPT model should be able to find the right component and use it correctly on the first try.
 
-### Using liquid with an AI assistant today
+### Using glassform with an AI assistant today
 
 Until the engine ships, point your assistant at these — each is small and self-contained:
 
@@ -379,11 +379,11 @@ The overlays use the Popover API and `<dialog>`: Chrome / Edge 114+, Safari 17+,
 
 - **Next.js App Router:** the build is marked `"use client"`, so components can be imported directly into Server Component files.
 - **Vite, CRA, Remix, Astro (React islands):** import and use — no plugin required.
-- **Tailwind in your app:** optional. If you use it, your utility classes compose with liquid's.
+- **Tailwind in your app:** optional. If you use it, your utility classes compose with glassform's.
 
 ## Design principles
 
-liquid implements Apple's Human Interface Guidelines for Liquid Glass. In short:
+glassform implements Apple's Human Interface Guidelines for Liquid Glass. In short:
 
 1. Glass is for **controls and navigation**, floating above content — not for content itself.
 2. Use it **sparingly**; don't stack glass on glass.
@@ -395,11 +395,11 @@ The full list lives on the docs site's *Design guidelines* page.
 
 ---
 
-## Developing liquid
+## Developing glassform
 
 ```bash
-git clone <repo-url> liquid
-cd liquid
+git clone <repo-url> glassform
+cd glassform
 npm install
 npm run dev     # docs site + live playground at http://localhost:5173
 npm run build   # library build into dist/
@@ -472,6 +472,6 @@ Issues and pull requests are welcome. The team is listed in [CONTRIBUTORS.md](CO
 
 ## License
 
-MIT © liquid contributors
+MIT © glassform contributors
 
 Background photos in the docs site come from [Unsplash](https://unsplash.com) via [Lorem Picsum](https://picsum.photos) and are used under the Unsplash License. They are not part of the published package.

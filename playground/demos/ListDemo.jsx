@@ -29,7 +29,7 @@ export function ListDemo({ p }) {
       {...pickGlass(p)}
       items={items}
       title={p.title ? 'Settings' : undefined}
-      description={p.title ? 'liquid demo device' : undefined}
+      description={p.title ? 'glassform demo device' : undefined}
       dividers={p.dividers}
       density={p.density}
       showChevron={p.chevron === 'auto' ? undefined : p.chevron === 'on'}

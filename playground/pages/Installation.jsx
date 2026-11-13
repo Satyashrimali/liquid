@@ -4,7 +4,7 @@ import { Step } from '../ui/Step';
 
 export function Installation() {
   return (
-    <Prose title="Installation" intro="liquid is a React component library. No server or backend is needed — it runs entirely in the browser.">
+    <Prose title="Installation" intro="glassform is a React component library. No server or backend is needed — it runs entirely in the browser.">
       <Step n="1" title="Install the package">
         <CodeBlock title="terminal" code="npm install glassform" />
       </Step>
