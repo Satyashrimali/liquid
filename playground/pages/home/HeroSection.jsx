@@ -26,10 +26,6 @@ export function HeroSection({ bgId, setBgId }) {
         <h1 className="mx-auto mt-7 max-w-4xl bg-gradient-to-b from-white via-white to-zinc-400 bg-clip-text text-5xl leading-[1.04] font-bold tracking-tight text-transparent sm:text-7xl">
           Liquid glass components for React
         </h1>
-        <p className="mx-auto mt-6 max-w-2xl text-[17px] leading-relaxed text-zinc-300/80">
-          Real refraction at the rim, light that follows your cursor and springy motion. {COMPONENTS.length} components, every setting a prop, one import.
-        </p>
-
         <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
           <GlassButton size="lg" prominent onClick={() => navigate('/installation')}>
             Get started
@@ -43,11 +39,8 @@ export function HeroSection({ bgId, setBgId }) {
         </div>
       </div>
 
-      <div className="relative mx-auto max-w-[1100px] px-4 pb-4 sm:px-6">
-        {/* horizon: a thin glowing line and a soft glow just above the live demo */}
-        <div aria-hidden="true" className="pointer-events-none absolute -top-10 left-1/2 h-[140px] w-[85%] -translate-x-1/2 rounded-[50%] bg-[radial-gradient(closest-side,rgb(94_231_255/0.2),transparent)] blur-2xl" />
-        <div aria-hidden="true" className="pointer-events-none absolute -top-px left-1/2 h-px w-full -translate-x-1/2 bg-[linear-gradient(90deg,transparent,rgb(94_231_255/0.75),rgb(167_139_250/0.75),transparent)]" />
-        <div className="relative pt-10">
+      <div className="relative mx-auto max-w-[1100px] px-4 sm:px-6">
+        <div className="relative ">
           <HeroStage bgId={bgId} setBgId={setBgId} />
         </div>
       </div>
