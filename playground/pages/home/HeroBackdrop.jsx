@@ -3,9 +3,9 @@ const GRAIN =
   "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E\")";
 
 /**
- * Hero background: a deep navy base, slowly drifting aurora glows (cyan, blue,
- * violet), a fading dot grid and fine grain. CSS only;
- * the drift stops with Reduce Motion.
+ * Hero background: a deep navy base, one cyan-to-violet highlight centred at
+ * the top (gently breathing), a fading dot grid and fine grain. CSS only;
+ * the breathing stops with Reduce Motion.
  */
 export function HeroBackdrop() {
   return (
@@ -13,10 +13,10 @@ export function HeroBackdrop() {
       {/* base */}
       <div className="absolute inset-0 bg-[linear-gradient(180deg,#05070f_0%,#070b1a_38%,#04050a_72%,#000_100%)]" />
 
-      {/* aurora glows */}
-      <div className="hero-drift-a absolute top-[-260px] left-[8%] h-[620px] w-[620px] rounded-full bg-[radial-gradient(closest-side,rgb(94_231_255/0.4),transparent)] blur-3xl" />
-      <div className="hero-drift-b absolute top-[-180px] right-[6%] h-[560px] w-[640px] rounded-full bg-[radial-gradient(closest-side,rgb(167_139_250/0.4),transparent)] blur-3xl" />
-      <div className="hero-drift-c absolute top-[120px] left-1/2 h-[520px] w-[900px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(10_132_255/0.32),transparent)] blur-3xl" />
+      {/* one highlight, centred at the top (as in the original hero), breathing gently */}
+      <div className="hero-glow absolute top-[-150px] left-1/2 h-[600px] w-[min(980px,140vw)] rounded-full bg-[radial-gradient(closest-side,rgb(94_231_255/0.36),rgb(167_139_250/0.2)_55%,transparent)] blur-2xl" />
+      {/* soft depth under the headline, also centred */}
+      <div className="absolute top-[180px] left-1/2 h-[420px] w-[min(760px,120vw)] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(10_132_255/0.14),transparent)] blur-3xl" />
 
       {/* fading dot grid */}
       <div className="absolute inset-0 bg-[radial-gradient(rgb(255_255_255/0.16)_1px,transparent_1px)] bg-size-[26px_26px] [mask-image:radial-gradient(ellipse_70%_55%_at_50%_30%,#000,transparent)]" />

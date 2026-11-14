@@ -32,11 +32,7 @@ html {
   input:not([type='range'], [type='checkbox'], [type='radio']), textarea, select { font-size: max(16px, 1em); }
 }
 
-/* Home hero: slow aurora drift (still with Reduce Motion). */
-@keyframes hero-drift-a { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(90px, 50px) scale(1.12); } }
-@keyframes hero-drift-b { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(-110px, 70px) scale(0.92); } }
-@keyframes hero-drift-c { 0%, 100% { transform: translate(-50%, 0) scale(1); } 50% { transform: translate(-46%, -40px) scale(1.08); } }
-.hero-drift-a { animation: hero-drift-a 22s ease-in-out infinite; }
-.hero-drift-b { animation: hero-drift-b 26s ease-in-out infinite; }
-.hero-drift-c { animation: hero-drift-c 30s ease-in-out infinite; }
-@media (prefers-reduced-motion: reduce) { .hero-drift-a, .hero-drift-b, .hero-drift-c { animation: none; } }
+/* Home hero: the centred highlight breathes gently (still with Reduce Motion). */
+@keyframes hero-glow { 0%, 100% { transform: translateX(-50%) scale(1); opacity: 1; } 50% { transform: translateX(-50%) scale(1.08); opacity: 0.85; } }
+.hero-glow { transform: translateX(-50%); animation: hero-glow 14s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .hero-glow { animation: none; } }
