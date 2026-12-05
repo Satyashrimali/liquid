@@ -1,5 +1,8 @@
-/** Backdrop behind the preview: a flat colour, a photo, or the synthetic test grid. */
+/** Backdrop behind the preview: a flat colour, a photo, an animated background, or the synthetic test grid. */
 export function Backdrop({ bg, className = '' }) {
+  if (bg.Component) {
+    return <bg.Component aria-hidden="true" className={`absolute inset-0 ${className}`} />;
+  }
   if (bg.color) {
     return <div aria-hidden="true" className={`absolute inset-0 ${className}`} style={{ background: bg.color }} />;
   }

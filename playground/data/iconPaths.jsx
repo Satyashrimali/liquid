@@ -54,5 +54,8 @@ export const ICON_PATHS = {
   info: <><circle cx="12" cy="12" r="9" /><path d="M12 11v6" /><circle cx="12" cy="7.8" r=".6" fill="currentColor" /></>,
   clock: <><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></>,
   arrowUp: <path d="M12 19V5M6 11l6-6 6 6" />,
+  arrowRight: <path d="M5 12h14M13 6l6 6-6 6" />,
+  arrowLeft: <path d="M19 12H5M11 6l-6 6 6 6" />,
+  chevronDown: <path d="m6 9 6 6 6-6" />,
   upgrade: <><circle cx="12" cy="12" r="9" /><path d="M8.5 12.5 12 9l3.5 3.5M12 9v7" /></>,
 };

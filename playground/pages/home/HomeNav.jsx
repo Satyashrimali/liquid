@@ -4,7 +4,7 @@ import { LogoMark } from '../../ui/LogoMark';
 
 const LINKS = [
   { to: '/installation', label: 'Docs' },
-  { to: '/components/glass-surface', label: 'Components' },
+  { to: '/categories', label: 'Components' },
   { to: '/templates/aurora', label: 'Templates' },
   { to: '/guidelines', label: 'Guidelines' },
 ];

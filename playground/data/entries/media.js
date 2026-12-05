@@ -1,6 +1,7 @@
 import { CarouselDemo } from '../../demos/CarouselDemo';
 import { LightboxDemo } from '../../demos/LightboxDemo';
 import { MediaCardDemo } from '../../demos/MediaCardDemo';
+import { SlideshowDemo } from '../../demos/SlideshowDemo';
 import { imp, jsx } from '../../lib/codegen';
 import { GLASS_PROPS, glassControls, glassValues, pickColors, pickGlass } from '../glass';
 
@@ -285,6 +286,98 @@ export const LIGHTBOX_ENTRY = {
     ['colors', 'object', '-', 'overlay is the backdrop (default 82% black).'],
     ['labels', 'object', 'LIGHTBOX_LABELS', 'dialog, close, previous, next, counter(n, total).'],
     ['classNames', 'object', '-', 'dialog, stage, item, image, caption, counter, close, arrows.'],
+    ...GLASS_PROPS.map((r) => (r[0] === 'variant' ? [r[0], r[1], r[2], 'Glass settings apply to the controls.'] : r)),
+  ],
+};
+
+export const SLIDESHOW_ENTRY = {
+  slug: 'glass-slideshow',
+  name: 'Glass Slideshow',
+  tagline:
+    'Full slides that replace each other with a transition — fade, slide, zoom, Ken Burns, blur, wipe, stack or flip — while each caption rises in line by line after its slide arrives. Autoplays with the current glass dot as the timer; swipe, arrow keys, pause on hover.',
+  Demo: SlideshowDemo,
+  stageHeight: 'h-[560px] sm:h-[620px]',
+  defaults: glassValues({
+    effect: 'kenburns',
+    duration: 1000,
+    autoplay: true,
+    interval: 5000,
+    pauseOnHover: true,
+    controls: 'overlay',
+    arrows: true,
+    dots: true,
+    captionPosition: 'bottom-left',
+    shade: true,
+    aspectRatio: '16 / 9',
+    slideRadius: 28,
+    kenBurnsScale: 1.14,
+    thickness: 12,
+    refraction: 45,
+  }),
+  controls: [
+    { key: 'effect', label: 'Transition', type: 'select', options: ['fade', 'slide', 'zoom', 'kenburns', 'blur', 'wipe', 'stack', 'flip'] },
+    { key: 'duration', label: 'Transition length', type: 'range', min: 200, max: 2500, step: 50, unit: 'ms' },
+    { key: 'autoplay', label: 'Autoplay', type: 'toggle' },
+    { key: 'interval', label: 'Interval', type: 'range', min: 2000, max: 12000, step: 250, unit: 'ms' },
+    { key: 'pauseOnHover', label: 'Pause on hover', type: 'toggle' },
+    { key: 'controls', label: 'Controls', type: 'select', options: ['overlay', 'below', 'none'] },
+    { key: 'arrows', label: 'Arrows', type: 'toggle' },
+    { key: 'dots', label: 'Dots', type: 'toggle' },
+    { key: 'captionPosition', label: 'Caption', type: 'select', options: ['bottom-left', 'bottom', 'center'] },
+    { key: 'shade', label: 'Shade behind caption', type: 'toggle' },
+    { key: 'aspectRatio', label: 'Aspect ratio', type: 'select', options: ['16 / 9', '21 / 9', '4 / 3', '1 / 1', '3 / 4'] },
+    { key: 'slideRadius', label: 'Radius', type: 'range', min: 0, max: 48, step: 1, unit: 'px' },
+    { key: 'kenBurnsScale', label: 'Ken Burns zoom', type: 'range', min: 1, max: 1.4, step: 0.01 },
+    ...glassControls(),
+  ],
+  code: (p) =>
+    imp('GlassSlideshow') +
+    "const slides = [\n  { src: '/fjord.jpg', kicker: 'Documentary', title: 'Northern Water', text: 'A year on the edge of the fjord.' },\n  // …\n];\n\n" +
+    jsx(
+      'GlassSlideshow',
+      {
+        items: { raw: 'slides' },
+        effect: p.effect,
+        duration: p.duration,
+        autoplay: p.autoplay ? undefined : { raw: 'false' },
+        interval: p.autoplay ? p.interval : undefined,
+        pauseOnHover: p.pauseOnHover ? undefined : { raw: 'false' },
+        controls: p.controls,
+        arrows: p.arrows ? undefined : { raw: 'false' },
+        dots: p.dots ? undefined : { raw: 'false' },
+        captionPosition: p.captionPosition,
+        shade: p.shade ? undefined : { raw: 'false' },
+        aspectRatio: p.aspectRatio,
+        slideRadius: p.slideRadius,
+        kenBurnsScale: p.effect === 'kenburns' ? p.kenBurnsScale : undefined,
+        ...pickGlass(p),
+      },
+      null,
+      { effect: 'kenburns', duration: 1000, interval: 6000, controls: 'overlay', captionPosition: 'bottom-left', aspectRatio: '16 / 9', slideRadius: 28, kenBurnsScale: 1.14, thickness: 12, refraction: 45 },
+    ),
+  props: [
+    ['items', '(string | { src, alt?, kicker?, title?, text? } | any)[]', '-', 'Image URLs, slide objects (kicker, title and text become the caption), or anything with renderItem.'],
+    ['renderItem', '(item, index, { active }) => ReactNode', '-', 'Custom slide content (video, a product shot on a gradient…).'],
+    ['renderCaption', '(item, index) => ReactNode', 'kicker / title / text', 'Custom caption. Each direct child rises in a moment after the one before.'],
+    ['children', 'ReactNode', '-', 'One child per slide, instead of items.'],
+    ['index / defaultIndex / onIndexChange', 'number', '0', 'Current slide, controlled or not.'],
+    ['effect', "'fade' | 'slide' | 'zoom' | 'kenburns' | 'blur' | 'wipe' | 'stack' | 'flip'", "'kenburns'", 'Transition. kenburns cross-fades and slowly zooms and pans the current slide.'],
+    ['duration / easing', 'number / string', '1000 / ease-in-out', 'Transition length (ms) and timing function.'],
+    ['autoplay / interval', 'boolean / number', 'true / 6000', 'Advance automatically. Starts paused with Reduce Motion.'],
+    ['pauseOnHover', 'boolean', 'true', 'Hold the timer (and the Ken Burns drift) while the mouse is over it.'],
+    ['loop', 'boolean', 'true', 'Wrap around at the ends.'],
+    ['aspectRatio / height', 'string | number', "'16 / 9'", 'Size of the frame.'],
+    ['slideRadius', 'number | string', '28', 'Corner radius.'],
+    ['controls', "'overlay' | 'below' | 'none'", "'overlay'", 'Glass dots, arrows and play button on the slides, under them, or hidden.'],
+    ['dots / arrows / playButton', 'boolean', 'true / true / = autoplay', 'Which controls to show.'],
+    ['captionPosition', "'bottom-left' | 'bottom' | 'center'", "'bottom-left'", 'Where the caption sits.'],
+    ['shade', 'boolean', 'true', 'Darken behind the caption so white text reads on any photo.'],
+    ['kenBurnsScale', 'number', '1.14', 'How far the Ken Burns effect zooms in.'],
+    ['swipe', 'boolean', 'true', 'Swipe or drag to change slides.'],
+    ['controlSize', "'xs' … 'lg'", "'sm'", 'Size of the arrow and play orbs.'],
+    ['apiRef', 'Ref<{ next, prev, goTo, play, pause }>', '-', 'Drive it from your own buttons.'],
+    ['labels', 'object', 'English', 'slideshow, slide(n, total), previous, next, play, pause, page(n).'],
+    ['classNames', 'object', '-', 'frame, slide, media, caption, controls, dots, arrows, play.'],
     ...GLASS_PROPS.map((r) => (r[0] === 'variant' ? [r[0], r[1], r[2], 'Glass settings apply to the controls.'] : r)),
   ],
 };

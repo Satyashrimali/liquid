@@ -12,7 +12,7 @@ export function HomeFooter() {
         </div>
         <nav className="flex flex-wrap justify-center gap-x-6 gap-y-2">
           <Link to="/installation" className="hover:text-white">Docs</Link>
-          <Link to="/components/glass-surface" className="hover:text-white">Components</Link>
+          <Link to="/categories" className="hover:text-white">Components</Link>
           <Link to="/guidelines" className="hover:text-white">Guidelines</Link>
           <a href="https://www.npmjs.com/package/glassform" target="_blank" rel="noreferrer" className="hover:text-white">npm</a>
           <a href="https://github.com/Satyashrimali/liquid" target="_blank" rel="noreferrer" className="hover:text-white">GitHub</a>

@@ -1,6 +1,7 @@
-import { CATEGORIES } from './registry';
-
-/** Sidebar navigation: the fixed pages, then one section per category in registry.js. */
+/**
+ * Sidebar navigation: the fixed pages. The component categories come after
+ * them (CATEGORIES in registry.js), each collapsed to one row that opens.
+ */
 export const NAV = [
   {
     title: 'Get started',
@@ -14,9 +15,4 @@ export const NAV = [
     title: 'Templates',
     items: [{ to: '/templates/aurora', label: 'Aurora: AI chat app' }],
   },
-  ...CATEGORIES.map((c) => ({
-    title: c.title,
-    count: c.entries.length,
-    items: c.entries.map((e) => ({ to: `/components/${e.slug}`, label: e.name })),
-  })),
 ];

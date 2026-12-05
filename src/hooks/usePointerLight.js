@@ -4,9 +4,13 @@ import { useCallback } from 'react';
  * Makes the light follow the pointer:
  *  --lg-x / --lg-y  position of the specular highlight
  *  --lg-angle       direction of the rim light (bright edge faces the pointer)
- * Written straight to the element's style — no React re-render per mouse move.
+ * Written straight to the style of `target` (the small light layer inside the
+ * glass) — no React re-render per mouse move, and nothing else gets restyled.
+ * Without `target` they go on the element itself.
+ *
+ * @param {{ enabled?: boolean, target?: import('react').RefObject<HTMLElement>, onPointerMove?: Function, onPointerLeave?: Function }} [options]
  */
-export function usePointerLight({ enabled = true, onPointerMove, onPointerLeave } = {}) {
+export function usePointerLight({ enabled = true, target, onPointerMove, onPointerLeave } = {}) {
   const handleMove = useCallback(
     (e) => {
       onPointerMove?.(e);
@@ -16,22 +20,23 @@ export function usePointerLight({ enabled = true, onPointerMove, onPointerLeave 
       const x = e.clientX - r.left;
       const y = e.clientY - r.top;
       const angle = (Math.atan2(x - r.width / 2, -(y - r.height / 2)) * 180) / Math.PI;
-      el.style.setProperty('--lg-x', `${x}px`);
-      el.style.setProperty('--lg-y', `${y}px`);
-      el.style.setProperty('--lg-angle', `${angle + 180}deg`);
+      const s = (target?.current ?? el).style;
+      s.setProperty('--lg-x', `${x}px`);
+      s.setProperty('--lg-y', `${y}px`);
+      s.setProperty('--lg-angle', `${angle + 180}deg`);
     },
-    [enabled, onPointerMove],
+    [enabled, target, onPointerMove],
   );
 
   const handleLeave = useCallback(
     (e) => {
       onPointerLeave?.(e);
-      const s = e.currentTarget.style;
+      const s = (target?.current ?? e.currentTarget).style;
       s.removeProperty('--lg-x');
       s.removeProperty('--lg-y');
       s.removeProperty('--lg-angle');
     },
-    [onPointerLeave],
+    [target, onPointerLeave],
   );
 
   return { onPointerMove: handleMove, onPointerLeave: handleLeave };

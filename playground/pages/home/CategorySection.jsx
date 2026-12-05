@@ -12,7 +12,7 @@ export function CategorySection() {
       </SectionHeading>
       <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {CATEGORIES.map((cat) => (
-          <SpotlightCard key={cat.title} as={Link} to={`/components/${cat.entries[0].slug}`} className="flex flex-col p-6">
+          <SpotlightCard key={cat.title} as={Link} to={`/categories/${cat.slug}`} className="flex flex-col p-6">
             <div className="flex items-baseline justify-between gap-3">
               <h3 className="text-[17px] font-semibold text-white">{cat.title}</h3>
               <span className="font-mono text-[12px] text-zinc-600">{cat.entries.length}</span>

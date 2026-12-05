@@ -33,7 +33,45 @@ import {
 import { NUMBER_FIELD_ENTRY, RADIO_GROUP_ENTRY, SEARCH_FIELD_ENTRY, SELECT_ENTRY, TEXT_FIELD_ENTRY } from './entries/inputs';
 import { MENU_ENTRY, MODAL_ENTRY, POPOVER_ENTRY, TOAST_ENTRY, TOOLTIP_ENTRY } from './entries/overlays';
 import { SLIDER_ENTRY, SWITCH_ENTRY } from './entries/knobs';
-import { CAROUSEL_ENTRY, LIGHTBOX_ENTRY, MEDIA_CARD_ENTRY } from './entries/media';
+import { CAROUSEL_ENTRY, LIGHTBOX_ENTRY, MEDIA_CARD_ENTRY, SLIDESHOW_ENTRY } from './entries/media';
+import {
+  AURORA_ENTRY,
+  DOT_FIELD_ENTRY,
+  IRIDESCENT_ENTRY,
+  LIGHT_RAYS_ENTRY,
+  LIQUID_ENTRY,
+  MESH_ENTRY,
+  ORB_ENTRY,
+  PARTICLES_ENTRY,
+  PATTERN_ENTRY,
+  SILK_ENTRY,
+  TUNNEL_ENTRY,
+  WAVES_ENTRY,
+  PLASMA_ENTRY,
+  GALAXY_ENTRY,
+  CAUSTICS_ENTRY,
+  RETRO_GRID_ENTRY,
+  LIGHTNING_ENTRY,
+  GLYPH_RAIN_ENTRY,
+} from './entries/backgrounds';
+import { ACTION_FEEDBACK_ENTRY, CONFETTI_ENTRY, PAYMENT_BUTTON_ENTRY, STATUS_MARK_ENTRY, TRANSACTION_STATUS_ENTRY } from './entries/feedback';
+import {
+  HORIZONTAL_SCROLL_ENTRY,
+  MARQUEE_ENTRY,
+  PARALLAX_ENTRY,
+  REVEAL_ENTRY,
+  SCROLL_PROGRESS_ENTRY,
+  SCROLL_SHOWCASE_ENTRY,
+  SCROLL_STACK_ENTRY,
+  SCROLL_ZOOM_ENTRY,
+  SCROLL_MASK_ENTRY,
+  SCROLL_TILT_ENTRY,
+  SCROLL_TIMELINE_ENTRY,
+  PARALLAX_COLUMNS_ENTRY,
+  TEXT_REVEAL_ENTRY,
+} from './entries/motion';
+import { GRADIENT_TEXT_ENTRY, ROTATING_TEXT_ENTRY, SCRAMBLE_TEXT_ENTRY, SCROLL_VELOCITY_ENTRY, SPLIT_TEXT_ENTRY } from './entries/text';
+import { DOCK_ENTRY, LENS_ENTRY, RING_GALLERY_ENTRY, TILT_CARD_ENTRY } from './entries/interactive';
 import { NAVBAR_ENTRY, PAGE_DOTS_ENTRY, PRODUCT_BAR_ENTRY, SIDEBAR_ENTRY } from './entries/navigationBars';
 import { ARROW_BUTTON_ENTRY, ICON_ORB_ENTRY, ORB_GROUP_ENTRY } from './entries/orbs';
 import { SEGMENTED_ENTRY, TAB_BAR_ENTRY } from './entries/sliding';
@@ -57,7 +95,7 @@ import { TABLE_ENTRY } from './entries/table';
  *   code      – builds the Code tab snippet from the values
  *   props     – Props table rows: [name, type, default, description]
  */
-export const CATEGORIES = [
+const CATEGORY_LIST = [
   {
     title: 'Surfaces',
     blurb: 'The glass material, and the containers built from it.',
@@ -124,9 +162,48 @@ export const CATEGORIES = [
   {
     title: 'Media',
     blurb: 'Photos and video, with glass controls on top.',
-    entries: [MEDIA_CARD_ENTRY, CAROUSEL_ENTRY, LIGHTBOX_ENTRY],
+    entries: [MEDIA_CARD_ENTRY, CAROUSEL_ENTRY, SLIDESHOW_ENTRY, LIGHTBOX_ENTRY],
+  },
+  {
+    title: 'Backgrounds',
+    blurb: 'WebGL and animated backgrounds that react to the pointer and to presses: silk, liquid, light rays, aurora, a living orb and more. Something beautiful for the glass to bend.',
+    entries: [LIQUID_ENTRY, SILK_ENTRY, ORB_ENTRY, GALAXY_ENTRY, CAUSTICS_ENTRY, LIGHTNING_ENTRY, PLASMA_ENTRY, RETRO_GRID_ENTRY, LIGHT_RAYS_ENTRY, AURORA_ENTRY, IRIDESCENT_ENTRY, DOT_FIELD_ENTRY, TUNNEL_ENTRY, GLYPH_RAIN_ENTRY, MESH_ENTRY, WAVES_ENTRY, PARTICLES_ENTRY, PATTERN_ENTRY],
+  },
+  {
+    title: 'Motion & scroll',
+    blurb: 'Product-page motion: entrances on scroll, scroll-linked text and parallax, pinned showcases, zooms and shelves, progress and marquees.',
+    entries: [SCROLL_ZOOM_ENTRY, SCROLL_MASK_ENTRY, SCROLL_STACK_ENTRY, SCROLL_TILT_ENTRY, SCROLL_SHOWCASE_ENTRY, SCROLL_TIMELINE_ENTRY, PARALLAX_COLUMNS_ENTRY, TEXT_REVEAL_ENTRY, HORIZONTAL_SCROLL_ENTRY, REVEAL_ENTRY, PARALLAX_ENTRY, SCROLL_PROGRESS_ENTRY, MARQUEE_ENTRY],
+  },
+  {
+    title: 'Feedback',
+    blurb: 'What happens after you press: spinners that turn into ticks, crosses that shake, a pay button that tells you how it went, a payment result card, reactions for any action, and confetti.',
+    entries: [PAYMENT_BUTTON_ENTRY, TRANSACTION_STATUS_ENTRY, STATUS_MARK_ENTRY, ACTION_FEEDBACK_ENTRY, CONFETTI_ENTRY],
+  },
+  {
+    title: 'Text effects',
+    blurb: 'Headlines that arrive letter by letter, decrypt themselves, swap words on a glass pill, shine, or race with the scroll.',
+    entries: [SPLIT_TEXT_ENTRY, ROTATING_TEXT_ENTRY, SCRAMBLE_TEXT_ENTRY, GRADIENT_TEXT_ENTRY, SCROLL_VELOCITY_ENTRY],
+  },
+  {
+    title: 'Interactive',
+    blurb: 'Things that answer the pointer: a magnifying glass lens, a magnifying dock, a tilting holographic card and a 3D ring gallery.',
+    entries: [LENS_ENTRY, DOCK_ENTRY, TILT_CARD_ENTRY, RING_GALLERY_ENTRY],
   },
 ];
+
+/** URL-friendly name: 'Motion & scroll' → 'motion-scroll'. */
+const slugify = (title) =>
+  title
+    .toLowerCase()
+    .replace(/&/g, ' ')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+
+/** The categories, each with a `slug` for its page at /categories/:slug. */
+export const CATEGORIES = CATEGORY_LIST.map((c) => ({ ...c, slug: slugify(c.title) }));
+
+/** The category a component page belongs to. */
+export const categoryOf = (entrySlug) => CATEGORIES.find((c) => c.entries.some((e) => e.slug === entrySlug));
 
 /** Every component page, in category order. */
 export const COMPONENTS = CATEGORIES.flatMap((c) => c.entries);

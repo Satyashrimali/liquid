@@ -6,12 +6,23 @@ import { Icon } from './Icon';
 // Pointer-downs on these are left to the component (clicks, slides) instead of moving it.
 const INTERACTIVE = 'button, input, select, textarea, label, a, [role="button"], [role="slider"], [role="switch"], [role="radio"], [role="radiogroup"], [role="tablist"], [role="separator"], [aria-roledescription="carousel"], table, [popover], dialog';
 
-/** Preview area: a photo backdrop with the component centred and draggable over it. */
-export function Stage({ bgId, children, height }) {
+/**
+ * Preview area: a photo backdrop with the component centred and draggable over it.
+ * fullBleed: the demo fills the whole stage itself (backgrounds, scroll demos) — no backdrop, no dragging.
+ */
+export function Stage({ bgId, children, height, fullBleed = false }) {
   height ||= 'h-[460px] sm:h-[520px]';
   const bg = BACKGROUNDS.find((b) => b.id === bgId) ?? BACKGROUNDS[0];
   const [pos, setPos] = useState({ x: 0, y: 0 });
   const drag = useRef(null);
+
+  if (fullBleed) {
+    return (
+      <div className={`relative isolate overflow-hidden rounded-2xl bg-black ring-1 ring-line ${height}`}>
+        <div className="absolute inset-0">{children}</div>
+      </div>
+    );
+  }
 
   const onPointerDown = (e) => {
     // Mouse and pen only: on touch screens a swipe over the preview must scroll the page.

@@ -65,6 +65,64 @@ export { GlassProgressRing } from './components/charts/GlassProgressRing';
 export { GlassMediaCard } from './components/media/GlassMediaCard';
 export { GlassCarousel, CAROUSEL_LABELS } from './components/media/GlassCarousel';
 export { GlassLightbox, LIGHTBOX_LABELS } from './components/media/GlassLightbox';
+export { GlassSlideshow, SLIDESHOW_LABELS, SLIDESHOW_EFFECTS } from './components/media/GlassSlideshow';
+
+// Backgrounds
+export { SilkBackground } from './components/backgrounds/SilkBackground';
+export { LiquidBackground, LIQUID_PALETTE } from './components/backgrounds/LiquidBackground';
+export { IridescentBackground } from './components/backgrounds/IridescentBackground';
+export { LightRaysBackground } from './components/backgrounds/LightRaysBackground';
+export { AuroraBackground, AURORA_PALETTE } from './components/backgrounds/AuroraBackground';
+export { OrbBackground, ORB_PALETTE } from './components/backgrounds/OrbBackground';
+export { TunnelBackground, TUNNEL_PALETTE } from './components/backgrounds/TunnelBackground';
+export { DotFieldBackground, DOT_FIELD_PALETTE } from './components/backgrounds/DotFieldBackground';
+export { PlasmaBackground, PLASMA_PALETTE } from './components/backgrounds/PlasmaBackground';
+export { GalaxyBackground, GALAXY_PALETTE } from './components/backgrounds/GalaxyBackground';
+export { CausticsBackground } from './components/backgrounds/CausticsBackground';
+export { RetroGridBackground } from './components/backgrounds/RetroGridBackground';
+export { LightningBackground } from './components/backgrounds/LightningBackground';
+export { GlyphRainBackground, GLYPH_SETS } from './components/backgrounds/GlyphRainBackground';
+export { MeshBackground, MESH_PALETTE } from './components/backgrounds/MeshBackground';
+export { PatternBackground, PATTERNS } from './components/backgrounds/PatternBackground';
+export { ParticlesBackground } from './components/backgrounds/ParticlesBackground';
+export { WavesBackground, WAVES_PALETTE } from './components/backgrounds/WavesBackground';
+export { GrainOverlay } from './components/backgrounds/GrainOverlay';
+
+// Motion & scroll
+export { Reveal, REVEAL_EFFECTS } from './components/motion/Reveal';
+export { TextReveal } from './components/motion/TextReveal';
+export { Parallax } from './components/motion/Parallax';
+export { ScrollShowcase, SHOWCASE_TRANSITIONS } from './components/motion/ScrollShowcase';
+export { ScrollZoom } from './components/motion/ScrollZoom';
+export { HorizontalScroll } from './components/motion/HorizontalScroll';
+export { GlassScrollProgress, SCROLL_PROGRESS_LABELS } from './components/motion/GlassScrollProgress';
+export { Marquee } from './components/motion/Marquee';
+export { ScrollStack } from './components/motion/ScrollStack';
+export { ScrollMask } from './components/motion/ScrollMask';
+export { ScrollTilt } from './components/motion/ScrollTilt';
+export { ScrollTimeline } from './components/motion/ScrollTimeline';
+export { ParallaxColumns } from './components/motion/ParallaxColumns';
+
+// Feedback: success, failure and payment animations
+export { StatusMark, STATUS_TONES, STATUS_MARK_LABELS } from './components/feedback/StatusMark';
+export { GlassPaymentButton, PAYMENT_BUTTON_LABELS } from './components/feedback/GlassPaymentButton';
+export { GlassTransactionStatus, TRANSACTION_LABELS } from './components/feedback/GlassTransactionStatus';
+export { ActionFeedback, FEEDBACK_EFFECTS } from './components/feedback/ActionFeedback';
+export { Confetti } from './components/feedback/Confetti';
+export { confetti, CONFETTI_PALETTE } from './lib/confetti.js';
+
+// Text effects
+export { SplitText, SPLIT_TEXT_EFFECTS } from './components/text/SplitText';
+export { ScrambleText } from './components/text/ScrambleText';
+export { RotatingText } from './components/text/RotatingText';
+export { GradientText, GRADIENT_TEXT_PALETTE } from './components/text/GradientText';
+export { ScrollVelocity } from './components/text/ScrollVelocity';
+
+// Interactive
+export { GlassDock } from './components/interactive/GlassDock';
+export { GlassTiltCard } from './components/interactive/GlassTiltCard';
+export { GlassLens } from './components/interactive/GlassLens';
+export { RingGallery } from './components/interactive/RingGallery';
 
 // AI chat
 export { GlassAppShell, APP_SHELL_LABELS } from './components/chat/GlassAppShell';
@@ -123,4 +181,10 @@ export { useCopy } from './hooks/useCopy.js';
 export { useAutoGrow } from './hooks/useAutoGrow.js';
 export { useSmoothText } from './hooks/useSmoothText.js';
 export { useElementWidth } from './hooks/useElementWidth.js';
+export { useInView } from './hooks/useInView.js';
+export { useScrollProgress } from './hooks/useScrollProgress.js';
+export { useReducedMotion } from './hooks/useReducedMotion.js';
+export { useCanvasLoop } from './hooks/useCanvasLoop.js';
+export { useShader, toRgb, paletteUniforms } from './hooks/useShader.js';
+export { measureScroll, scrollToElement, remap } from './lib/scroll.js';
 export { compareValues, getCellValue } from './lib/table.js';

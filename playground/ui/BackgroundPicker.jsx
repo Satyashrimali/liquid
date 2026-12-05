@@ -3,7 +3,7 @@ import { BACKGROUNDS } from '../data/backgrounds';
 /** Row of thumbnails for choosing the preview background. */
 export function BackgroundPicker({ value, onChange }) {
   return (
-    <div className="flex items-center gap-1.5" role="radiogroup" aria-label="Preview background">
+    <div className="flex flex-wrap items-center gap-1.5" role="radiogroup" aria-label="Preview background">
       {BACKGROUNDS.map((b) => (
         <button
           key={b.id}
@@ -14,7 +14,9 @@ export function BackgroundPicker({ value, onChange }) {
           onClick={() => onChange(b.id)}
           className="relative size-7 overflow-hidden rounded-lg ring-1 ring-white/15 transition hover:ring-white/40 aria-checked:ring-2 aria-checked:ring-brand"
         >
-          {b.color ? (
+          {b.swatch ? (
+            <span className="block size-full" style={{ background: b.swatch }} />
+          ) : b.color ? (
             <span className="block size-full" style={{ background: b.color }} />
           ) : b.src ? (
             <img src={b.src} alt={b.label} className="size-full object-cover" />

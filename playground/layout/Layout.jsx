@@ -1,5 +1,7 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { Navigate, Route, Routes, useLocation } from 'react-router';
+import { CategoriesPage } from '../pages/CategoriesPage';
+import { CategoryRoute } from '../pages/CategoryRoute';
 import { ComponentRoute } from '../pages/ComponentRoute';
 import { Guidelines } from '../pages/Guidelines';
 import { Home } from '../pages/Home';
@@ -64,6 +66,9 @@ export function Layout() {
           <Routes>
             <Route path="/installation" element={<Installation />} />
             <Route path="/guidelines" element={<Guidelines />} />
+            <Route path="/categories" element={<CategoriesPage />} />
+            <Route path="/categories/:slug" element={<CategoryRoute />} />
+            <Route path="/components" element={<Navigate to="/categories" replace />} />
             <Route path="/components/:slug" element={<ComponentRoute bgId={bgId} setBgId={setBgId} />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>

@@ -1,6 +1,6 @@
-import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { colorVars, useGlassOptions } from '../context.js';
-import { GlassFilter } from '../engine/GlassFilter';
+import { acquireLens, lensSpec } from '../engine/lensFilter.js';
 import { usePointerLight } from './usePointerLight';
 
 const useIsoLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
@@ -13,6 +13,8 @@ function detectRefraction() {
   if (typeof navigator === 'undefined') return false;
   return navigator.userAgentData?.brands?.some((b) => b.brand === 'Chromium') ?? false;
 }
+// Read once. Safe for hydration: the lens also waits for the element's size, which is only known after mount.
+const SUPPORTED = detectRefraction();
 
 function assignRef(ref, node) {
   if (typeof ref === 'function') ref(node);
@@ -27,12 +29,9 @@ export function useLiquidGlass(props, forwardedRef) {
   const o = useGlassOptions(props);
   const solid = o.material === 'solid';
   const tint = o.tint ?? o.colors?.background;
-  const id = `lg${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
   const node = useRef(null);
   const [size, setSize] = useState(null);
-  const [supported, setSupported] = useState(false);
-
-  useEffect(() => setSupported(detectRefraction()), []);
+  const wantsLens = SUPPORTED && !solid && o.refraction > 0;
 
   const ref = useCallback(
     (el) => {
@@ -45,7 +44,7 @@ export function useLiquidGlass(props, forwardedRef) {
   // Track size + actual corner radius (so Tailwind `rounded-*` classes are respected).
   useIsoLayoutEffect(() => {
     const el = node.current;
-    if (!el || solid) return; // solid has no lens to shape
+    if (!el || !wantsLens) return; // no lens to shape: nothing to measure
     const measure = () => {
       const w = Math.round(el.offsetWidth);
       const h = Math.round(el.offsetHeight);
@@ -56,15 +55,38 @@ export function useLiquidGlass(props, forwardedRef) {
     const ro = new ResizeObserver(measure);
     ro.observe(el);
     return () => ro.disconnect();
-  }, [o.radius, solid]);
+  }, [o.radius, wantsLens]);
 
+  const lit = o.light && !solid;
+  const lightLayer = useRef(null);
   const handlers = usePointerLight({
-    enabled: o.light && !solid,
+    enabled: lit,
+    target: lightLayer,
     onPointerMove: props.onPointerMove,
     onPointerLeave: props.onPointerLeave,
   });
 
-  const refract = !solid && supported && size && size.w > 0 && o.refraction > 0;
+  const refract = wantsLens && size && size.w > 0 && size.h > 0;
+  // Elements with the same size and settings get the same spec id, and share one <filter>.
+  const lens = refract
+    ? lensSpec({
+        width: size.w,
+        height: size.h,
+        radius: size.r,
+        thickness: o.thickness,
+        refraction: o.refraction,
+        chromatic: o.chromatic,
+        liquidity: o.liquidity,
+      })
+    : null;
+  const lensId = lens?.id;
+  const lensRef = useRef(lens);
+  lensRef.current = lens;
+
+  useIsoLayoutEffect(() => {
+    if (!lensId || !node.current) return;
+    return acquireLens(node.current, lensRef.current);
+  }, [lensId]);
 
   const style = {
     ...colorVars(o.colors),
@@ -77,7 +99,7 @@ export function useLiquidGlass(props, forwardedRef) {
   };
   if (tint) style['--lg-tint'] = tint;
   if (o.radius != null) style['--lg-radius'] = typeof o.radius === 'number' ? `${o.radius}px` : o.radius;
-  if (refract) style['--lg-filter'] = `url(#${id})`;
+  if (refract) style['--lg-filter'] = `url(#${lensId})`;
 
   const dataProps = {
     'data-material': solid ? 'solid' : undefined,
@@ -88,18 +110,10 @@ export function useLiquidGlass(props, forwardedRef) {
     'data-dim': o.dim ? '' : undefined,
   };
 
-  const filter = refract ? (
-    <GlassFilter
-      id={id}
-      width={size.w}
-      height={size.h}
-      radius={size.r}
-      thickness={o.thickness}
-      refraction={o.refraction}
-      chromatic={o.chromatic}
-      liquidity={o.liquidity}
-    />
-  ) : null;
+  // What the component renders as a direct child of the glass element: the light layer
+  // (highlight + rim). The lens <filter> itself is shared and lives in engine/lensFilter.js;
+  // the name `filter` is kept so existing components keep working.
+  const filter = lit ? <i ref={lightLayer} aria-hidden="true" className="lg-light" /> : null;
 
   return { ref, style, dataProps, handlers, filter, options: o };
 }

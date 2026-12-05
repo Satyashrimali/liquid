@@ -71,6 +71,12 @@ import { GlassFileCard } from './components/workspace/GlassFileCard';
 import { GlassDropzone } from './components/workspace/GlassDropzone';
 import { GlassCopyField } from './components/inputs/GlassCopyField';
 import { GlassEmptyState } from './components/data-display/GlassEmptyState';
+import { GlassSlideshow } from './components/media/GlassSlideshow';
+import { GlassScrollProgress } from './components/motion/GlassScrollProgress';
+import { GlassDock } from './components/interactive/GlassDock';
+import { GlassTiltCard } from './components/interactive/GlassTiltCard';
+import { GlassPaymentButton } from './components/feedback/GlassPaymentButton';
+import { GlassTransactionStatus } from './components/feedback/GlassTransactionStatus';
 
 /**
  * The non-glass twin of a glass component: same props, behaviour and markup,
@@ -142,6 +148,18 @@ export const ProgressRing = solid(GlassProgressRing, 'ProgressRing');
 export const MediaCard = solid(GlassMediaCard, 'MediaCard');
 export const Carousel = solid(GlassCarousel, 'Carousel');
 export const Lightbox = solid(GlassLightbox, 'Lightbox');
+export const Slideshow = solid(GlassSlideshow, 'Slideshow');
+
+// Motion
+export const ScrollProgress = solid(GlassScrollProgress, 'ScrollProgress');
+
+// Interactive
+export const Dock = solid(GlassDock, 'Dock');
+export const TiltCard = solid(GlassTiltCard, 'TiltCard');
+
+// Feedback
+export const PaymentButton = solid(GlassPaymentButton, 'PaymentButton');
+export const TransactionStatus = solid(GlassTransactionStatus, 'TransactionStatus');
 
 // AI chat
 export const AppShell = solid(GlassAppShell, 'AppShell');

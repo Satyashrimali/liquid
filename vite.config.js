@@ -10,14 +10,18 @@ export default defineConfig({
   build: {
     lib: {
       entry: fileURLToPath(new URL('./src/index.js', import.meta.url)),
-      formats: ['es', 'cjs'],
-      fileName: (format) => (format === 'es' ? 'index.js' : 'index.cjs'),
       cssFileName: 'styles',
     },
     rollupOptions: {
       external: ['react', 'react-dom', 'react/jsx-runtime', 'tailwind-merge'],
       // Components use hooks, so Next.js App Router needs them marked as client code.
-      output: { banner: '"use client";' },
+      output: [
+        // ES build: one file per source module (dist/index.js + dist/components/…), so an app's
+        // bundler keeps only the components it imports. As a single file, one button pulled in
+        // the whole library (package.json "sideEffects" marks every JS module as safe to drop).
+        { format: 'es', preserveModules: true, preserveModulesRoot: 'src', entryFileNames: '[name].js', banner: '"use client";' },
+        { format: 'cjs', entryFileNames: 'index.cjs', banner: '"use client";' },
+      ],
     },
     sourcemap: true,
   },

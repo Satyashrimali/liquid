@@ -28,7 +28,7 @@ export function Header({ menuOpen, onToggleMenu }) {
           <NavLink to="/installation" className={({ isActive }) => linkClass(isActive)}>
             Docs
           </NavLink>
-          <NavLink to="/components/glass-surface" className={() => linkClass(pathname.startsWith('/components'))}>
+          <NavLink to="/categories" className={() => linkClass(pathname.startsWith('/components') || pathname.startsWith('/categories'))}>
             Components
           </NavLink>
           <NavLink to="/guidelines" className={({ isActive }) => linkClass(isActive)}>

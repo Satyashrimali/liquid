@@ -1,4 +1,4 @@
-import { forwardRef } from 'react';
+import { forwardRef, memo } from 'react';
 import { colorVars, splitGlassProps } from '../../context.js';
 import { cn } from '../../utils';
 import { GlassSurface } from '../surfaces/GlassSurface';
@@ -35,8 +35,11 @@ const SIZES = { sm: 'text-[13px] leading-[1.6]', md: 'text-[15px] leading-[1.65]
  * @param {object} [colors] { background (bubble), text, muted, accent, divider }
  * @param {{ root?, avatar?, meta?, body?, bubble?, content?, actions? }} [classNames]
  * Plus every glass setting (for the bubble; radius defaults to 20).
+ *
+ * Memoised: while one reply streams in, the other messages in the list are skipped as
+ * long as their props stay the same (keep `actions`, `avatar`… stable between renders).
  */
-export const GlassMessage = forwardRef(function GlassMessage(props, ref) {
+export const GlassMessage = memo(forwardRef(function GlassMessage(props, ref) {
   const [glass, rest] = splitGlassProps(props);
   const {
     role: roleProp,
@@ -123,4 +126,4 @@ export const GlassMessage = forwardRef(function GlassMessage(props, ref) {
       </div>
     </div>
   );
-});
+}));

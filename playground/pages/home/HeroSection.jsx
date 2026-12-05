@@ -30,7 +30,7 @@ export function HeroSection({ bgId, setBgId }) {
           <GlassButton size="lg" prominent onClick={() => navigate('/installation')}>
             Get started
           </GlassButton>
-          <GlassButton size="lg" className="text-white" onClick={() => navigate('/components/glass-surface')}>
+          <GlassButton size="lg" className="text-white" onClick={() => navigate('/categories')}>
             Browse components
           </GlassButton>
         </div>

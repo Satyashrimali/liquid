@@ -234,7 +234,79 @@ Popover, menu, select list, tooltip and toaster open in the browser's top layer,
 | --- | --- | --- |
 | `GlassMediaCard` | Rounded photo/video card with caption below, over a gradient, or on glass; floats glass controls over the media. | `media`, `title`, `description`, `captionPosition`, `overlay`, `aspectRatio` |
 | `GlassCarousel` | Carousel with peeking slides, drag/swipe, keyboard, autoplay + pause, glass dots and arrows, thumbnails, parallax, and a full-screen lightbox on click. Hero (centre) or shelf (start). | `items`/`renderItem` or children, `align`, `slideWidth`, `autoplay`, `interval`, `loop`, `dots`, `arrows`, `apiRef`, `thumbnails`, `parallax`, `lightbox` |
+| `GlassSlideshow` | Full slides that replace each other with a transition (fade, slide, zoom, Ken Burns, blur, wipe, stack, flip); captions rise in line by line. Autoplay with the current glass dot as the timer, glass arrows and play button, swipe, keys. | `items` (`{ src, kicker, title, text }`), `renderItem`, `renderCaption`, `effect`, `duration`, `autoplay`, `interval`, `controls`, `captionPosition`, `aspectRatio` |
 | `GlassLightbox` | Full-screen viewer for photos or any content: glass arrows and close button, counter, captions, arrow keys, swipe. | `items`, `open`, `onOpenChange`, `index`, `renderItem`, `renderCaption`, `loop` |
+
+**Backgrounds** — full-bleed boxes with content on top (or `className="absolute inset-0"` as a layer). The WebGL ones react to the pointer and to presses, draw at a reduced `resolution` where the effect is smooth, stop off screen, and draw one still frame with Reduce Motion. All take `base`, `speed`, `paused`, `grain`.
+
+| Component | What it is | Key props |
+| --- | --- | --- |
+| `LiquidBackground` | WebGL. Swirling liquid colour; the pointer stirs it, a press drops a ring into it. | `palette`, `scale`, `swirl`, `intensity`, `flow` |
+| `SilkBackground` | WebGL. Satin folds in one colour with glossy highlights; the light follows the pointer. | `color`, `scale`, `angle`, `sheen`, `depth`, `interactive` |
+| `OrbBackground` | WebGL. A living ring of light with plasma inside that reaches for the pointer and flares on press. | `palette`, `size`, `ringWidth`, `intensity`, `reach`, `offset` |
+| `LightRaysBackground` | WebGL. Volumetric light shafts with dust, leaning towards the pointer. | `color`, `origin`, `spread`, `density`, `intensity`, `length`, `follow`, `dust` |
+| `AuroraBackground` | WebGL. Northern-lights curtains with rising rays over a starry sky. | `palette`, `intensity`, `height`, `wave`, `stars` |
+| `IridescentBackground` | WebGL. Oil-on-water colour that shifts through the spectrum. | `color`, `amount`, `scale`, `stir` |
+| `DotFieldBackground` | WebGL. A dot grid with a glass-like lens under the pointer; shockwave on press. | `palette`, `spacing`, `dotSize`, `lensSize`, `strength`, `ripple` |
+| `TunnelBackground` | WebGL. Streaks of light rushing from a vanishing point that follows the pointer. | `palette`, `density`, `streak`, `intensity`, `follow` |
+| `GalaxyBackground` | WebGL. A spiral galaxy turning in twinkling stars; three star depths drift with the pointer. | `palette`, `arms`, `twist`, `density`, `core`, `tilt`, `parallax` |
+| `CausticsBackground` | WebGL. Sunlight on a pool floor; pointer ripples, a press drops a stone. | `color`, `deep`, `scale`, `intensity`, `ripple` |
+| `LightningBackground` | WebGL. Branching strikes that light the clouds; press to call a bolt down. | `color`, `interval`, `intensity`, `branches`, `clouds` |
+| `PlasmaBackground` | WebGL. Molten neon folds with bright ridges, pulled by the pointer. | `palette`, `scale`, `intensity`, `glow`, `warp` |
+| `RetroGridBackground` | WebGL. Synthwave grid rushing under a striped sun. | `gridColor`, `sunTop`, `sunBottom`, `sky`, `horizon`, `cells`, `sunSize` |
+| `GlyphRainBackground` | Canvas. Columns of glyphs pouring down; faster near the pointer. | `glyphs`, `palette`, `headColor`, `fontSize`, `density`, `trail` |
+| `MeshBackground` | CSS. Soft colour blobs drifting and melting together; one can follow the pointer. | `palette`, `intensity`, `softness`, `scale`, `interactive`, `blendMode` |
+| `WavesBackground` | Canvas. Lines flowing like silk, or rolling layers of colour. | `appearance`, `palette`, `lineCount`, `amplitude`, `wavelength`, `position` |
+| `ParticlesBackground` | Canvas. Floating network, rising bubbles or a warp starfield; the pointer pushes or pulls. | `mode`, `count`, `palette`, `links`, `pointer` |
+| `PatternBackground` | CSS. Dots, grid, lines, diagonal, plus or checks that fade out; glow, drift, pointer spotlight. | `pattern`, `size`, `color`, `fade`, `glow`, `drift`, `spotlight` |
+| `GrainOverlay` | Film-grain layer to stop banding on your own gradients. | `opacity`, `blendMode` |
+
+**Motion & scroll** — scroll-linked parts write styles directly (no re-renders). They follow the window; pass `scrollContainer` when the content scrolls inside a box.
+
+| Component | What it is | Key props |
+| --- | --- | --- |
+| `Reveal` | Animates content in as it scrolls into view; `stagger` brings a grid in card by card. | `effect` (`fade`, `up`, `down`, `left`, `right`, `zoom`, `blur`, `flip`, `clip`), `distance`, `duration`, `delay`, `stagger`, `once`, `threshold` |
+| `TextReveal` | A paragraph that lights up word by word as you scroll through it. | `effect`, `dimOpacity`, `softness`, `start`, `end` |
+| `Parallax` | Content moving faster or slower than the scroll, with optional scale, turn and fade. | `distance`, `axis`, `scale`, `rotate`, `fade` |
+| `ScrollShowcase` | Product feature tour: text steps scroll by, a pinned media panel changes to match, glass dots jump between steps. Stacks on narrow screens. | `steps`, `transition`, `mediaPosition`, `mediaHeight`, `stepHeight`, `dots`, `onStepChange` |
+| `ScrollZoom` | Launch hero: the section pins and a framed photo or video grows from a rounded card to fill the view; intro fades out, your call to action fades in. | `media`, `intro`, `children`, `length`, `startScale`, `startRadius`, `zoom`, `dim` |
+| `HorizontalScroll` | Pinned shelf: scrolling down slides a row of cards sideways. | `children`, `header`, `gap`, `padding`, `progress` |
+| `GlassScrollProgress` | Reading progress: a glowing bar, a glass back-to-top ring, or a glass pill with label and percentage. | `appearance`, `placement`, `target`, `showAfter`, `backToTop`, `label` |
+| `ScrollMask` | Pinned reveal: media seen through giant letters, a circle or a diamond that grows until it fills the view. | `media`, `shape`, `text`, `color`, `length`, `children` |
+| `ScrollTilt` | A screenshot tipped back in 3D that stands up flat as it arrives; device, glass or no frame. | `children`, `header`, `frame`, `rotate`, `startScale` |
+| `ScrollTimeline` | Timeline whose beam fills as you read; dots light up, entries slide in. | `items`, `layout`, `palette`, `readLine` |
+| `ParallaxColumns` | Photo columns sliding past each other as you scroll. | `items`, `columns`, `distance`, `height`, `gap` |
+| `ScrollStack` | Cards pin and pile into a deck as you scroll; covered cards shrink back and dim. | `stickyTop`, `stackGap`, `spacing`, `scaleStep`, `dim`, `rotate` |
+| `Marquee` | Endless row or column of logos, quotes or cards; pauses on hover and focus. | `speed`, `direction`, `gap`, `pauseOnHover`, `fade` |
+
+**Feedback** — what happens after you press.
+
+| Component | What it is | Key props |
+| --- | --- | --- |
+| `GlassPaymentButton` | Pay button that shrinks into a spinning glass circle, then grows back green with a drawn tick (and confetti) or red with a shaking cross. Return a Promise from `onPay`. | `onPay`, `status`, `successText`, `errorText`, `morph`, `celebrate`, `resetAfter` |
+| `GlassTransactionStatus` | The card after paying: processing → big tick, amount, receipt lines and confetti, or a cross with retry. Any action, your own titles. | `status`, `amount`, `currency`, `details`, `actions`, `markAppearance`, `celebrate` |
+| `StatusMark` | Animated status icon: spinner that closes into a ring and draws a tick, a shaking cross, pulsing warning, info. Sparks and ripples. | `status`, `appearance`, `size`, `burst`, `ripple`, `playKey` |
+| `ActionFeedback` | Wrap anything to react when `play` changes: shake, pop, pulse, bounce, wiggle, jelly, glow, flash. | `play`, `effect`, `intensity`, `color` |
+| `Confetti` / `confetti()` | Fluttering paper confetti from a button or the window; cannons and fireworks presets. | `fire`, `preset`, `options` / `count`, `spread`, `velocity`, `palette`, `shapes` |
+
+**Text effects**
+
+| Component | What it is | Key props |
+| --- | --- | --- |
+| `SplitText` | A headline arriving letter by letter or word by word: rise, mask, blur, flip, scale, drop, swing. On view, mount or hover. | `by`, `effect`, `stagger`, `duration`, `trigger` |
+| `RotatingText` | One word that keeps changing, letters leaving and arriving, the space resizing; optionally on a glass pill. | `words`, `effect`, `interval`, `stagger`, `surface` |
+| `ScrambleText` | Text that decrypts itself through random glyphs. | `duration`, `speed`, `from`, `trigger`, `characters` |
+| `GradientText` | A gradient flowing through the letters, or a sheen sweeping across them. | `appearance`, `palette`, `duration`, `angle` |
+| `ScrollVelocity` | Big type drifting sideways that races, leans and turns round with the scroll. | `speed`, `velocity`, `direction`, `skew`, `reverseOnScrollUp` |
+
+**Interactive**
+
+| Component | What it is | Key props |
+| --- | --- | --- |
+| `GlassLens` | A drop of liquid glass that follows the pointer and bends whatever is underneath (the real refraction engine). | `size`, `ease`, `always`, `hideCursor`, glass settings |
+| `GlassDock` | macOS-style dock on glass: icons magnify under the pointer, labels, open-app dots. | `items`, `size`, `magnification`, `distance`, `showLabels`, `onSelect` |
+| `GlassTiltCard` | Glass card tilting in 3D towards the pointer, with glare and holographic foil. | `maxTilt`, `hoverScale`, `glare`, `holo`, `perspective` |
+| `RingGallery` | 3D ring of photos or cards: drag with momentum, snaps to the front, turns by itself. | `items`, `renderItem`, `itemWidth`, `autoRotate`, `snap`, `onActiveChange` |
 
 **App-wide settings**
 
@@ -253,7 +325,7 @@ import { Card, Button, Table, Navbar, Switch } from 'glassform';
 </Card>
 ```
 
-`Surface`, `Card`, `Button`, `IconOrb`, `OrbGroup`, `ArrowButton`, `TextField`, `SearchField`, `NumberField`, `Select`, `Checkbox`, `RadioGroup`, `Switch`, `Slider`, `Segmented`, `Modal`, `Popover`, `Menu`, `Tooltip`, `Toaster`, `Navbar`, `Sidebar`, `TabBar`, `ProductBar`, `PageDots`, `Table`, `List`, `DescriptionList`, `Timeline`, `Accordion`, `Avatar`, `AvatarGroup`, `Badge`, `StatCard`, `BarList`, `Progress`, `ProgressRing`, `MediaCard`, `Carousel`, `Lightbox`, `AppShell`, `ConversationList`, `AccountButton`, `ModelPicker`, `ChatComposer`, `Message`, `MessageActions`, `Markdown`, `CodeBlock`, `ThinkingBlock`, `StreamingText`, `TypingIndicator`, `SettingsLayout`, `SettingsSection`, `SettingsRow`, `ChoiceCards`, `Callout`, `Kbd`, `MegaMenu`, `Breadcrumb`, `Footer`, `PricingCard`, `Divider`, `CommandPalette`, `ArtifactPanel`, `ShareDialog`, `ProjectCard`, `FileCard`, `Dropzone`, `CopyField`, `EmptyState`.
+`Surface`, `Card`, `Button`, `IconOrb`, `OrbGroup`, `ArrowButton`, `TextField`, `SearchField`, `NumberField`, `Select`, `Checkbox`, `RadioGroup`, `Switch`, `Slider`, `Segmented`, `Modal`, `Popover`, `Menu`, `Tooltip`, `Toaster`, `Navbar`, `Sidebar`, `TabBar`, `ProductBar`, `PageDots`, `Table`, `List`, `DescriptionList`, `Timeline`, `Accordion`, `Avatar`, `AvatarGroup`, `Badge`, `StatCard`, `BarList`, `Progress`, `ProgressRing`, `MediaCard`, `Carousel`, `Slideshow`, `Lightbox`, `ScrollProgress`, `Dock`, `TiltCard`, `PaymentButton`, `TransactionStatus`, `AppShell`, `ConversationList`, `AccountButton`, `ModelPicker`, `ChatComposer`, `Message`, `MessageActions`, `Markdown`, `CodeBlock`, `ThinkingBlock`, `StreamingText`, `TypingIndicator`, `SettingsLayout`, `SettingsSection`, `SettingsRow`, `ChoiceCards`, `Callout`, `Kbd`, `MegaMenu`, `Breadcrumb`, `Footer`, `PricingCard`, `Divider`, `CommandPalette`, `ArtifactPanel`, `ShareDialog`, `ProjectCard`, `FileCard`, `Dropzone`, `CopyField`, `EmptyState`.
 
 We recommend Apple’s rule: glass for controls and navigation, these solid components for content (message lists, panels, tables, card grids). Each glass element runs a live backdrop filter, and many of them on one page can make it slow.
 
@@ -301,6 +373,11 @@ Both controls support click, keyboard (arrow keys, Home, End) and press-and-slid
 | `useAutoGrow(ref, value, { minRows, maxRows })` | Grow a textarea with its content — drives the composer. |
 | `useSmoothText(text, { enabled, speed, streaming })` | Turn uneven streamed chunks into a steady typing pace. |
 | `useElementWidth()` | `[ref, width]`: an element’s live width, for layouts that adapt to their own space (drives GlassSettingsLayout). |
+| `useInView(ref, { threshold, rootMargin, once, scrollContainer })` | True once (or while) an element is in view — drives Reveal. |
+| `useScrollProgress(ref, onScroll, { scrollContainer })` | Calls `onScroll({ top, height, vh, cover, contain })` once per frame as an element moves through the view, without re-rendering — drives the scroll components. `measureScroll`, `scrollToElement` and `remap` are the helpers behind it. |
+| `useReducedMotion()` | True when the user asked for reduced motion. |
+| `useShader({ fragment, uniforms, speed, still, resolution })` | Run your own GLSL fragment shader full-screen on a canvas, with pointer, press and time uniforms, pausing off screen — drives the WebGL backgrounds. `paletteUniforms(colors)` and `toRgb(color)` help with colours. |
+| `useCanvasLoop({ setup, draw, still })` | A 2D canvas animation filling its parent: pixel-density sizing, stops off screen and in hidden tabs, pointer position — drives the canvas backgrounds. |
 | `formatShortcut(keys, mac)` | `'mod+shift+k'` → `['⌘', '⇧', 'K']` or `['Ctrl', 'Shift', 'K']`. |
 | `parseMarkdown(src)` / `markdownToText(src)` / `tokenize(code, lang)` | The Markdown parser (a plain tree), a plain-text version for copy buttons, and the code tokenizer. |
 | `usePopover({ open, anchorId, placement, offset, matchWidth, onDismiss })` | Your own floating panel: shows a `popover="manual"` element in the top layer next to an anchor, keeps it placed, closes on Escape / outside press. `placeFloating(anchor, el, placement)` is just the placement maths. |
@@ -325,7 +402,7 @@ Every component accepts these props. `<GlassProvider>` accepts them too, as defa
 | `thickness` | `number` | `26` | Width in px of the curved rim that bends light. |
 | `refraction` | `number` | `60` | How strongly the rim bends the background, 0–100. `0` turns lensing off. |
 | `chromatic` | `number` | `0.3` | Rainbow fringing at the rim, 0–1. |
-| `liquidity` | `number` | `0` | Slowly flowing, wobbly distortion, 0–1. |
+| `liquidity` | `number` | `0` | Slowly flowing, wobbly distortion, 0–1. The costliest setting: keep it to a few elements. |
 | `blur` | `number` | `6` / `0.5` | Frost blur in px (regular / clear). |
 | `saturation` | `number` | `1.6` | Saturation of the backdrop. |
 | `brightness` | `number` | `1.05` | Brightness of the backdrop. |
@@ -476,7 +553,7 @@ src/                     ← the npm package
   components/            one component per file, in a folder per category:
     surfaces/ actions/ inputs/ overlays/ navigation/ data-display/ charts/ media/
     shared/              GlassProvider, and internals used by more than one category
-  engine/                edgeMap.js (lens displacement map), GlassFilter.jsx (SVG filter)
+  engine/                lensTiles.js (lens displacement map, as small tiles), lensFilter.js (shared SVG filters)
   hooks/                 useLiquidGlass, usePointerLight, usePopover, useSlidingSelection
   context.js             glass defaults, provider context, prop helpers
   solid.js               the non-glass twins (Button, Card, …)
@@ -524,6 +601,11 @@ Issues and pull requests are welcome. The team is listed in [CONTRIBUTORS.md](CO
 - [x] Navbar, Sidebar
 - [x] Non-glass twin of every component (`Button`, `Card`, `Table`, …)
 - [ ] Hero, Dashboard shell, Pricing, Footer
+- [x] Backgrounds: WebGL (liquid, silk, orb, light rays, aurora, iridescent, dot field, tunnel), mesh, waves, particles, patterns
+- [x] Scroll motion: scroll zoom, scroll stack, scroll showcase, text reveal, horizontal scroll, reveal, parallax, scroll progress, marquee; animated slideshow
+- [x] Text effects (split, rotating, scramble, gradient, scroll velocity) and interactive pieces (glass lens, dock, tilt card, ring gallery)
+- [x] Feedback: payment button, transaction status, status marks, action feedback, confetti
+- [x] More backgrounds (galaxy, caustics, lightning, plasma, retro grid, glyph rain) and scroll pieces (scroll mask, scroll tilt, scroll timeline, parallax columns)
 - [ ] Glass containers that blend and morph neighbouring shapes (Apple's `GlassEffectContainer`)
 
 **v1.0 — target: 23 November 2026** (100+ components)
